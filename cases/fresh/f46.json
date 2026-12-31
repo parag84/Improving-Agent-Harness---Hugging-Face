@@ -1,0 +1,185 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-09-13 04:40:04",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-09-13 04:40:29",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-09-13 04:40:53",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-09-13 04:41:07",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Battery string voltage 41.5 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-09-13 04:41:08",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-09-13 04:41:08",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-09-13 04:41:12",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-09-13 04:41:26",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-13 04:41:27",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-13 04:41:32",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 94%, sector C 93%"
+  },
+  {
+   "time": "2031-09-13 04:41:33",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-09-13 04:41:47",
+   "site": "VEX",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-09-13 04:41:51",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-13 04:41:54",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-09-13 04:42:16",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-09-13 04:42:19",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 94%, sector C 96%"
+  },
+  {
+   "time": "2031-09-13 04:42:29",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Loss of light on fibre link to RAV"
+  },
+  {
+   "time": "2031-09-13 04:42:34",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-13 04:43:13",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-09-13 04:43:19",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-09-13 04:43:40",
+   "site": "VEX",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  }
+ ]
+}

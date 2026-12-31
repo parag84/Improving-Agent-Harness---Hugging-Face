@@ -1,0 +1,24 @@
+3-CASE TEST, Python 3.12.10, 2.1.353 (Claude Code), harness b8937b06050e
+
+p07  model claude-haiku-5-5  4.7 s  tokens in 1437, out 440
+  Haiku:  {"root_cause": "link_cut", "affected_site": "GLD", "next_action": "dispatch_fibre_crew"}
+  Answer: {"root_cause": "link_cut", "affected_site": "GLD", "next_action": "reroute_traffic"}
+  Right:  2 of 3
+
+p10  model claude-haiku-5-5  3.5 s  tokens in 1458, out 250
+  Haiku:  {"root_cause": "power_failure", "affected_site": "DNM", "next_action": "dispatch_generator"}
+  Answer: {"root_cause": "power_failure", "affected_site": "DNM", "next_action": "dispatch_generator"}
+  Right:  3 of 3
+
+p15  model claude-haiku-5-5  2.0 s  tokens in 1438, out 144
+  Haiku:  {"root_cause": "bad_configuration", "affected_site": "ESK", "next_action": "roll_back_change"}
+  Answer: {"root_cause": "bad_configuration", "affected_site": "ESK", "next_action": "roll_back_change"}
+  Right:  3 of 3
+
+Runs scored       3
+Cause right       100.0%
+Site right        100.0%
+Action right      66.7%
+Score             88.9%
+All three right   66.7%
+Not valid JSON    0

@@ -56,52 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-10-16 22:20:02",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Neighbour list and transmit settings do not match the network plan"
-  },
-  {
-   "time": "2031-10-16 22:20:08",
-   "site": "ESK",
-   "severity": "info",
-   "text": "Parameter change set CR-3447 applied 12 minutes before first alarm"
-  },
-  {
-   "time": "2031-10-16 22:20:21",
-   "site": "CRV",
+   "time": "2031-08-07 11:23:06",
+   "site": "DNM",
    "severity": "minor",
-   "text": "Cabinet door open"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-10-16 22:20:22",
-   "site": "CRV",
+   "time": "2031-08-07 11:23:16",
+   "site": "ALD",
    "severity": "minor",
-   "text": "Cabinet door closed"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-10-16 22:20:27",
-   "site": "ESK",
+   "time": "2031-08-07 11:24:01",
+   "site": "FNH",
    "severity": "major",
-   "text": "Handover failures 34%"
+   "text": "Neighbour list and transmit settings differ from the network plan"
   },
   {
-   "time": "2031-10-16 22:21:06",
-   "site": "HRF",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
+   "time": "2031-08-07 11:24:14",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change set CR-8774 applied at 2030-09-29 11:23"
   },
   {
-   "time": "2031-10-16 22:22:07",
+   "time": "2031-08-07 11:24:32",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 96%, sector C 93%"
+  },
+  {
+   "time": "2031-08-07 11:24:33",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 99%, sector C 98%"
+  },
+  {
+   "time": "2031-08-07 11:24:49",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Handovers towards FNH failing, target cell not recognised"
+  },
+  {
+   "time": "2031-08-07 11:24:57",
    "site": "BRK",
    "severity": "minor",
-   "text": "Handovers towards ESK failing, target cell not recognised"
+   "text": "Handovers towards FNH failing, target cell not recognised"
   },
   {
-   "time": "2031-10-16 22:22:42",
+   "time": "2031-08-07 11:25:32",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-08-07 11:25:42",
    "site": "GLD",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-08-07 11:26:04",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-08-07 11:26:13",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-08-07 11:26:26",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-08-07 11:26:31",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Cabinet door open"
   }
  ]
 }

@@ -56,76 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-05-08 06:14:14",
-   "site": "BRK",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to ALD"
-  },
-  {
-   "time": "2031-05-08 06:14:20",
-   "site": "ALD",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to BRK"
-  },
-  {
-   "time": "2031-05-08 06:14:34",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Round-trip delay to core raised to 52 ms"
-  },
-  {
-   "time": "2031-05-08 06:15:05",
-   "site": "CRV",
-   "severity": "minor",
-   "text": "Fan 3 speed below nominal, temperature 24 C"
-  },
-  {
-   "time": "2031-05-08 06:15:13",
-   "site": "ESK",
-   "severity": "minor",
-   "text": "Round-trip delay to core raised to 64 ms"
-  },
-  {
-   "time": "2031-05-08 06:15:17",
-   "site": "DNM",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-05-08 06:15:23",
-   "site": "ALD",
-   "severity": "major",
-   "text": "Routing neighbour BRK down"
-  },
-  {
-   "time": "2031-05-08 06:16:13",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Round-trip delay to core raised to 78 ms"
-  },
-  {
-   "time": "2031-05-08 06:16:25",
-   "site": "ALD",
-   "severity": "minor",
-   "text": "Aircraft warning lamp needs replacement"
-  },
-  {
-   "time": "2031-05-08 06:16:39",
-   "site": "FNH",
+   "time": "2031-04-10 05:53:10",
+   "site": "GLD",
    "severity": "info",
    "text": "Scheduled log backup finished"
   },
   {
-   "time": "2031-05-08 06:16:46",
-   "site": "GLD",
-   "severity": "minor",
-   "text": "Cabinet door open"
+   "time": "2031-04-10 05:53:31",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-05-08 06:16:57",
-   "site": "FNH",
+   "time": "2031-04-10 05:53:38",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-10 05:53:49",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-04-10 05:54:02",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Battery string voltage 42.6 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-04-10 05:54:03",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-04-10 05:54:12",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-04-10 05:54:45",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 93%, sector C 97%"
+  },
+  {
+   "time": "2031-04-10 05:55:23",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-04-10 05:55:44",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Loss of light on fibre link to HRF"
+  },
+  {
+   "time": "2031-04-10 05:55:46",
+   "site": "HRF",
    "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-04-10 05:56:05",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-04-10 05:56:28",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-04-10 05:56:35",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
   }
  ]
 }

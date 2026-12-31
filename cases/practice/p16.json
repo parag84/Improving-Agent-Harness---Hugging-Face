@@ -56,52 +56,112 @@
  },
  "alarms": [
   {
-   "time": "2031-05-21 02:44:08",
-   "site": "HRF",
+   "time": "2031-04-08 15:14:06",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-04-08 15:14:08",
+   "site": "ESK",
    "severity": "critical",
-   "text": "Equipment room temperature 55 C, limit 40 C"
+   "text": "Mains supply dip for 2 s, supply now normal"
   },
   {
-   "time": "2031-05-21 02:44:16",
-   "site": "HRF",
-   "severity": "major",
-   "text": "Cooling unit 1 stopped, compressor not running"
+   "time": "2031-04-08 15:14:27",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
   },
   {
-   "time": "2031-05-21 02:44:57",
-   "site": "GLD",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
+   "time": "2031-04-08 15:14:43",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
   },
   {
-   "time": "2031-05-21 02:45:06",
-   "site": "HRF",
-   "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
-  },
-  {
-   "time": "2031-05-21 02:45:24",
-   "site": "ALD",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
-  },
-  {
-   "time": "2031-05-21 02:46:08",
+   "time": "2031-04-08 15:15:01",
    "site": "DNM",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-04-08 15:15:19",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Parameter change set CR-5342 applied at 2031-04-08 15:04"
+  },
+  {
+   "time": "2031-04-08 15:15:19",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-04-08 15:15:24",
+   "site": "ALD",
    "severity": "minor",
    "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-05-21 02:46:21",
-   "site": "DNM",
+   "time": "2031-04-08 15:15:31",
+   "site": "HRF",
    "severity": "minor",
-   "text": "Handover attempts from HRF above normal"
+   "text": "Handovers towards DNM failing, target cell not recognised"
   },
   {
-   "time": "2031-05-21 02:46:42",
-   "site": "FNH",
+   "time": "2031-04-08 15:15:35",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-04-08 15:15:36",
+   "site": "ALD",
    "severity": "info",
-   "text": "Operator login from maintenance terminal"
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-08 15:15:43",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 96%, sector C 97%"
+  },
+  {
+   "time": "2031-04-08 15:15:52",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers towards DNM failing, target cell not recognised"
+  },
+  {
+   "time": "2031-04-08 15:15:53",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-04-08 15:16:15",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 94%, sector C 96%"
+  },
+  {
+   "time": "2031-04-08 15:16:50",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-04-08 15:17:05",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-08 15:17:34",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
   }
  ]
 }

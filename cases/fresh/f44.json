@@ -1,0 +1,155 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-09-07 18:01:05",
+   "site": "QUL",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-09-07 18:01:38",
+   "site": "TOR",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-09-07 18:02:01",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-09-07 18:02:01",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-09-07 18:02:15",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Loss of light on fibre link to SEL"
+  },
+  {
+   "time": "2031-09-07 18:02:20",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-09-07 18:02:25",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-09-07 18:02:54",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-07 18:02:55",
+   "site": "QUL",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-09-07 18:03:09",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-09-07 18:03:32",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-09-07 18:03:36",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 98%, sector C 99%"
+  },
+  {
+   "time": "2031-09-07 18:03:38",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-09-07 18:03:57",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-09-07 18:04:19",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-09-07 18:04:38",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  }
+ ]
+}

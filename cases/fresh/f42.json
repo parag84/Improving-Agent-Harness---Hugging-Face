@@ -1,0 +1,137 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-11-08 18:25:01",
+   "site": "MOR",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-11-08 18:25:20",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-08 18:25:21",
+   "site": "TOR",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-11-08 18:25:52",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-11-08 18:26:02",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Equipment room temperature 51 C, limit 40 C"
+  },
+  {
+   "time": "2031-11-08 18:26:04",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Cooling supply air 33 C, set point 18 C"
+  },
+  {
+   "time": "2031-11-08 18:26:09",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Equipment load 55% of rating"
+  },
+  {
+   "time": "2031-11-08 18:27:02",
+   "site": "UMB",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-11-08 18:27:04",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-11-08 18:27:13",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-11-08 18:27:16",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-11-08 18:27:42",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 98%, sector C 97%"
+  },
+  {
+   "time": "2031-11-08 18:28:10",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  }
+ ]
+}

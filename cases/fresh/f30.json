@@ -1,0 +1,173 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-21 06:24:26",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-05-21 06:24:41",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-05-21 06:24:45",
+   "site": "QUL",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-05-21 06:24:46",
+   "site": "VEX",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-05-21 06:24:52",
+   "site": "MOR",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-05-21 06:24:53",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-21 06:25:07",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-05-21 06:25:11",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-05-21 06:25:14",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Battery string voltage 49.4 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-05-21 06:25:16",
+   "site": "RAV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-05-21 06:25:39",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-21 06:25:44",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Equipment room temperature 48 C, limit 40 C"
+  },
+  {
+   "time": "2031-05-21 06:26:01",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 94%, sector C 98%"
+  },
+  {
+   "time": "2031-05-21 06:26:08",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-05-21 06:26:18",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Handover attempts from UMB above normal"
+  },
+  {
+   "time": "2031-05-21 06:26:44",
+   "site": "MOR",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-05-21 06:26:50",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 94%, sector C 99%"
+  },
+  {
+   "time": "2031-05-21 06:26:53",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Handover attempts from UMB above normal"
+  },
+  {
+   "time": "2031-05-21 06:27:07",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  }
+ ]
+}

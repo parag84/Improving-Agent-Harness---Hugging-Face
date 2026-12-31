@@ -56,52 +56,82 @@
  },
  "alarms": [
   {
-   "time": "2031-07-13 12:25:03",
-   "site": "CRV",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to GLD"
-  },
-  {
-   "time": "2031-07-13 12:25:13",
-   "site": "HRF",
-   "severity": "info",
-   "text": "Scheduled log backup finished"
-  },
-  {
-   "time": "2031-07-13 12:25:15",
-   "site": "GLD",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to CRV"
-  },
-  {
-   "time": "2031-07-13 12:25:28",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-07-13 12:25:32",
-   "site": "GLD",
-   "severity": "minor",
-   "text": "Round-trip delay to core raised to 83 ms"
-  },
-  {
-   "time": "2031-07-13 12:26:11",
+   "time": "2031-01-05 19:57:15",
    "site": "CRV",
    "severity": "major",
-   "text": "Routing neighbour GLD down"
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-07-13 12:26:27",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
+   "time": "2031-01-05 19:57:33",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   },
   {
-   "time": "2031-07-13 12:27:33",
+   "time": "2031-01-05 19:58:20",
    "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to DNM"
+  },
+  {
+   "time": "2031-01-05 19:58:30",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-05 19:58:38",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 93%, sector C 99%"
+  },
+  {
+   "time": "2031-01-05 19:58:57",
+   "site": "HRF",
    "severity": "minor",
-   "text": "Ground-water sensor in cable pit wet"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-01-05 19:59:29",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-01-05 19:59:32",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-01-05 19:59:49",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-05 20:00:00",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-01-05 20:00:09",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-01-05 20:00:28",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-01-05 20:00:33",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
   }
  ]
 }

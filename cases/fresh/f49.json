@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-10-17 06:18:05",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-10-17 06:18:12",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-10-17 06:19:08",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-10-17 06:19:16",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Parameter change set CR-3193 applied at 2030-12-13 06:18"
+  },
+  {
+   "time": "2031-10-17 06:19:21",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-10-17 06:19:33",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-10-17 06:19:45",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 93%, sector C 97%"
+  },
+  {
+   "time": "2031-10-17 06:19:47",
+   "site": "MOR",
+   "severity": "minor",
+   "text": "Handovers towards QUL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-10-17 06:19:55",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Handovers towards QUL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-10-17 06:20:20",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-10-17 06:20:28",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-10-17 06:20:35",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-10-17 06:20:43",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 94%, sector C 93%"
+  },
+  {
+   "time": "2031-10-17 06:21:00",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-10-17 06:21:37",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  }
+ ]
+}

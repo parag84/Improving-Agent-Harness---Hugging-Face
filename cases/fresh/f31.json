@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-04-05 04:31:00",
+   "site": "RAV",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-05 04:31:28",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-04-05 04:31:55",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-04-05 04:32:07",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-04-05 04:32:10",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-04-05 04:32:17",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 43%, sector C 37%"
+  },
+  {
+   "time": "2031-04-05 04:32:27",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Handovers into SEL rejected, no free resources"
+  },
+  {
+   "time": "2031-04-05 04:32:37",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-05 04:32:41",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-05 04:32:57",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-04-05 04:32:58",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Equipment room temperature 38 C, limit 40 C"
+  },
+  {
+   "time": "2031-04-05 04:33:03",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change set CR-7297 applied at 2031-04-05 04:24, verified against the network plan"
+  },
+  {
+   "time": "2031-04-05 04:33:03",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Handovers into SEL rejected, no free resources"
+  },
+  {
+   "time": "2031-04-05 04:33:41",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-05 04:34:34",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  }
+ ]
+}

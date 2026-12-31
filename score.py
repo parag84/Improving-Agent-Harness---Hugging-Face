@@ -1,5 +1,5 @@
 """Score a results file in plain code. python score.py results/<file>.jsonl"""
-import json, re, sys
+import json, math, re, statistics, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +32,31 @@ def score(rows, answers):
     out["not_json"] = sum(parse(r["reply"]) is None for r in rows)
     out["runs"] = n
     return out
+
+
+def misses(rows, answers):
+    """One line per kind of mistake: case, field, right answer, what Haiku said, how often."""
+    seen = {}
+    for r in rows:
+        got, want = parse(r["reply"]) or {}, answers[r["case"]]
+        for f in FIELDS:
+            if got.get(f) != want[f]:
+                k = f"{r['case']} ({want['root_cause']} at {want['affected_site']}) {f}: wanted {want[f]}, got {got.get(f)}"
+                seen[k] = seen.get(k, 0) + 1
+    return [f"{k}, {n} of {sum(r['case'] == k[:3] for r in rows)}" for k, n in sorted(seen.items())]
+
+
+def spread(rows, answers):
+    """How much one trial of this set wobbles: the variance of its score, from repeats of each case."""
+    by_case = {}
+    for r in rows:
+        by_case.setdefault(r["case"], []).append(sum(marks(r["reply"], answers[r["case"]])) / 3)
+    return sum(statistics.variance(v) for v in by_case.values()) / len(by_case) ** 2
+
+
+def margin(var_a, trials_a, var_b, trials_b):
+    """Two standard errors of the difference between two scorings. A gain must be larger than this."""
+    return 2 * math.sqrt(var_a / trials_a + var_b / trials_b)
 
 
 def load(path):

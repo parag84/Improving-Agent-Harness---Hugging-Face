@@ -1,0 +1,155 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-11-16 06:06:14",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-16 06:07:02",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-11-16 06:07:07",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Cooling supply air 18 C, set point 18 C"
+  },
+  {
+   "time": "2031-11-16 06:07:11",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Equipment room temperature 54 C, limit 40 C"
+  },
+  {
+   "time": "2031-11-16 06:07:17",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Equipment load 99% of rating"
+  },
+  {
+   "time": "2031-11-16 06:07:21",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-11-16 06:07:30",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 94%, sector C 93%"
+  },
+  {
+   "time": "2031-11-16 06:07:59",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-16 06:08:23",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-11-16 06:08:29",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-11-16 06:08:36",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-11-16 06:08:37",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-11-16 06:08:38",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 97%, sector C 94%"
+  },
+  {
+   "time": "2031-11-16 06:09:09",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-11-16 06:09:10",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-11-16 06:09:16",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  }
+ ]
+}

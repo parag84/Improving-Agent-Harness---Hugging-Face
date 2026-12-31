@@ -56,52 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-05-10 20:14:02",
-   "site": "ESK",
-   "severity": "critical",
-   "text": "Mains supply lost, input voltage 0 V"
-  },
-  {
-   "time": "2031-05-10 20:14:18",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Running on battery, 36% charge remaining"
-  },
-  {
-   "time": "2031-05-10 20:14:37",
+   "time": "2031-01-01 12:31:06",
    "site": "GLD",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-01 12:31:22",
+   "site": "ALD",
    "severity": "info",
    "text": "Scheduled log backup finished"
   },
   {
-   "time": "2031-05-10 20:15:12",
-   "site": "ALD",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
+   "time": "2031-01-01 12:31:24",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-05-10 20:15:27",
-   "site": "ESK",
+   "time": "2031-01-01 12:31:52",
+   "site": "DNM",
    "severity": "minor",
-   "text": "Non-essential radio units switched off to save power"
+   "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-05-10 20:16:14",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Handover attempts from ESK above normal"
-  },
-  {
-   "time": "2031-05-10 20:16:38",
+   "time": "2031-01-01 12:32:15",
    "site": "HRF",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-01-01 12:32:18",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change set CR-2567 applied at 2031-01-01 12:25"
+  },
+  {
+   "time": "2031-01-01 12:32:35",
+   "site": "GLD",
    "severity": "minor",
    "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-05-10 20:16:44",
-   "site": "ALD",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
+   "time": "2031-01-01 12:32:41",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-01 12:32:42",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-01-01 12:32:48",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-01 12:33:09",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 99%, sector C 99%"
+  },
+  {
+   "time": "2031-01-01 12:33:45",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-01-01 12:34:10",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-01-01 12:34:11",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handovers towards HRF failing, target cell not recognised"
   }
  ]
 }

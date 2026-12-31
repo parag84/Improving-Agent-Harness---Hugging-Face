@@ -56,52 +56,94 @@
  },
  "alarms": [
   {
-   "time": "2031-09-09 11:08:06",
-   "site": "ALD",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
-  },
-  {
-   "time": "2031-09-09 11:08:19",
-   "site": "CRV",
-   "severity": "critical",
-   "text": "Equipment room temperature 58 C, limit 40 C"
-  },
-  {
-   "time": "2031-09-09 11:08:20",
-   "site": "CRV",
-   "severity": "major",
-   "text": "Cooling unit 1 stopped, compressor not running"
-  },
-  {
-   "time": "2031-09-09 11:09:00",
-   "site": "GLD",
-   "severity": "minor",
-   "text": "Handover attempts from CRV above normal"
-  },
-  {
-   "time": "2031-09-09 11:09:25",
-   "site": "CRV",
-   "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
-  },
-  {
-   "time": "2031-09-09 11:09:40",
-   "site": "BRK",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
-  },
-  {
-   "time": "2031-09-09 11:10:04",
+   "time": "2031-12-13 04:15:07",
    "site": "FNH",
    "severity": "minor",
    "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-09-09 11:10:18",
-   "site": "ALD",
+   "time": "2031-12-13 04:15:07",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-12-13 04:15:25",
+   "site": "BRK",
    "severity": "minor",
-   "text": "Handover attempts from CRV above normal"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-12-13 04:16:03",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 99%, sector C 99%"
+  },
+  {
+   "time": "2031-12-13 04:16:37",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change set CR-4370 applied at 2031-12-13 03:55, verified against the network plan"
+  },
+  {
+   "time": "2031-12-13 04:16:41",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment room temperature 38 C, limit 40 C"
+  },
+  {
+   "time": "2031-12-13 04:16:45",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-12-13 04:16:51",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-12-13 04:17:12",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-12-13 04:17:38",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-12-13 04:18:06",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handovers into HRF rejected, no free resources"
+  },
+  {
+   "time": "2031-12-13 04:18:10",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-12-13 04:18:13",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-12-13 04:18:17",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-12-13 04:18:21",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   }
  ]
 }

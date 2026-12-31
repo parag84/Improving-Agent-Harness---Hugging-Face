@@ -56,40 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-09-17 00:55:14",
+   "time": "2031-03-05 16:39:31",
    "site": "ESK",
-   "severity": "major",
-   "text": "Radio resource use: sector A 35%, sector B 38%, sector C 98%"
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
   },
   {
-   "time": "2031-09-17 00:55:30",
+   "time": "2031-03-05 16:39:35",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-03-05 16:39:51",
    "site": "FNH",
-   "severity": "info",
-   "text": "Scheduled log backup finished"
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   },
   {
-   "time": "2031-09-17 00:55:43",
+   "time": "2031-03-05 16:40:03",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to CRV"
+  },
+  {
+   "time": "2031-03-05 16:40:06",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-03-05 16:40:16",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Loss of light on fibre link to ALD"
+  },
+  {
+   "time": "2031-03-05 16:40:28",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 65 ms"
+  },
+  {
+   "time": "2031-03-05 16:40:46",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-03-05 16:40:54",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-03-05 16:41:22",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 93%, sector C 97%"
+  },
+  {
+   "time": "2031-03-05 16:41:23",
    "site": "ESK",
    "severity": "major",
-   "text": "Call set-up failures 11%, admission limit reached"
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
   },
   {
-   "time": "2031-09-17 00:56:42",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Handovers into ESK rejected, no free resources"
-  },
-  {
-   "time": "2031-09-17 00:57:01",
+   "time": "2031-03-05 16:41:36",
    "site": "GLD",
-   "severity": "info",
-   "text": "Scheduled log backup finished"
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 94%, sector C 94%"
   },
   {
-   "time": "2031-09-17 00:57:38",
-   "site": "BRK",
+   "time": "2031-03-05 16:42:02",
+   "site": "GLD",
    "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
+   "text": "Round-trip delay to core raised to 50 ms"
+  },
+  {
+   "time": "2031-03-05 16:42:35",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   }
  ]
 }

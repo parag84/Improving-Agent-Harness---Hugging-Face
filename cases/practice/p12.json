@@ -56,70 +56,100 @@
  },
  "alarms": [
   {
-   "time": "2031-09-16 07:59:03",
-   "site": "GLD",
-   "severity": "info",
-   "text": "Parameter change set CR-9284 applied 12 minutes before first alarm"
-  },
-  {
-   "time": "2031-09-16 07:59:13",
-   "site": "ESK",
-   "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
-  },
-  {
-   "time": "2031-09-16 07:59:14",
+   "time": "2031-01-26 21:25:19",
    "site": "GLD",
    "severity": "major",
-   "text": "Neighbour list and transmit settings do not match the network plan"
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-09-16 07:59:35",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
-  },
-  {
-   "time": "2031-09-16 08:00:15",
+   "time": "2031-01-26 21:25:41",
    "site": "GLD",
    "severity": "major",
-   "text": "Handover failures 24%"
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
   },
   {
-   "time": "2031-09-16 08:00:28",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Aircraft warning lamp needs replacement"
-  },
-  {
-   "time": "2031-09-16 08:00:28",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Handovers towards GLD failing, target cell not recognised"
-  },
-  {
-   "time": "2031-09-16 08:00:43",
-   "site": "BRK",
+   "time": "2031-01-26 21:25:43",
+   "site": "GLD",
    "severity": "info",
-   "text": "Security certificate expires in 41 days"
+   "text": "Backup link FNH - GLD out of service for planned work"
   },
   {
-   "time": "2031-09-16 08:00:49",
+   "time": "2031-01-26 21:25:53",
    "site": "CRV",
-   "severity": "minor",
-   "text": "Handovers towards GLD failing, target cell not recognised"
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   },
   {
-   "time": "2031-09-16 08:01:42",
+   "time": "2031-01-26 21:25:56",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-01-26 21:26:15",
    "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 97%, sector C 98%"
+  },
+  {
+   "time": "2031-01-26 21:26:25",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-01-26 21:26:31",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Equipment room temperature 37 C, limit 40 C"
+  },
+  {
+   "time": "2031-01-26 21:26:41",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into ESK rejected, no free resources"
+  },
+  {
+   "time": "2031-01-26 21:26:55",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-01-26 21:27:07",
+   "site": "DNM",
    "severity": "minor",
    "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-09-16 08:02:00",
-   "site": "BRK",
+   "time": "2031-01-26 21:27:08",
+   "site": "CRV",
    "severity": "info",
-   "text": "Operator login from maintenance terminal"
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-01-26 21:27:20",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-01-26 21:27:35",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Parameter change set CR-9998 applied at 2031-01-26 21:11, verified against the network plan"
+  },
+  {
+   "time": "2031-01-26 21:27:44",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-26 21:28:27",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
   }
  ]
 }

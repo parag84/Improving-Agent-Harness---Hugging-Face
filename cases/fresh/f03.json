@@ -1,0 +1,161 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-02-09 07:17:06",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-02-09 07:17:25",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-02-09 07:17:37",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-02-09 07:18:01",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Equipment room temperature 52 C, limit 40 C"
+  },
+  {
+   "time": "2031-02-09 07:18:09",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Equipment load 97% of rating"
+  },
+  {
+   "time": "2031-02-09 07:18:14",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-02-09 07:18:16",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Cooling supply air 18 C, set point 18 C"
+  },
+  {
+   "time": "2031-02-09 07:18:29",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-02-09 07:18:45",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-02-09 07:18:48",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-02-09 07:19:05",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-02-09 07:19:10",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 99%, sector C 94%"
+  },
+  {
+   "time": "2031-02-09 07:19:22",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 99%, sector C 95%"
+  },
+  {
+   "time": "2031-02-09 07:19:31",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-02-09 07:20:11",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-02-09 07:20:35",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-02-09 07:20:36",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  }
+ ]
+}

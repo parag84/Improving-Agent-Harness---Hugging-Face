@@ -1,0 +1,179 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-06-15 12:15:01",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-06-15 12:15:09",
+   "site": "HRF",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-06-15 12:15:40",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-06-15 12:15:44",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-06-15 12:16:06",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Battery string voltage 49.5 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-06-15 12:16:07",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-06-15 12:16:19",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-06-15 12:16:25",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-06-15 12:16:37",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-06-15 12:16:49",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 93%, sector C 99%"
+  },
+  {
+   "time": "2031-06-15 12:16:50",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-06-15 12:16:51",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Handover attempts from BRK above normal"
+  },
+  {
+   "time": "2031-06-15 12:17:04",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-06-15 12:17:04",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-06-15 12:17:13",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 94%, sector C 96%"
+  },
+  {
+   "time": "2031-06-15 12:17:46",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Equipment room temperature 44 C, limit 40 C"
+  },
+  {
+   "time": "2031-06-15 12:17:48",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handover attempts from BRK above normal"
+  },
+  {
+   "time": "2031-06-15 12:18:09",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Handover attempts from BRK above normal"
+  },
+  {
+   "time": "2031-06-15 12:18:16",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-06-15 12:18:39",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  }
+ ]
+}

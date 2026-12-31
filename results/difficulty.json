@@ -1,0 +1,67 @@
+[
+ {
+  "level": 1,
+  "file": "20261231-210506-start-level1-practice.jsonl",
+  "root_cause": 1.0,
+  "affected_site": 1.0,
+  "next_action": 0.75,
+  "score": 0.9166666666666666,
+  "all_three": 0.75,
+  "not_json": 0,
+  "runs": 60
+ },
+ {
+  "level": 2,
+  "file": "20261231-210553-start-level2-practice.jsonl",
+  "root_cause": 0.9166666666666666,
+  "affected_site": 0.9166666666666666,
+  "next_action": 0.7166666666666667,
+  "score": 0.85,
+  "all_three": 0.7166666666666667,
+  "not_json": 0,
+  "runs": 60
+ },
+ {
+  "level": 3,
+  "file": "20261231-210648-start-level3-practice.jsonl",
+  "root_cause": 0.95,
+  "affected_site": 0.95,
+  "next_action": 0.7166666666666667,
+  "score": 0.8722222222222222,
+  "all_three": 0.7166666666666667,
+  "not_json": 0,
+  "runs": 60
+ },
+ {
+  "level": 4,
+  "misses": [
+   "p02 (link_cut at FNH) affected_site: wanted FNH, got BRK, 1 of 3",
+   "p02 (link_cut at FNH) next_action: wanted reroute_traffic, got dispatch_fibre_crew, 3 of 3",
+   "p03 (overheating at CRV) next_action: wanted reduce_site_load, got dispatch_cooling_technician, 3 of 3",
+   "p04 (overheating at DNM) next_action: wanted reduce_site_load, got dispatch_cooling_technician, 1 of 3",
+   "p05 (power_failure at CRV) next_action: wanted dispatch_power_technician, got dispatch_generator, 1 of 3",
+   "p06 (link_cut at GLD) affected_site: wanted GLD, got CRV, 2 of 3",
+   "p08 (congestion at CRV) next_action: wanted rebalance_traffic, got roll_back_change, 3 of 3",
+   "p08 (congestion at CRV) root_cause: wanted congestion, got bad_configuration, 3 of 3",
+   "p09 (bad_configuration at FNH) next_action: wanted correct_parameters, got roll_back_change, 2 of 3",
+   "p12 (congestion at ESK) next_action: wanted add_capacity, got roll_back_change, 2 of 3",
+   "p12 (congestion at ESK) root_cause: wanted congestion, got bad_configuration, 2 of 3",
+   "p13 (congestion at CRV) next_action: wanted rebalance_traffic, got roll_back_change, 3 of 3",
+   "p13 (congestion at CRV) root_cause: wanted congestion, got bad_configuration, 3 of 3",
+   "p15 (bad_configuration at FNH) next_action: wanted correct_parameters, got roll_back_change, 3 of 3",
+   "p17 (congestion at ESK) next_action: wanted add_capacity, got dispatch_cooling_technician, 3 of 3",
+   "p17 (congestion at ESK) root_cause: wanted congestion, got overheating, 3 of 3",
+   "p18 (power_failure at FNH) next_action: wanted dispatch_power_technician, got dispatch_generator, 2 of 3",
+   "p19 (link_cut at CRV) next_action: wanted reroute_traffic, got dispatch_fibre_crew, 3 of 3",
+   "p20 (power_failure at DNM) next_action: wanted dispatch_generator, got dispatch_power_technician, 1 of 3"
+  ],
+  "file": "20261231-211248-start-level4-practice.jsonl",
+  "root_cause": 0.8166666666666667,
+  "affected_site": 0.95,
+  "next_action": 0.5,
+  "score": 0.7555555555555555,
+  "all_three": 0.4666666666666667,
+  "not_json": 0,
+  "runs": 60
+ }
+]

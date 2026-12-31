@@ -34,6 +34,14 @@ class Scorer(unittest.TestCase):
     def test_missing_field_and_average(self):
         self.assertAlmostEqual(self.s('{"root_cause":"link_cut"}', json.dumps(A))["score"], 2 / 3)
 
+    def test_noise_comes_from_repeats_even_when_the_averages_match(self):
+        right, wrong = json.dumps(A), "no"
+        rows = [{"case": c, "reply": r} for c, rs in (("p01", [right, wrong]), ("p02", [wrong, right])) for r in rs]
+        var = score.spread(rows, {"p01": A, "p02": A})   # each case varies by 0.5, and 0.5 * 2 / 2**2 = 0.25
+        self.assertAlmostEqual(var, 0.25)
+        self.assertAlmostEqual(score.margin(var, 2, var, 2), 1.0)
+        self.assertEqual(score.spread([{"case": "p01", "reply": right}] * 3, {"p01": A}), 0)
+
     def test_failed_calls_are_refused(self):
         with self.assertRaises(ValueError):
             score.score([{"case": "p01", "error": "not signed in"}], {"p01": A})
@@ -41,7 +49,7 @@ class Scorer(unittest.TestCase):
 
 class Cases(unittest.TestCase):
     def test_balance_and_solvable_at_every_level(self):
-        for level in (1, 2, 3):
+        for level in (1, 2, 3, 4, 5):
             data = generate.build(7, level, {"practice": 4, "heldout": 2})
             self.assertEqual([len(data["practice"]), len(data["heldout"])], [20, 10])
             for split, n in (("practice", 4), ("heldout", 2)):

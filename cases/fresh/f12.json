@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-04-20 16:23:15",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-04-20 16:23:30",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-04-20 16:24:02",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 96%, sector C 99%"
+  },
+  {
+   "time": "2031-04-20 16:24:15",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-04-20 16:24:42",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change set CR-9083 applied at 2031-04-20 16:05, verified against the network plan"
+  },
+  {
+   "time": "2031-04-20 16:24:44",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-04-20 16:25:00",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Equipment room temperature 37 C, limit 40 C"
+  },
+  {
+   "time": "2031-04-20 16:25:02",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-04-20 16:25:06",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-04-20 16:25:17",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into FNH rejected, no free resources"
+  },
+  {
+   "time": "2031-04-20 16:25:24",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Handovers into FNH rejected, no free resources"
+  },
+  {
+   "time": "2031-04-20 16:25:44",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-04-20 16:25:47",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-04-20 16:26:13",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-04-20 16:26:40",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  }
+ ]
+}

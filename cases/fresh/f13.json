@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-04-13 04:34:34",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-13 04:34:40",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-04-13 04:34:40",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-04-13 04:34:44",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-13 04:34:53",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-13 04:35:00",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Loss of light on fibre link to GLD"
+  },
+  {
+   "time": "2031-04-13 04:35:16",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-13 04:35:17",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to CRV"
+  },
+  {
+   "time": "2031-04-13 04:35:25",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-04-13 04:35:28",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-04-13 04:35:53",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-04-13 04:35:56",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 93%, sector C 95%"
+  },
+  {
+   "time": "2031-04-13 04:36:39",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-04-13 04:36:59",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 63 ms"
+  },
+  {
+   "time": "2031-04-13 04:37:06",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  }
+ ]
+}

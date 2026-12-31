@@ -56,52 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-06-04 10:00:10",
-   "site": "ESK",
+   "time": "2031-02-01 20:35:20",
+   "site": "FNH",
    "severity": "critical",
-   "text": "Equipment room temperature 52 C, limit 40 C"
+   "text": "Mains supply dip for 2 s, supply now normal"
   },
   {
-   "time": "2031-06-04 10:00:10",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Cooling units running normally, equipment load 97% of rating"
+   "time": "2031-02-01 20:35:26",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
   },
   {
-   "time": "2031-06-04 10:00:16",
-   "site": "BRK",
+   "time": "2031-02-01 20:35:44",
+   "site": "ALD",
    "severity": "minor",
    "text": "Cabinet door open"
   },
   {
-   "time": "2031-06-04 10:00:40",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Handover attempts from ESK above normal"
-  },
-  {
-   "time": "2031-06-04 10:01:10",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
-  },
-  {
-   "time": "2031-06-04 10:01:39",
-   "site": "FNH",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
-  },
-  {
-   "time": "2031-06-04 10:01:40",
-   "site": "CRV",
-   "severity": "minor",
-   "text": "Fan 3 speed below nominal, temperature 24 C"
-  },
-  {
-   "time": "2031-06-04 10:02:30",
+   "time": "2031-02-01 20:35:57",
    "site": "GLD",
    "severity": "minor",
    "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-02-01 20:36:16",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment room temperature 57 C, limit 40 C"
+  },
+  {
+   "time": "2031-02-01 20:36:20",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment load 99% of rating"
+  },
+  {
+   "time": "2031-02-01 20:36:20",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Cooling supply air 18 C, set point 18 C"
+  },
+  {
+   "time": "2031-02-01 20:36:55",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-02-01 20:36:59",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-02-01 20:37:18",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 94%, sector C 97%"
+  },
+  {
+   "time": "2031-02-01 20:37:47",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-02-01 20:38:09",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-02-01 20:38:09",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-02-01 20:38:10",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   }
  ]
 }

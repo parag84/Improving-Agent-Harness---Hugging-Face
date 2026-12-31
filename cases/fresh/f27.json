@@ -1,0 +1,155 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-10-22 17:57:06",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-10-22 17:57:22",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-10-22 17:58:02",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-10-22 17:58:03",
+   "site": "VEX",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-10-22 17:58:06",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-10-22 17:58:16",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change set CR-3950 applied at 2031-10-22 17:51"
+  },
+  {
+   "time": "2031-10-22 17:58:18",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-10-22 17:58:25",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-10-22 17:58:31",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Handovers towards SEL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-10-22 17:58:34",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 97%, sector C 97%"
+  },
+  {
+   "time": "2031-10-22 17:58:54",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-10-22 17:59:01",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Handovers towards SEL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-10-22 17:59:03",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-10-22 17:59:19",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-10-22 17:59:33",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 94%, sector C 95%"
+  },
+  {
+   "time": "2031-10-22 18:00:14",
+   "site": "UMB",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  }
+ ]
+}

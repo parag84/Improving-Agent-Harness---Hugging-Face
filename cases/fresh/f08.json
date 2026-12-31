@@ -1,0 +1,161 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-16 12:39:11",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-05-16 12:39:39",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-05-16 12:39:42",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-05-16 12:40:00",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Cooling supply air 33 C, set point 18 C"
+  },
+  {
+   "time": "2031-05-16 12:40:12",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment load 51% of rating"
+  },
+  {
+   "time": "2031-05-16 12:40:18",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment room temperature 55 C, limit 40 C"
+  },
+  {
+   "time": "2031-05-16 12:40:24",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-05-16 12:40:26",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-05-16 12:40:38",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-05-16 12:40:40",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-05-16 12:41:00",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-16 12:41:25",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-16 12:41:42",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-05-16 12:41:44",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-05-16 12:41:49",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-05-16 12:41:50",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 97%, sector C 98%"
+  },
+  {
+   "time": "2031-05-16 12:42:23",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  }
+ ]
+}

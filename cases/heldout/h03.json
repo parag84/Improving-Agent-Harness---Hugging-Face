@@ -56,52 +56,100 @@
  },
  "alarms": [
   {
-   "time": "2031-12-17 09:29:14",
-   "site": "BRK",
+   "time": "2031-09-05 15:42:26",
+   "site": "GLD",
    "severity": "critical",
-   "text": "Loss of light on fibre link to ESK"
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   },
   {
-   "time": "2031-12-17 09:29:14",
-   "site": "ESK",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to BRK"
-  },
-  {
-   "time": "2031-12-17 09:29:19",
-   "site": "FNH",
+   "time": "2031-09-05 15:42:26",
+   "site": "CRV",
    "severity": "minor",
-   "text": "Ground-water sensor in cable pit wet"
+   "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-12-17 09:29:35",
-   "site": "BRK",
-   "severity": "major",
-   "text": "Routing neighbour ESK down"
+   "time": "2031-09-05 15:42:37",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
   },
   {
-   "time": "2031-12-17 09:30:14",
-   "site": "FNH",
+   "time": "2031-09-05 15:42:38",
+   "site": "HRF",
    "severity": "minor",
    "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-12-17 09:30:57",
-   "site": "DNM",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-12-17 09:31:09",
+   "time": "2031-09-05 15:42:42",
    "site": "CRV",
-   "severity": "minor",
-   "text": "Cabinet door open"
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
   },
   {
-   "time": "2031-12-17 09:31:19",
+   "time": "2031-09-05 15:42:50",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-09-05 15:43:06",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-09-05 15:43:10",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-09-05 15:43:14",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Parameter change set CR-6297 applied at 2031-03-05 15:42"
+  },
+  {
+   "time": "2031-09-05 15:43:38",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-09-05 15:43:49",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers towards DNM failing, target cell not recognised"
+  },
+  {
+   "time": "2031-09-05 15:43:55",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 97%, sector C 94%"
+  },
+  {
+   "time": "2031-09-05 15:44:29",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handovers towards DNM failing, target cell not recognised"
+  },
+  {
+   "time": "2031-09-05 15:44:47",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 98%, sector C 99%"
+  },
+  {
+   "time": "2031-09-05 15:44:48",
    "site": "ESK",
-   "severity": "critical",
-   "text": "Heartbeat lost, site unreachable"
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-09-05 15:45:06",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   }
  ]
 }

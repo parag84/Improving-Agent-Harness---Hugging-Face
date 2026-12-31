@@ -1,0 +1,155 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-18 12:54:14",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-01-18 12:54:40",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-01-18 12:55:00",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-01-18 12:55:07",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Battery string voltage 50.5 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-01-18 12:55:43",
+   "site": "UMB",
+   "severity": "minor",
+   "text": "Handover attempts from RAV above normal"
+  },
+  {
+   "time": "2031-01-18 12:55:45",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Handover attempts from RAV above normal"
+  },
+  {
+   "time": "2031-01-18 12:55:49",
+   "site": "QUL",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-01-18 12:55:54",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-01-18 12:55:57",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-01-18 12:56:05",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Equipment room temperature 43 C, limit 40 C"
+  },
+  {
+   "time": "2031-01-18 12:56:09",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-18 12:56:10",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 94%, sector C 95%"
+  },
+  {
+   "time": "2031-01-18 12:56:13",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-01-18 12:56:15",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 98%, sector C 99%"
+  },
+  {
+   "time": "2031-01-18 12:56:21",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-01-18 12:57:20",
+   "site": "MOR",
+   "severity": "minor",
+   "text": "Handover attempts from RAV above normal"
+  }
+ ]
+}
