@@ -93,6 +93,48 @@ def problem_with(text, current):
     return None
 
 
+def practice_noise(files):
+    """Pools every trial of the starting harness, then asks how far apart two 3-trial scores can drift."""
+    loaded = [score.load(HERE / "results" / f) for f in files]
+    var = score.spread([r for rows, _ in loaded for r in rows], loaded[0][1])
+    return score.margin(var, PRACTICE_TRIALS, var, PRACTICE_TRIALS)
+
+
+def recheck(state):
+    """Older logs measured noise as the gap between two scores, which can be zero by luck. Measure it
+    again from the saved replies and apply the keep rule again to any round already run."""
+    if state.get("noise_method") == "repeats":
+        return
+    old = state["noise"]
+    state.update(noise=practice_noise([p["file"] for p in state["practice"]]), noise_method="repeats",
+                 best=str((VERSIONS / "start").relative_to(HERE)),
+                 best_score=sum(p["score"] for p in state["practice"]) / 2,
+                 best_files=[p["file"] for p in state["practice"]])
+    print(f"Noise measured again from the saved replies: {state['noise']:.1%}, was {old:.1%}")
+    for i, r in enumerate(state["rounds"]):
+        if r["rejected"]:
+            continue
+        r["had_to_beat"], before = state["best_score"] + state["noise"], r["kept"]
+        r["kept"] = beats(r["practice_score"], r["had_to_beat"])
+        if r["kept"]:
+            state.update(best=r["harness"], best_score=r["practice_score"], best_files=[r["practice"]["file"]])
+        print(f"Round {r['round']}: {'kept' if r['kept'] else 'discarded'}, scored {r['practice_score']:.1%}, had to beat {r['had_to_beat']:.1%}")
+        if r["kept"] != before and state["rounds"][i + 1:]:
+            state["set_aside"] = state["rounds"][i + 1:]
+            del state["rounds"][i + 1:]
+            for later in state["set_aside"]:
+                old_dir = VERSIONS / f"round-{later['round']}"
+                old_dir.rename(VERSIONS / f"set-aside-round-{later['round']}")
+            print("Later rounds started from a change that is no longer kept, so they are set aside and run again.")
+            break
+    save(state)
+    print()
+
+
+def beats(new, bar):
+    return new > bar + 1e-9   # an exact tie is not a gain
+
+
 def start():
     if LOG.exists():
         sys.exit(f"{LOG} exists already. Move the results folder away to begin again.")
@@ -120,7 +162,7 @@ def start():
     b = measure("practice", PRACTICE_TRIALS, first, "start-again")
     best = (a["score"] + b["score"]) / 2
     state = {"started": datetime.now().isoformat(timespec="seconds"), "heldout_fingerprint": fingerprint("heldout"),
-             "noise": abs(a["score"] - b["score"]), "best": first, "best_score": best, "level": level, "levels_tried": tried,
+             "noise": practice_noise([a["file"], b["file"]]), "noise_method": "repeats", "best": first, "best_score": best, "level": level, "levels_tried": tried,
              "best_files": [a["file"], b["file"]], "practice": [a, b], "rounds": []}
     state["heldout_start"] = measure("heldout", HELDOUT_TRIALS, first, "start")
     save(state)
@@ -129,6 +171,7 @@ def start():
 
 def rounds():
     state = load_state("rounds")
+    recheck(state)
     claude = shutil.which("claude")
     while len(state["rounds"]) < ROUNDS:
         n = len(state["rounds"]) + 1
@@ -158,7 +201,7 @@ def rounds():
             entry["harness"] = keep_version(folder, text)
             m = measure("practice", PRACTICE_TRIALS, entry["harness"], f"round-{n}")
             entry.update(practice_score=m["score"], practice=m, had_to_beat=state["best_score"] + state["noise"])
-            entry["kept"] = m["score"] > entry["had_to_beat"] + 1e-9   # an exact tie is not a gain
+            entry["kept"] = beats(m["score"], entry["had_to_beat"])
             if entry["kept"]:
                 state.update(best=entry["harness"], best_score=m["score"], best_files=[m["file"]])
             print(f"Round {n} {'KEPT' if entry['kept'] else 'DISCARDED'}: {m['score']:.1%}, had to beat {entry['had_to_beat']:.1%}\n")
@@ -169,6 +212,8 @@ def rounds():
 
 def finish():
     state = load_state("finish")
+    if state.get("noise_method") != "repeats":
+        sys.exit("Run 'python evolve.py rounds' first, so the rounds are checked against the corrected noise.")
     if fingerprint("heldout") != state["heldout_fingerprint"]:
         sys.exit("The held-out cases or answers changed since the start, so the comparison would not be fair.")
     first = str((VERSIONS / "start").relative_to(HERE))
@@ -186,6 +231,13 @@ def finish():
     for label, k in rows:
         p0 = (pa[k] + pb[k]) / 2
         out.append(f"| {label} | {p0:.1%} | {(p1[k] if p1 else p0):.1%} | {state['heldout_before'][k]:.1%} | {state['heldout_after'][k]:.1%} |")
+    var = [score.spread(*score.load(HERE / "results" / state[k]["file"])) for k in ("heldout_before", "heldout_after")]
+    bar = score.margin(var[0], HELDOUT_TRIALS, var[1], HELDOUT_TRIALS)
+    gain = state["heldout_after"]["score"] - state["heldout_before"]["score"]
+    state.update(heldout_gain=gain, heldout_noise=bar)
+    save(state)
+    out += ["", f"Held-out change: {gain * 100:+.1f} points, noise {bar * 100:.1f} points, so it is "
+                f"{'larger than' if beats(gain, bar) else 'not larger than'} the noise."]
     out += ["", f"Changes kept: {len(kept)} of {len(state['rounds'])}. Run-to-run noise on practice: {state['noise']:.1%}."]
     if not kept:
         out.append("No change was kept, so both held-out columns use the same harness and any difference is noise.")

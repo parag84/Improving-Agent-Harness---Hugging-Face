@@ -86,6 +86,39 @@ class Loop(unittest.TestCase):
         self.assertEqual((s["level"], [t["level"] for t in s["levels_tried"]]), (4, [1, 2, 3, 4]))
         self.assertIn("next_action: wanted", s["levels_tried"][-1]["misses"][0])
 
+    def old_log(self, scores):
+        """A log from before the noise fix: noise 0, so every small rise was kept."""
+        evolve.start()
+        s = json.loads(evolve.LOG.read_text())
+        s.update(noise=0, best_score=scores[-1])
+        s.pop("noise_method")
+        for n, v in enumerate(scores, 1):
+            folder = evolve.VERSIONS / f"round-{n}"
+            evolve.keep_version(folder, f"root_cause affected_site next_action old{n}")
+            s["rounds"].append({"round": n, "rejected": None, "kept": True, "practice_score": v, "reason": "r",
+                                "harness": str(folder.relative_to(self.tmp)), "practice": {**s["practice"][0], "score": v}})
+        evolve.save(s)
+
+    def test_old_log_small_gains_are_undone_and_later_rounds_run_again(self):
+        self.old_log([0.68, 0.70, 0.72])
+        self.ideas = ["root_cause affected_site next_action v%d" % i for i in range(2)]
+        with mock.patch.object(evolve, "practice_noise", lambda files: 0.04):
+            evolve.rounds()
+        s = json.loads(evolve.LOG.read_text())
+        self.assertEqual([(r["round"], r["kept"]) for r in s["rounds"]], [(1, False), (2, False), (3, False)])
+        self.assertEqual((len(s["set_aside"]), len(self.sent)), (2, 2))
+        self.assertTrue(s["best"].endswith("start"))
+        self.assertTrue((evolve.VERSIONS / "set-aside-round-3").exists())
+
+    def test_old_log_clear_gain_stands(self):
+        self.old_log([0.90])
+        self.ideas = ["root_cause affected_site next_action v%d" % i for i in range(2)]
+        with mock.patch.object(evolve, "practice_noise", lambda files: 0.04):
+            evolve.rounds()
+        s = json.loads(evolve.LOG.read_text())
+        self.assertEqual([r["kept"] for r in s["rounds"]], [True, False, False])
+        self.assertAlmostEqual(s["rounds"][1]["had_to_beat"], 0.94)
+
     def test_gain_equal_to_the_noise_is_not_kept(self):
         evolve.start()
         s = json.loads(evolve.LOG.read_text())
