@@ -34,6 +34,18 @@ def score(rows, answers):
     return out
 
 
+def misses(rows, answers):
+    """One line per kind of mistake: case, field, right answer, what Haiku said, how often."""
+    seen = {}
+    for r in rows:
+        got, want = parse(r["reply"]) or {}, answers[r["case"]]
+        for f in FIELDS:
+            if got.get(f) != want[f]:
+                k = f"{r['case']} ({want['root_cause']} at {want['affected_site']}) {f}: wanted {want[f]}, got {got.get(f)}"
+                seen[k] = seen.get(k, 0) + 1
+    return [f"{k}, {n} of {sum(r['case'] == k[:3] for r in rows)}" for k, n in sorted(seen.items())]
+
+
 def load(path):
     rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l]
     answers = json.loads((HERE / "answers" / f"{rows[0]['split']}.json").read_text(encoding="utf-8")) if rows else {}

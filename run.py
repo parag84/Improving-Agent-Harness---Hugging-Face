@@ -74,13 +74,17 @@ def run(split, cases=None, trials=1, harness="harness", name="run", model=MODEL)
             row.update({"first_error": row.pop("error")}, **ask(claude, model, text, case_text(json.loads(raw))))
         return row
 
+    done = 0
     jobs = [(t, c) for t in range(1, trials + 1) for c in ids]
     with out.open("w", encoding="utf-8") as log, ThreadPoolExecutor(WORKERS) as pool:
         for row in pool.map(one, jobs):
             log.write(json.dumps(row) + "\n")
             log.flush()
-            print(f"  {row['case']} trial {row['trial']}: " +
-                  (f"FAILED, {row['error']}" if "error" in row else f"answered in {row['seconds']} s"))
+            done += 1
+            if "error" in row:
+                print(f"  {row['case']} trial {row['trial']}: FAILED, {row['error']}")
+            elif done % 20 == 0 or done == len(jobs):
+                print(f"  {done} of {len(jobs)} answered")
             if "error" in row:
                 pool.shutdown(cancel_futures=True)
                 sys.exit(f"Stopped, because a failed call is not a wrong answer. Log: {out}")

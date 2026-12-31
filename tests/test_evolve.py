@@ -17,7 +17,7 @@ class Loop(unittest.TestCase):
         shutil.copytree(ROOT / "harness", self.tmp / "harness")
         self.data = generate.build(7, 1, {"practice": 4, "heldout": 2})
         generate.write(self.data, self.tmp)
-        self.truth = {run.case_text(c): a for level in (1, 2, 3) for rows in
+        self.truth = {run.case_text(c): a for level in evolve.LEVELS for rows in
                       generate.build(7, level, {"practice": 4, "heldout": 2}).values() for c, a in rows}
         self.ideas, self.sent = [], []
         for target, value in [(run, {"HERE": self.tmp}), (score, {"HERE": self.tmp}),
@@ -75,7 +75,16 @@ class Loop(unittest.TestCase):
         self.assertFalse(evolve.LOG.exists())
         self.assertFalse(list((self.tmp / "results").glob("*-heldout.jsonl")))
         tried = json.loads((self.tmp / "results" / "difficulty.json").read_text())
-        self.assertEqual([t["level"] for t in tried], [1, 2, 3])
+        self.assertEqual([t["level"] for t in tried], [1, 2, 3, 4, 5])
+
+    def test_start_carries_on_after_levels_already_tried(self):
+        (self.tmp / "results").mkdir()
+        old = [{"level": n, "score": 0.9, "root_cause": 1, "affected_site": 1, "next_action": 0.7, "all_three": 0.7} for n in (1, 2, 3)]
+        (self.tmp / "results" / "difficulty.json").write_text(json.dumps(old))
+        evolve.start()   # the stand-in scores 66.7%, so level 4 is accepted
+        s = json.loads(evolve.LOG.read_text())
+        self.assertEqual((s["level"], [t["level"] for t in s["levels_tried"]]), (4, [1, 2, 3, 4]))
+        self.assertIn("next_action: wanted", s["levels_tried"][-1]["misses"][0])
 
     def test_gain_equal_to_the_noise_is_not_kept(self):
         evolve.start()

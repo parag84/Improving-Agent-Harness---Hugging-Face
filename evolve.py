@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 OPUS = "claude-opus-5-6"
 LOG, VERSIONS = HERE / "results" / "experiment.json", HERE / "results" / "harness-versions"
 ROUNDS, PRACTICE_TRIALS, HELDOUT_TRIALS, LIMIT = 3, 3, 5, 0.80
-SEED = 7
+SEED, LEVELS = 7, (1, 2, 3, 4, 5)
 ROLE = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm bursts.
 You see its current instructions, the practice cases it got wrong with the right answers, and what
 earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind.
@@ -97,19 +97,23 @@ def start():
     if LOG.exists():
         sys.exit(f"{LOG} exists already. Move the results folder away to begin again.")
     first = keep_version(VERSIONS / "start", run.harness_text(HERE / "harness"))
-    tried = []
-    for level in (1, 2, 3):
+    note = HERE / "results" / "difficulty.json"
+    tried = json.loads(note.read_text(encoding="utf-8")) if note.exists() else []
+    if tried:
+        print("Already too easy: " + ", ".join(f"level {t['level']} at {t['score']:.1%}" for t in tried) + "\n")
+    for level in LEVELS[len(tried):]:
         generate.write(generate.build(SEED, level, {"practice": 4, "heldout": 2}), HERE)
         if check_solvable.main(HERE):
             sys.exit("A case has no single answer. Nothing was run.")
         a = measure("practice", PRACTICE_TRIALS, first, f"start-level{level}")
-        tried.append({"level": level, **a})
-        (HERE / "results" / "difficulty.json").write_text(json.dumps(tried, indent=1), encoding="utf-8")
+        tried.append({"level": level, "misses": score.misses(*score.load(HERE / "results" / a["file"])), **a})
+        print("Mistakes on practice:\n  " + "\n  ".join(tried[-1]["misses"] or ["none"]) + "\n")
+        note.write_text(json.dumps(tried, indent=1), encoding="utf-8")
         if a["score"] <= LIMIT:
             break
         print(f"Difficulty {level} is too easy: {a['score']:.1%} is above {LIMIT:.0%}.\n")
     else:
-        print("STOPPED: practice is above 80% at all 3 difficulty levels. The held-out set was not run.\n"
+        print("STOPPED: practice is above 80% at every difficulty level. The held-out set was not run.\n"
               + "\n".join(f"  Level {t['level']}: score {t['score']:.1%}, cause {t['root_cause']:.1%}, site "
                           f"{t['affected_site']:.1%}, action {t['next_action']:.1%}, all three {t['all_three']:.1%}" for t in tried))
         return

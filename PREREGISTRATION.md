@@ -18,3 +18,10 @@ practice set.
 Any other pattern (for example held-out rises but the fresh cases do not) is reported as mixed.
 All outcomes are reported as they fall. If practice starts above 80%, the cases are made harder and
 both sets rebuilt before any harness change; every difficulty level tried is reported.
+
+## Added 31 December 2026, before any harness change
+
+Practice was above 80% at all 3 planned difficulty levels: 91.7%, 85.0% and 87.2%. The held-out set
+was not run. Levels 4 and 5 were added, in which side effects look like faults of their own and
+alarms give readings instead of verdicts. The success rules, the score and the 80% limit are
+unchanged. The first level at or below 80% is used.

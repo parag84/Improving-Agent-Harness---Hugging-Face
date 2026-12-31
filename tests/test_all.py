@@ -41,7 +41,7 @@ class Scorer(unittest.TestCase):
 
 class Cases(unittest.TestCase):
     def test_balance_and_solvable_at_every_level(self):
-        for level in (1, 2, 3):
+        for level in (1, 2, 3, 4, 5):
             data = generate.build(7, level, {"practice": 4, "heldout": 2})
             self.assertEqual([len(data["practice"]), len(data["heldout"])], [20, 10])
             for split, n in (("practice", 4), ("heldout", 2)):
