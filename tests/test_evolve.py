@@ -62,7 +62,7 @@ class Loop(unittest.TestCase):
         evolve.checks()
         text = (self.tmp / "results" / "checks.md").read_text()
         for line in ("Haiku, one-shot rewrite | 66.7%", "Opus, starting harness | 100.0%", "second network only | 100.0%",
-                     "Result under the rules fixed in advance: SUPPORTED"):
+                     "Result under PREREGISTRATION.md, including its dated additions: SUPPORTED"):
             self.assertIn(line, text)
         self.assertNotIn("RIGHT ANSWER", self.sent[-1])   # the one-shot rewrite sees no case or answer
         self.assertNotIn("ALARMS", self.sent[-1])
