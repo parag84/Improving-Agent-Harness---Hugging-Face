@@ -324,7 +324,7 @@ def checks():
     out += ["", f"One-shot rewrite on practice: {sp['score']:.1%}."]
     for label, c in (("Held-out gain", held), ("Fresh gain", fresh), ("Final harness over the one-shot rewrite, held-out", loop)):
         out.append(f"{label}: {c['gain'] * 100:+.1f} points, noise {c['noise'] * 100:.1f} points.")
-    out += ["", f"Result under the rules fixed in advance: {verdict}"]
+    out += ["", f"Result under PREREGISTRATION.md, including its dated additions: {verdict}"]
     (HERE / "results" / "checks.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 

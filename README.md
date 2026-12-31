@@ -11,6 +11,7 @@ Needs Python 3.9 or later and Claude Code, signed in. Nothing to install.
     python run.py practice --trials 3        ask Haiku the practice cases
     python score.py results/<file>.jsonl     score a run
     python -m unittest discover -s tests     test the scorer and generator
+    python publish.py                        check results for private details, then commit and push
 
 ## The experiment
 
@@ -21,12 +22,33 @@ Needs Python 3.9 or later and Claude Code, signed in. Nothing to install.
 
 `results/` keeps every reply, every harness version and the exact text Opus was sent.
 
-`PREREGISTRATION.md` holds the success rules, committed before any model run.
+`PREREGISTRATION.md` holds the success rules, committed before any model run, and the later additions.
 
-## Status
+## Results
 
-Difficulty level 4 is used, because Haiku scored above 80% on levels 1 to 3. The starting harness
-scored 75.6% on practice. The full results will be added once every check has run.
+One rewrite of the instructions by Opus, guided by practice mistakes, took Haiku from 78.0% to 100.0%
+on cases the loop never saw. The model did not change.
+
+| Haiku | Starting harness | Final harness | Gain | Noise |
+|---|---|---|---|---|
+| Practice, 20 cases | 75.6% | 100.0% | +24.4 | 6.0 |
+| Held-out, 10 cases | 78.0% | 100.0% | +22.0 | 4.0 |
+| Fresh, 50 cases | 74.9% | 100.0% | +25.1 | 1.5 |
+
+A rewrite by Opus with no feedback scored 78.7% on held-out. Opus itself, with the starting harness,
+scored 93.3%. The full tables are in `results/before-after.md` and `results/checks.md`.
+
+**Read this with care:**
+
+- About 17 of the 22 held-out points come from the next action. The starting harness did not state the
+  rules for choosing one. The loop learned them from practice answers, so this shows supplied knowledge
+  more than better reasoning.
+- One of the 3 planned rounds ran, because no practice mistakes were left after it.
+- Levels 1 to 3 were too easy (91.7%, 85.0%, 87.2%), so level 4 was used.
+- The success rules had additions after the first scores were seen, including the way noise is measured.
+  `PREREGISTRATION.md` says what was known each time. The result is the same under the first version.
+  `results/checks.md` calls them "rules fixed in advance", which leaves out those additions.
+- All cases come from one generator. Nothing here shows results on a real network.
 
 ## Source
 
