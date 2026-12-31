@@ -1,7 +1,7 @@
-"""Build the harder cases: 20 invented sites, 0 to 3 overlapping faults, 40 to 80 or so alarms.
+"""Build the harder cases: 20 invented sites, 0 to 5 overlapping faults, about 25 to 170 alarms.
 
 python generate.py --level 2 --seed 21 --cases 3     print cases and answers, to look at them
-Everything is made up. Levels 1 to 4 add faults, noise and misleading events.
+Everything is made up. Levels 1 to 6 add faults, noise and misleading events.
 """
 import argparse, random
 from datetime import datetime, timedelta
@@ -24,7 +24,9 @@ CAUSES = ["power_failure", "fibre_cut", "overheating", "congestion", "bad_config
 LEVELS = {1: {"faults": [0, 1, 1, 1, 2, 2, 2, 3], "noise": 22, "traps": 3},
           2: {"faults": [0, 1, 1, 2, 2, 2, 2, 3, 3, 3], "noise": 28, "traps": 5},
           3: {"faults": [0, 1, 2, 2, 2, 3, 3, 3, 3, 3], "noise": 32, "traps": 7},
-          4: {"faults": [0, 2, 2, 3, 3, 3, 3, 3, 3, 3], "noise": 36, "traps": 10}}
+          4: {"faults": [0, 2, 2, 3, 3, 3, 3, 3, 3, 3], "noise": 36, "traps": 10},
+          5: {"faults": [0, 3, 3, 3, 4, 4, 4, 4, 5, 5], "noise": 60, "traps": 12},
+          6: {"faults": [0, 3, 4, 4, 4, 5, 5, 5, 5, 5], "noise": 110, "traps": 16}}
 
 
 def network(key):

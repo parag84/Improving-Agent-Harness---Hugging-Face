@@ -1,5 +1,5 @@
 """Score replies in plain code. No model judges another model."""
-import json, random
+import json, random, re
 
 PARTS = ("cause", "location", "action")
 
@@ -16,7 +16,13 @@ def parse(reply):
             if isinstance(got, dict) and isinstance(got.get("faults"), list) and all(isinstance(f, dict) for f in got["faults"]):
                 found = got["faults"]
         i = reply.find("{", end)
-    return found
+    return [{**f, "location": place(f.get("location"))} for f in found] if found is not None else None
+
+
+def place(said):
+    """'cable route R58' and 'CAX Caxmere' name one place clearly, so they count as R58 and CAX."""
+    ids = set(re.findall(r"\b(?:R\d+|[A-Z]{3})\b", str(said)))
+    return ids.pop() if len(ids) == 1 else str(said)
 
 
 def credit(want, got):

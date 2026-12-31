@@ -124,6 +124,7 @@ def pilot_cases(level):
 
 def try_out():
     cases = dict(list(generate.build(f"try-{SEED}", 2, 10, prefix="x").items())[:3])
+    (RESULTS / "replies" / "try.jsonl").unlink(missing_ok=True)      # always a fresh check
     rows = answers_for(cases, 1, start_harness(), "try")
     for r in rows:
         right = cases[r["case"]][1]

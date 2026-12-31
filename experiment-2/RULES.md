@@ -43,3 +43,13 @@ turned out, which is why each loop's result is shown.
 
 Failed calls are asked again and never scored as wrong. Any later change to this file is dated and says
 what had been seen.
+
+## Added 31 December 2026, after the 3-case test and before the pilot
+
+The 3-case test used throwaway cases that appear in no other set. Haiku found every fault in all three.
+
+- **Location format.** One right answer said "cable route R58" where the answer is R58, and scored 0%.
+  A rewrite could have gained points just by fixing that. The scorer now accepts a location that names
+  one place clearly, and the starting harness asks for the ID only.
+- **Harder levels.** Because the cases may prove too easy at level 2, levels 5 and 6 were added, with up
+  to 5 faults and more alarms. The way the level is chosen has not changed.

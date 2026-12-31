@@ -34,6 +34,8 @@ cut off from the core. Count each fault as if it were the only new one, with the
 says are out of service still out. If two are equal, list first the one whose earliest evidence came
 first. Correct the times from a site whose clock is wrong before comparing them.
 
+Location: give only the ID, such as ABC for a site or R99 for a cable route.
+
 Evidence: the IDs of the alarms that directly show the fault, not its side effects.
 
 Reply with one JSON object and nothing else:

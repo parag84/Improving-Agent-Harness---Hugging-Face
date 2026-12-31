@@ -53,14 +53,14 @@ scored 93.3%. The full tables are in `results/before-after.md` and `results/chec
 ## Second, harder experiment
 
 `experiment-2/` asks a harder question: if the harness states every rule from the start, can feedback
-still improve how Haiku works? It has 20 sites, up to 3 overlapping faults, three separate loops and
+still improve how Haiku works? It has 20 sites, several overlapping faults, three separate loops and
 100 held-out cases. `experiment-2/RULES.md` holds its success rules. It has no results yet.
 
     python experiment-2/evolve.py try        3 cases, to check it works
     python experiment-2/evolve.py pilot      find the difficulty on throwaway cases
     python publish.py                        put the difficulty and the rules on record
     python experiment-2/evolve.py full       everything else; run it again to resume
-    python experiment-2/solve.py             prove 4,000 generated cases each have one answer
+    python experiment-2/solve.py             prove 4,800 generated cases each have one answer
     python -m unittest discover -s experiment-2/tests
 
 ## Source

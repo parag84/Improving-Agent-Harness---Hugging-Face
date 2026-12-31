@@ -30,7 +30,7 @@ class Cases(unittest.TestCase):
         self.assertEqual((len(texts), len(set(texts))), (160, 160))
 
     def test_same_cases_in_every_new_python_process(self):
-        code = "import evolve; print([evolve.fingerprint(evolve.build_sets(n)) for n in (1, 2, 3, 4)], evolve.fingerprint({n: evolve.pilot_cases(n) for n in (1, 2, 3, 4)}))"
+        code = "import evolve, generate; print([evolve.fingerprint(evolve.build_sets(n)) for n in generate.LEVELS], evolve.fingerprint({n: evolve.pilot_cases(n) for n in generate.LEVELS}))"
         seen = {subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": h}, capture_output=True, text=True, check=True).stdout
                 for h in ("1", "2", "3")}
         self.assertEqual(len(seen), 1)
@@ -56,6 +56,10 @@ class Scorer(unittest.TestCase):
     def test_reads_the_last_answer_after_working(self):
         self.assertEqual(score.parse('First {"faults": [{"a": 1}]} then {x} so\n```json\n{"faults": []}\n```'), [])
         self.assertIsNone(score.parse('{"faults": "none"}'))
+
+    def test_clear_places_count_and_unclear_ones_do_not(self):
+        self.assertEqual([score.place(x) for x in ("cable route R58", "CAX Caxmere", "R58", "R58 or R40", None)], ["R58", "CAX", "R58", "R58 or R40", "None"])
+        self.assertEqual(score.mark(says(POWER, ("fibre_cut", "Route R40") + CUT[2:]), ANSWER)["score"], 1)
 
     def test_failed_calls_are_never_scored(self):
         with self.assertRaises(ValueError):

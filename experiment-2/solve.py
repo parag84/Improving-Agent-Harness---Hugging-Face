@@ -1,6 +1,6 @@
 """Prove every case has one answer: solve it from the text Haiku sees, using only the written rules.
 
-python solve.py          check 4,000 generated cases across all levels and both networks
+python solve.py          check 4,800 generated cases across all levels and both networks
 Shares no code with the generator. It reads the text, not the hidden plan.
 """
 import re, sys
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     bad = total = 0
     for level in generate.LEVELS:
         for net in generate.NETWORKS:
-            for cid, (case, answer) in generate.build("check", level, 500, net).items():
+            for cid, (case, answer) in generate.build("check", level, 400, net).items():
                 total += 1
                 if not agrees(generate.text(case), answer):
                     bad += 1
