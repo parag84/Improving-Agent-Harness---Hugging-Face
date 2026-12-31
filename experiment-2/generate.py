@@ -214,7 +214,7 @@ def make_case(rng, net, count, level):
                 seen_by = [rng.choice(seen_by)]
             for e in seen_by:
                 say(minute, e, rng.choice(["major", "critical"]), f"Loss of light on link {k}", i, f["cause"] == "fibre_cut")
-        for s in set(net["names"]) - up - told:
+        for s in sorted(set(net["names"]) - up - told):   # sorted, so every run builds the same cases
             told.add(s)
             ends_at[s] = min(ends_at.get(s, 999), minute)
             say(minute + 2, net["core"], "critical", f"No contact with site {s}", i)

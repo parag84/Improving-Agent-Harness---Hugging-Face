@@ -1,5 +1,5 @@
 """python -m unittest discover -s experiment-2/tests"""
-import json, random, shutil, subprocess, sys, tempfile, unittest
+import json, os, random, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +28,12 @@ class Cases(unittest.TestCase):
         sets = evolve.build_sets(2)
         texts = [generate.text(c) for s in sets.values() for c, _ in s.values()]
         self.assertEqual((len(texts), len(set(texts))), (160, 160))
+
+    def test_same_cases_in_every_new_python_process(self):
+        code = "import evolve; print([evolve.fingerprint(evolve.build_sets(n)) for n in (1, 2, 3, 4)], evolve.fingerprint({n: evolve.pilot_cases(n) for n in (1, 2, 3, 4)}))"
+        seen = {subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": h}, capture_output=True, text=True, check=True).stdout
+                for h in ("1", "2", "3")}
+        self.assertEqual(len(seen), 1)
 
     def test_text_never_shows_the_answer(self):
         for case, _ in generate.build("test", 4, 20).values():
