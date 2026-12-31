@@ -93,7 +93,7 @@ def run(split, cases=None, trials=1, harness="harness", name="run", model=MODEL)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("split", choices=["practice", "heldout"])
+    ap.add_argument("split", choices=["practice", "heldout", "fresh"])
     ap.add_argument("--cases", nargs="*")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--harness", default="harness")

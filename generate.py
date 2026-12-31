@@ -12,19 +12,33 @@ import argparse, json, random
 from datetime import datetime, timedelta
 from pathlib import Path
 
-SITES = {"ALD": "Alderwick", "BRK": "Brackmoor", "CRV": "Corvane", "DNM": "Dunmarrow",
-         "ESK": "Eskerlow", "FNH": "Fennholt", "GLD": "Gildermere", "HRF": "Harrowfen"}
-CORE = "ALD"
-PARENT = {"BRK": "ALD", "CRV": "ALD", "DNM": "ALD", "ESK": "BRK", "FNH": "BRK", "GLD": "CRV", "HRF": "DNM"}
-BACKUP = ("FNH", "GLD")
+NETWORKS = [
+    {"sites": {"ALD": "Alderwick", "BRK": "Brackmoor", "CRV": "Corvane", "DNM": "Dunmarrow",
+               "ESK": "Eskerlow", "FNH": "Fennholt", "GLD": "Gildermere", "HRF": "Harrowfen"}, "core": "ALD",
+     "parent": {"BRK": "ALD", "CRV": "ALD", "DNM": "ALD", "ESK": "BRK", "FNH": "BRK", "GLD": "CRV", "HRF": "DNM"},
+     "backup": ("FNH", "GLD"), "stranded": ["DNM", "ESK", "HRF"]},
+    # Used only for the fresh cases: other names, and longer chains than the first network.
+    {"sites": {"MOR": "Morvenstead", "QUL": "Quillbeck", "RAV": "Ravensholm", "SEL": "Selwick",
+               "TOR": "Torrindale", "UMB": "Umberleigh", "VEX": "Vexholme", "WYN": "Wynscar"}, "core": "MOR",
+     "parent": {"QUL": "MOR", "RAV": "MOR", "SEL": "QUL", "TOR": "SEL", "UMB": "RAV", "VEX": "RAV", "WYN": "UMB"},
+     "backup": ("TOR", "WYN"), "stranded": ["VEX"]}]
 FAULTS = ["power_failure", "link_cut", "overheating", "congestion", "bad_configuration"]
 ACTIONS = {"power_failure": ("dispatch_generator", "dispatch_power_technician"),
            "link_cut": ("reroute_traffic", "dispatch_fibre_crew"),
            "overheating": ("dispatch_cooling_technician", "reduce_site_load"),
            "congestion": ("rebalance_traffic", "add_capacity"),
            "bad_configuration": ("roll_back_change", "correct_parameters")}
-REROUTABLE = ["BRK", "CRV", "FNH", "GLD"]   # still reach the core if their parent link is cut
-STRANDED = ["DNM", "ESK", "HRF"]
+
+
+def use_network(n):
+    """STRANDED sites lose the core if their parent link is cut. REROUTABLE sites have the backup link."""
+    global SITES, CORE, PARENT, BACKUP, STRANDED, REROUTABLE
+    net = NETWORKS[n]
+    SITES, CORE, PARENT, BACKUP, STRANDED = (net[k] for k in ("sites", "core", "parent", "backup", "stranded"))
+    REROUTABLE = [s for s in PARENT if s not in STRANDED]
+
+
+use_network(0)
 
 
 def children(site):
@@ -223,6 +237,17 @@ def build(seed, level, per_fault):
         rng.shuffle(rows)
         out[split] = rows
     return out
+
+
+def build_fresh(seed, level):
+    """50 new cases: 25 on the first network and 25 on the second."""
+    rows = build(seed, level, {"fresh": 5})["fresh"]
+    use_network(1)
+    try:
+        rows += build(seed + 1, level, {"fresh": 5})["fresh"]
+    finally:
+        use_network(0)
+    return {"fresh": rows}
 
 
 def write(data, out):

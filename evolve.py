@@ -4,6 +4,7 @@ python evolve.py start    score the starting harness on practice, raising the di
                           above 80%, then again for noise, then held-out
 python evolve.py rounds   3 rounds: Opus edits the harness, plain code keeps or discards the edit
 python evolve.py finish   score the starting and final harness on held-out in one sitting
+python evolve.py checks   50 fresh cases, a one-shot rewrite with no feedback, and Opus as a reference
 
 Opus gets text only: the current harness, practice failures and practice history. It has no tools,
 and the rounds step never opens a held-out case, answer or score.
@@ -27,6 +28,14 @@ the change will be judged on cases you have not seen. Keep the required JSON out
 Reply with one JSON object and nothing else:
 {"reason": "what goes wrong and why this change should fix it", "instructions": "the full new instructions"}"""
 
+ONE_SHOT = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm bursts.
+You see only its current instructions. Rewrite them to work as well as you can on unseen cases.
+State general rules. Keep the required JSON output format.
+
+Reply with one JSON object and nothing else:
+{"reason": "what you changed and why", "instructions": "the full new instructions"}"""
+FRESH_SEED, FRESH_TRIALS, REFERENCE_TRIALS = 5031, 3, 3
+
 
 def save(state):
     LOG.parent.mkdir(exist_ok=True)
@@ -44,8 +53,8 @@ def fingerprint(split):
     return hashlib.sha256("".join(f.read_text(encoding="utf-8") for f in files).encode()).hexdigest()
 
 
-def measure(split, trials, folder, name):
-    path = run.run(split, None, trials, folder, name)
+def measure(split, trials, folder, name, model=run.MODEL):
+    path = run.run(split, None, trials, folder, name, model)
     rows, answers = score.load(path)
     s = score.score(rows, answers)
     print(f"{name} on {split}: score {s['score']:.1%}, all three right {s['all_three']:.1%}\n")
@@ -245,8 +254,83 @@ def finish():
     print("\n".join(out))
 
 
+def compare(before, trials_before, after, trials_after):
+    gain = after["score"] - before["score"]
+    var = [score.spread(*score.load(HERE / "results" / r["file"])) for r in (before, after)]
+    bar = score.margin(var[0], trials_before, var[1], trials_after)
+    return {"gain": gain, "noise": bar, "beyond_noise": beats(gain, bar)}
+
+
+def checks():
+    state = load_state("checks")
+    if "heldout_after" not in state:
+        sys.exit("Run 'python evolve.py finish' first.")
+    first, done = str((VERSIONS / "start").relative_to(HERE)), state.setdefault("checks", {})
+
+    def once(key, work):   # finished parts are kept, so this step can be run again after a failure
+        if key not in done:
+            done[key] = work()
+            save(state)
+        return done[key]
+
+    generate.write(generate.build_fresh(FRESH_SEED, state["level"]), HERE)
+    if check_solvable.main(HERE):
+        sys.exit("A case has no single answer. Nothing was run.")
+    fb = once("fresh_before", lambda: measure("fresh", FRESH_TRIALS, first, "before"))
+    fa = once("fresh_after", lambda: measure("fresh", FRESH_TRIALS, state["best"], "after"))
+
+    def rewrite():
+        folder = VERSIONS / "one-shot"
+        folder.mkdir(parents=True, exist_ok=True)
+        prompt = "CURRENT INSTRUCTIONS\n\n" + run.harness_text(HERE / first)
+        (folder / "sent-to-opus.txt").write_text(ONE_SHOT + "\n\n=====\n\n" + prompt, encoding="utf-8")
+        got = run.ask(shutil.which("claude"), OPUS, ONE_SHOT, prompt, timeout=900)
+        (folder / "opus-reply.json").write_text(json.dumps(got, indent=1), encoding="utf-8")
+        idea = score.parse(got.get("reply", "")) or {}
+        text = str(idea.get("instructions", ""))
+        fault = got.get("error") or problem_with(text, run.harness_text(HERE / first))
+        if fault:
+            sys.exit(f"The one-shot rewrite could not be used: {fault}")
+        return {"harness": keep_version(folder, text), "reason": idea.get("reason")}
+
+    shot = once("one_shot", rewrite)["harness"]
+    sp = once("one_shot_practice", lambda: measure("practice", PRACTICE_TRIALS, shot, "one-shot"))
+    sh = once("one_shot_heldout", lambda: measure("heldout", HELDOUT_TRIALS, shot, "one-shot"))
+    ref = once("opus_heldout", lambda: measure("heldout", REFERENCE_TRIALS, first, "opus-reference", OPUS))
+
+    held = compare(state["heldout_before"], HELDOUT_TRIALS, state["heldout_after"], HELDOUT_TRIALS)
+    fresh = compare(fb, FRESH_TRIALS, fa, FRESH_TRIALS)
+    loop = compare(sh, HELDOUT_TRIALS, state["heldout_after"], HELDOUT_TRIALS)
+    kept = any(r["kept"] for r in state["rounds"])
+    if not kept or abs(held["gain"]) <= held["noise"] + 1e-9:
+        verdict = "INCONCLUSIVE"
+    elif held["gain"] < 0:
+        verdict = "NOT SUPPORTED"
+    else:
+        verdict = "SUPPORTED" if fresh["beyond_noise"] else "MIXED"
+    done["verdict"] = {"result": verdict, "heldout": held, "fresh": fresh, "loop_against_one_shot": loop}
+    save(state)
+
+    pct = lambda r: f"{r['score']:.1%} | {r['all_three']:.1%}"
+    out = ["| Held-out, 10 cases | Score | All three right |", "|---|---|---|"]
+    out += [f"| {label} | {pct(state[k])} |" for k, label in (("heldout_before", "Haiku, starting harness"), ("heldout_after", "Haiku, final harness"))]
+    out += [f"| Haiku, one-shot rewrite | {pct(sh)} |", f"| Opus, starting harness | {pct(ref)} |", "",
+            "| Fresh, 50 cases | Score | All three right |", "|---|---|---|",
+            f"| Haiku, starting harness | {pct(fb)} |", f"| Haiku, final harness | {pct(fa)} |"]
+    for label, r in (("starting", fb), ("final", fa)):
+        rows, answers = score.load(HERE / "results" / r["file"])
+        for net, part in (("first network", lambda c: int(c[1:]) <= 25), ("second network", lambda c: int(c[1:]) > 25)):
+            out.append(f"| Haiku, {label} harness, {net} only | {pct(score.score([x for x in rows if part(x['case'])], answers))} |")
+    out += ["", f"One-shot rewrite on practice: {sp['score']:.1%}."]
+    for label, c in (("Held-out gain", held), ("Fresh gain", fresh), ("Final harness over the one-shot rewrite, held-out", loop)):
+        out.append(f"{label}: {c['gain'] * 100:+.1f} points, noise {c['noise'] * 100:.1f} points.")
+    out += ["", f"Result under the rules fixed in advance: {verdict}"]
+    (HERE / "results" / "checks.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
-    steps = {"start": start, "rounds": rounds, "finish": finish}
+    steps = {"start": start, "rounds": rounds, "finish": finish, "checks": checks}
     if len(sys.argv) != 2 or sys.argv[1] not in steps:
         sys.exit(__doc__)
     steps[sys.argv[1]]()

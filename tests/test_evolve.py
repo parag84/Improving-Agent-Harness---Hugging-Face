@@ -19,6 +19,7 @@ class Loop(unittest.TestCase):
         generate.write(self.data, self.tmp)
         self.truth = {run.case_text(c): a for level in evolve.LEVELS for rows in
                       generate.build(7, level, {"practice": 4, "heldout": 2}).values() for c, a in rows}
+        self.truth.update({run.case_text(c): a for n in evolve.LEVELS for c, a in generate.build_fresh(evolve.FRESH_SEED, n)["fresh"]})
         self.ideas, self.sent = [], []
         for target, value in [(run, {"HERE": self.tmp}), (score, {"HERE": self.tmp}),
                               (evolve, {"HERE": self.tmp, "LOG": self.tmp / "results" / "experiment.json",
@@ -31,6 +32,8 @@ class Loop(unittest.TestCase):
 
     def ask(self, claude, model, harness, prompt, timeout=120):
         base = {"seconds": 0, "models": [model], "usage": {}}
+        if model == evolve.OPUS and prompt in self.truth:
+            return {**base, "reply": json.dumps(self.truth[prompt])}
         if model == evolve.OPUS:
             self.sent.append(harness + prompt)
             return {**base, "reply": json.dumps({"reason": "r", "instructions": self.ideas.pop(0)})}
@@ -50,6 +53,28 @@ class Loop(unittest.TestCase):
         evolve.finish()
         self.assertIn("| Score | 66.7% | 100.0% | 66.7% | 100.0% |", (self.tmp / "results" / "before-after.md").read_text())
         self.assertIn("SMARTER", (self.tmp / "harness" / "instructions.md").read_text())
+
+    def test_checks_run_and_give_the_verdict(self):
+        evolve.start()
+        self.ideas = [GOOD]
+        evolve.rounds(); evolve.finish()
+        self.ideas = ["root_cause affected_site next_action one shot"]
+        evolve.checks()
+        text = (self.tmp / "results" / "checks.md").read_text()
+        for line in ("Haiku, one-shot rewrite | 66.7%", "Opus, starting harness | 100.0%", "second network only | 100.0%",
+                     "Result under the rules fixed in advance: SUPPORTED"):
+            self.assertIn(line, text)
+        self.assertNotIn("RIGHT ANSWER", self.sent[-1])   # the one-shot rewrite sees no case or answer
+        self.assertNotIn("ALARMS", self.sent[-1])
+        calls = len(self.sent)
+        evolve.checks()   # nothing is asked twice
+        self.assertEqual(len(self.sent), calls)
+
+    def test_checks_are_inconclusive_without_a_gain(self):
+        evolve.start()
+        self.ideas = ["root_cause affected_site next_action v%d" % i for i in range(4)]
+        evolve.rounds(); evolve.finish(); evolve.checks()
+        self.assertIn("INCONCLUSIVE", (self.tmp / "results" / "checks.md").read_text())
 
     def test_no_gain_is_discarded_and_said_so(self):
         evolve.start()

@@ -40,3 +40,17 @@ did change between runs. A zero would let any tiny rise count as a gain. The rul
 This covers Haiku's variation from run to run. It does not cover the luck of which 10 cases were
 drawn, which is what the 50 fresh cases are for. The starting held-out score, 77.3%, was already
 known when this was written.
+
+### The extra checks
+
+Written after round 1 scored 100% on practice, but before its instructions or any new held-out score
+had been seen by the author of these checks.
+
+- **Fresh cases:** 50 cases, seed 5031, level 4. Half use a second network with other names and
+  longer chains. Each harness is scored 3 times per case. The gain must be larger than the noise.
+- **One-shot rewrite:** Opus rewrites the starting harness once and sees no cases, answers or scores.
+  It is scored on practice and held-out, to show what the feedback in the loop adds.
+- **Reference:** Opus with the starting harness on held-out, 3 runs per case.
+
+The fresh cases come from the same generator as the practice cases. They test new networks and new
+alarm bursts, not alarms from a real network.

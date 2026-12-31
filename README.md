@@ -17,6 +17,7 @@ Needs Python 3.9 or later and Claude Code, signed in. Nothing to install.
     python evolve.py start     starting scores; makes the cases harder while practice is above 80%
     python evolve.py rounds    3 rounds: Opus edits the harness, code keeps or discards each edit
     python evolve.py finish    held-out before and after in one sitting, then the table
+    python evolve.py checks    50 fresh cases, a one-shot rewrite with no feedback, Opus as a reference
 
 `results/` keeps every reply, every harness version and the exact text Opus was sent.
 
@@ -24,8 +25,8 @@ Needs Python 3.9 or later and Claude Code, signed in. Nothing to install.
 
 ## Status
 
-Built and tested with a stand-in for Claude Code. No Haiku scores have been recorded yet. The
-50 fresh cases, the one-shot rewrite and the Opus reference score are still to be written.
+Difficulty level 4 is used, because Haiku scored above 80% on levels 1 to 3. The starting harness
+scored 75.6% on practice. The full results will be added once every check has run.
 
 ## Source
 
