@@ -1,0 +1,183 @@
+"""The experiment itself. Run the steps in order:
+
+python evolve.py start    score the starting harness: practice twice for noise, then held-out
+python evolve.py rounds   3 rounds: Opus edits the harness, plain code keeps or discards the edit
+python evolve.py finish   score the starting and final harness on held-out in one sitting
+
+Opus gets text only: the current harness, practice failures and practice history. It has no tools,
+and the rounds step never opens a held-out case, answer or score.
+"""
+import hashlib, json, re, shutil, sys
+from datetime import datetime
+from pathlib import Path
+import run, score
+
+HERE = Path(__file__).resolve().parent
+OPUS = "claude-opus-5-6"
+LOG, VERSIONS = HERE / "results" / "experiment.json", HERE / "results" / "harness-versions"
+ROUNDS, PRACTICE_TRIALS, HELDOUT_TRIALS, LIMIT = 3, 3, 5, 0.80
+ROLE = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm bursts.
+You see its current instructions, the practice cases it got wrong with the right answers, and what
+earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind.
+State general rules. Never name a site, quote an alarm line or refer to a particular case, because
+the change will be judged on cases you have not seen. Keep the required JSON output format.
+
+Reply with one JSON object and nothing else:
+{"reason": "what goes wrong and why this change should fix it", "instructions": "the full new instructions"}"""
+
+
+def save(state):
+    LOG.parent.mkdir(exist_ok=True)
+    LOG.write_text(json.dumps(state, indent=1), encoding="utf-8")
+
+
+def load_state(step):
+    if not LOG.exists():
+        sys.exit(f"Run 'python evolve.py start' before '{step}'.")
+    return json.loads(LOG.read_text(encoding="utf-8"))
+
+
+def fingerprint(split):
+    files = sorted((HERE / "cases" / split).glob("*.json")) + [HERE / "answers" / f"{split}.json"]
+    return hashlib.sha256("".join(f.read_text(encoding="utf-8") for f in files).encode()).hexdigest()
+
+
+def measure(split, trials, folder, name):
+    path = run.run(split, None, trials, folder, name)
+    rows, answers = score.load(path)
+    s = score.score(rows, answers)
+    print(f"{name} on {split}: score {s['score']:.1%}, all three right {s['all_three']:.1%}\n")
+    return {"file": path.name, **s}
+
+
+def keep_version(folder, text):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "instructions.md").write_text(text.strip() + "\n", encoding="utf-8")
+    return str(folder.relative_to(HERE))
+
+
+def failures(files):
+    """Practice mistakes only, worst case first."""
+    wrong = {}
+    for f in files:
+        rows, answers = score.load(HERE / "results" / f)
+        if rows[0]["split"] != "practice":
+            raise ValueError("Only practice results may be shown to Opus.")
+        for r in rows:
+            if not all(score.marks(r["reply"], answers[r["case"]])):
+                wrong.setdefault(r["case"], []).append(r["reply"])
+    blocks = []
+    for cid in sorted(wrong, key=lambda c: (-len(wrong[c]), c)):
+        case = json.loads((HERE / "cases" / "practice" / f"{cid}.json").read_text(encoding="utf-8"))
+        blocks.append(f"{run.case_text(case)}\n\nWRONG REPLIES\n" + "\n".join(wrong[cid]) +
+                      f"\n\nRIGHT ANSWER\n{json.dumps(answers[cid])}")
+    return blocks
+
+
+def problem_with(text, current):
+    """Reject a harness that is unchanged, off-format or copied from a practice case."""
+    if text.strip() == current.strip():
+        return "the instructions did not change"
+    if not all(f in text for f in score.FIELDS):
+        return "the JSON output format is missing"
+    for f in (HERE / "cases" / "practice").glob("*.json"):
+        case = json.loads(f.read_text(encoding="utf-8"))
+        for sid, name in case["site_map"]["sites"].items():
+            if re.search(rf"\b({sid}|{name})\b", text):
+                return f"it names the site {sid}"
+        for a in case["alarms"]:
+            if a["text"].lower() in text.lower():
+                return f"it quotes the alarm line '{a['text']}'"
+    return None
+
+
+def start():
+    if LOG.exists():
+        sys.exit(f"{LOG} exists already. Move the results folder away to begin again.")
+    first = keep_version(VERSIONS / "start", run.harness_text(HERE / "harness"))
+    a, b = (measure("practice", PRACTICE_TRIALS, first, f"start-{x}") for x in "ab")
+    level = (a["score"] + b["score"]) / 2
+    if level > LIMIT:
+        print(f"Practice starts at {level:.1%}, above {LIMIT:.0%}, so the cases are too easy.\n"
+              "Run 'python generate.py --level 2' (then 3), commit the new cases, and run this step again.\n"
+              "The held-out set was not run.")
+        return
+    state = {"started": datetime.now().isoformat(timespec="seconds"), "heldout_fingerprint": fingerprint("heldout"),
+             "noise": abs(a["score"] - b["score"]), "best": first, "best_score": level,
+             "best_files": [a["file"], b["file"]], "practice": [a, b], "rounds": []}
+    state["heldout_start"] = measure("heldout", HELDOUT_TRIALS, first, "start")
+    save(state)
+    print(f"Practice {level:.1%}, noise {state['noise']:.1%}. Next: python evolve.py rounds")
+
+
+def rounds():
+    state = load_state("rounds")
+    claude = shutil.which("claude")
+    while len(state["rounds"]) < ROUNDS:
+        n = len(state["rounds"]) + 1
+        current = run.harness_text(HERE / state["best"])
+        wrong = failures(state["best_files"])
+        if not wrong:
+            print("No practice mistakes are left, so there is nothing to learn from.")
+            break
+        history = [{k: r.get(k) for k in ("round", "reason", "practice_score", "kept", "rejected")} for r in state["rounds"]]
+        prompt = "\n\n".join(["CURRENT INSTRUCTIONS", current, f"PRACTICE SCORE {state['best_score']:.1%}",
+                              "EARLIER ROUNDS\n" + (json.dumps(history, indent=1) if history else "None"),
+                              "PRACTICE CASES IT GOT WRONG"] + wrong)
+        folder = VERSIONS / f"round-{n}"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "sent-to-opus.txt").write_text(ROLE + "\n\n=====\n\n" + prompt, encoding="utf-8")
+        print(f"ROUND {n}: Opus reads {len(wrong)} practice cases with mistakes")
+        got = run.ask(claude, OPUS, ROLE, prompt, timeout=900)
+        (folder / "opus-reply.json").write_text(json.dumps(got, indent=1), encoding="utf-8")
+        if "error" in got:
+            sys.exit(f"Opus did not answer: {got['error']}. Run this step again to resume.")
+        idea = score.parse(got["reply"]) or {}
+        text, entry = str(idea.get("instructions", "")), {"round": n, "reason": idea.get("reason"), "kept": False}
+        entry["rejected"] = problem_with(text, current)
+        if entry["rejected"]:
+            print(f"Rejected without a run: {entry['rejected']}\n")
+        else:
+            entry["harness"] = keep_version(folder, text)
+            m = measure("practice", PRACTICE_TRIALS, entry["harness"], f"round-{n}")
+            entry.update(practice_score=m["score"], practice=m, had_to_beat=state["best_score"] + state["noise"])
+            entry["kept"] = m["score"] > entry["had_to_beat"]
+            if entry["kept"]:
+                state.update(best=entry["harness"], best_score=m["score"], best_files=[m["file"]])
+            print(f"Round {n} {'KEPT' if entry['kept'] else 'DISCARDED'}: {m['score']:.1%}, had to beat {entry['had_to_beat']:.1%}\n")
+        state["rounds"].append(entry)
+        save(state)
+    print("Rounds done. Next: python evolve.py finish")
+
+
+def finish():
+    state = load_state("finish")
+    if fingerprint("heldout") != state["heldout_fingerprint"]:
+        sys.exit("The held-out cases or answers changed since the start, so the comparison would not be fair.")
+    first = str((VERSIONS / "start").relative_to(HERE))
+    state["heldout_before"] = measure("heldout", HELDOUT_TRIALS, first, "before")
+    state["heldout_after"] = measure("heldout", HELDOUT_TRIALS, state["best"], "after")
+    save(state)
+    text = run.harness_text(HERE / state["best"])
+    (HERE / "harness" / "instructions.md").write_text(text + "\n", encoding="utf-8")
+    pa, pb = state["practice"]
+    kept = [r for r in state["rounds"] if r["kept"]]
+    p1 = kept[-1]["practice"] if kept else None
+    rows = [("Score", "score"), ("Cause right", "root_cause"), ("Site right", "affected_site"),
+            ("Action right", "next_action"), ("All three right", "all_three")]
+    out = ["| Measure | Practice before | Practice after | Held-out before | Held-out after |", "|---|---|---|---|---|"]
+    for label, k in rows:
+        p0 = (pa[k] + pb[k]) / 2
+        out.append(f"| {label} | {p0:.1%} | {(p1[k] if p1 else p0):.1%} | {state['heldout_before'][k]:.1%} | {state['heldout_after'][k]:.1%} |")
+    out += ["", f"Changes kept: {len(kept)} of {len(state['rounds'])}. Run-to-run noise on practice: {state['noise']:.1%}."]
+    if not kept:
+        out.append("No change was kept, so both held-out columns use the same harness and any difference is noise.")
+    (HERE / "results" / "before-after.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    steps = {"start": start, "rounds": rounds, "finish": finish}
+    if len(sys.argv) != 2 or sys.argv[1] not in steps:
+        sys.exit(__doc__)
+    steps[sys.argv[1]]()

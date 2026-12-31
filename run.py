@@ -4,11 +4,13 @@ python run.py practice --cases p01 p02 --trials 1 --name smoke
 Haiku gets the harness text and one case, no tools, and an empty working folder.
 """
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODEL = "claude-haiku-5-5"
+WORKERS = 4
 
 
 def harness_text(folder):
@@ -61,19 +63,27 @@ def run(split, cases=None, trials=1, harness="harness", name="run", model=MODEL)
     out = HERE / "results" / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{name}-{split}.jsonl"
     out.parent.mkdir(exist_ok=True)
     print(f"Claude Code {version}, asked for {model}, harness {digest}")
-    with out.open("w", encoding="utf-8") as log:
-        for trial in range(1, trials + 1):
-            for cid in ids:
-                raw = (folder / f"{cid}.json").read_text(encoding="utf-8")
-                row = {"case": cid, "trial": trial, "split": split, "asked_model": model, "claude_code": version,
-                       "harness": digest, "case_hash": hashlib.sha256(raw.encode()).hexdigest()[:12],
-                       "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-                row.update(ask(claude, model, text, case_text(json.loads(raw))))
-                log.write(json.dumps(row) + "\n")
-                log.flush()
-                print(f"  {cid} trial {trial}: " + (f"FAILED, {row['error']}" if "error" in row else f"answered in {row['seconds']} s"))
-                if "error" in row:
-                    sys.exit(f"Stopped, because a failed call is not a wrong answer. Log: {out}")
+    def one(job):
+        trial, cid = job
+        raw = (folder / f"{cid}.json").read_text(encoding="utf-8")
+        row = {"case": cid, "trial": trial, "split": split, "asked_model": model, "claude_code": version,
+               "harness": digest, "case_hash": hashlib.sha256(raw.encode()).hexdigest()[:12],
+               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        row.update(ask(claude, model, text, case_text(json.loads(raw))))
+        if "error" in row:   # one retry, for a dropped connection
+            row.update({"first_error": row.pop("error")}, **ask(claude, model, text, case_text(json.loads(raw))))
+        return row
+
+    jobs = [(t, c) for t in range(1, trials + 1) for c in ids]
+    with out.open("w", encoding="utf-8") as log, ThreadPoolExecutor(WORKERS) as pool:
+        for row in pool.map(one, jobs):
+            log.write(json.dumps(row) + "\n")
+            log.flush()
+            print(f"  {row['case']} trial {row['trial']}: " +
+                  (f"FAILED, {row['error']}" if "error" in row else f"answered in {row['seconds']} s"))
+            if "error" in row:
+                pool.shutdown(cancel_futures=True)
+                sys.exit(f"Stopped, because a failed call is not a wrong answer. Log: {out}")
     return out
 
 
