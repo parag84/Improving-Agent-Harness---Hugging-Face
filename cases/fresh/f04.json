@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-11 05:45:06",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-01-11 05:45:19",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-01-11 05:45:20",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-11 05:46:01",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Cooling supply air 30 C, set point 18 C"
+  },
+  {
+   "time": "2031-01-11 05:46:12",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Equipment room temperature 47 C, limit 40 C"
+  },
+  {
+   "time": "2031-01-11 05:46:18",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Equipment load 59% of rating"
+  },
+  {
+   "time": "2031-01-11 05:46:33",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-01-11 05:46:41",
+   "site": "ALD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-01-11 05:47:12",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 96%, sector C 93%"
+  },
+  {
+   "time": "2031-01-11 05:47:24",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-01-11 05:47:27",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-11 05:47:45",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-01-11 05:48:09",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-01-11 05:48:30",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-01-11 05:48:36",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  }
+ ]
+}

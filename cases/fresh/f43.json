@@ -1,0 +1,167 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-02-23 07:02:02",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-02-23 07:02:08",
+   "site": "RAV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-02-23 07:02:18",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-02-23 07:02:46",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-02-23 07:02:51",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-02-23 07:03:19",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change set CR-2770 applied at 2031-02-23 06:51"
+  },
+  {
+   "time": "2031-02-23 07:03:20",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-02-23 07:04:00",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-02-23 07:04:03",
+   "site": "UMB",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-02-23 07:04:19",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-02-23 07:04:23",
+   "site": "QUL",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-02-23 07:04:34",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 97%, sector C 96%"
+  },
+  {
+   "time": "2031-02-23 07:04:37",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 97%, sector C 95%"
+  },
+  {
+   "time": "2031-02-23 07:04:42",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Handovers towards SEL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-02-23 07:04:54",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-02-23 07:05:04",
+   "site": "QUL",
+   "severity": "minor",
+   "text": "Handovers towards SEL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-02-23 07:05:13",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-02-23 07:05:13",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  }
+ ]
+}

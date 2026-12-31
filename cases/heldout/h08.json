@@ -56,58 +56,112 @@
  },
  "alarms": [
   {
-   "time": "2031-11-19 22:43:04",
+   "time": "2031-01-08 05:18:02",
    "site": "BRK",
    "severity": "minor",
    "text": "Ground-water sensor in cable pit wet"
   },
   {
-   "time": "2031-11-19 22:43:07",
+   "time": "2031-01-08 05:18:14",
    "site": "FNH",
-   "severity": "critical",
-   "text": "Rectifier module fault, no DC output"
-  },
-  {
-   "time": "2031-11-19 22:43:12",
-   "site": "HRF",
    "severity": "minor",
    "text": "Cabinet door closed"
   },
   {
-   "time": "2031-11-19 22:43:20",
-   "site": "FNH",
-   "severity": "critical",
-   "text": "Mains supply lost, input voltage 0 V"
-  },
-  {
-   "time": "2031-11-19 22:43:28",
-   "site": "BRK",
+   "time": "2031-01-08 05:18:16",
+   "site": "CRV",
    "severity": "major",
-   "text": "No signal received on link to FNH"
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-11-19 22:43:30",
+   "time": "2031-01-08 05:18:37",
+   "site": "HRF",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-01-08 05:19:00",
    "site": "GLD",
    "severity": "major",
-   "text": "No signal received on link to FNH"
+   "text": "Equipment room temperature 47 C, limit 40 C"
   },
   {
-   "time": "2031-11-19 22:43:30",
+   "time": "2031-01-08 05:19:07",
    "site": "FNH",
-   "severity": "critical",
-   "text": "Site controller shutting down"
+   "severity": "info",
+   "text": "Scheduled log backup finished"
   },
   {
-   "time": "2031-11-19 22:45:22",
+   "time": "2031-01-08 05:19:09",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-01-08 05:19:11",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Equipment load 48% of rating"
+  },
+  {
+   "time": "2031-01-08 05:19:18",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Cooling supply air 29 C, set point 18 C"
+  },
+  {
+   "time": "2031-01-08 05:19:31",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-01-08 05:19:38",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 97%, sector C 98%"
+  },
+  {
+   "time": "2031-01-08 05:19:42",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-01-08 05:20:03",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 94%, sector C 96%"
+  },
+  {
+   "time": "2031-01-08 05:20:31",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-01-08 05:20:43",
    "site": "ESK",
-   "severity": "minor",
-   "text": "Aircraft warning lamp needs replacement"
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
   },
   {
-   "time": "2031-11-19 22:45:40",
+   "time": "2031-01-08 05:20:50",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-01-08 05:21:20",
    "site": "HRF",
-   "severity": "minor",
-   "text": "Aircraft warning lamp needs replacement"
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-01-08 05:21:27",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
   }
  ]
 }

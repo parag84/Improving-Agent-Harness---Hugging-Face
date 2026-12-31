@@ -1,0 +1,161 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-12-23 18:13:21",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-12-23 18:14:07",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to BRK"
+  },
+  {
+   "time": "2031-12-23 18:14:11",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Loss of light on fibre link to ALD"
+  },
+  {
+   "time": "2031-12-23 18:14:24",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-12-23 18:14:40",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-12-23 18:14:43",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 61 ms"
+  },
+  {
+   "time": "2031-12-23 18:14:49",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-12-23 18:15:00",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-12-23 18:15:04",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 84 ms"
+  },
+  {
+   "time": "2031-12-23 18:15:18",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 94%, sector C 97%"
+  },
+  {
+   "time": "2031-12-23 18:15:31",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-12-23 18:15:33",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 78 ms"
+  },
+  {
+   "time": "2031-12-23 18:15:36",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-12-23 18:15:43",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 93%, sector C 94%"
+  },
+  {
+   "time": "2031-12-23 18:15:52",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-12-23 18:16:24",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-12-23 18:16:36",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  }
+ ]
+}

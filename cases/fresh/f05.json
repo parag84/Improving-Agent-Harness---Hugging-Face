@@ -1,0 +1,137 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-11-25 19:05:44",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-25 19:06:00",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-11-25 19:06:09",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to DNM"
+  },
+  {
+   "time": "2031-11-25 19:06:27",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-11-25 19:06:32",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-11-25 19:06:44",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-11-25 19:06:59",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 95%, sector C 97%"
+  },
+  {
+   "time": "2031-11-25 19:07:05",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-11-25 19:08:03",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-11-25 19:08:14",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-11-25 19:08:20",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-11-25 19:08:35",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-11-25 19:08:37",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  }
+ ]
+}

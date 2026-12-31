@@ -1,0 +1,252 @@
+{
+ "f01": {
+  "root_cause": "power_failure",
+  "affected_site": "BRK",
+  "next_action": "dispatch_generator"
+ },
+ "f02": {
+  "root_cause": "congestion",
+  "affected_site": "CRV",
+  "next_action": "rebalance_traffic"
+ },
+ "f03": {
+  "root_cause": "overheating",
+  "affected_site": "CRV",
+  "next_action": "reduce_site_load"
+ },
+ "f04": {
+  "root_cause": "overheating",
+  "affected_site": "ESK",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f05": {
+  "root_cause": "link_cut",
+  "affected_site": "DNM",
+  "next_action": "dispatch_fibre_crew"
+ },
+ "f06": {
+  "root_cause": "congestion",
+  "affected_site": "ESK",
+  "next_action": "rebalance_traffic"
+ },
+ "f07": {
+  "root_cause": "bad_configuration",
+  "affected_site": "GLD",
+  "next_action": "roll_back_change"
+ },
+ "f08": {
+  "root_cause": "overheating",
+  "affected_site": "HRF",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f09": {
+  "root_cause": "bad_configuration",
+  "affected_site": "BRK",
+  "next_action": "roll_back_change"
+ },
+ "f10": {
+  "root_cause": "bad_configuration",
+  "affected_site": "HRF",
+  "next_action": "roll_back_change"
+ },
+ "f11": {
+  "root_cause": "link_cut",
+  "affected_site": "GLD",
+  "next_action": "dispatch_fibre_crew"
+ },
+ "f12": {
+  "root_cause": "congestion",
+  "affected_site": "FNH",
+  "next_action": "add_capacity"
+ },
+ "f13": {
+  "root_cause": "link_cut",
+  "affected_site": "GLD",
+  "next_action": "reroute_traffic"
+ },
+ "f14": {
+  "root_cause": "congestion",
+  "affected_site": "FNH",
+  "next_action": "rebalance_traffic"
+ },
+ "f15": {
+  "root_cause": "bad_configuration",
+  "affected_site": "BRK",
+  "next_action": "correct_parameters"
+ },
+ "f16": {
+  "root_cause": "overheating",
+  "affected_site": "BRK",
+  "next_action": "reduce_site_load"
+ },
+ "f17": {
+  "root_cause": "bad_configuration",
+  "affected_site": "FNH",
+  "next_action": "correct_parameters"
+ },
+ "f18": {
+  "root_cause": "power_failure",
+  "affected_site": "GLD",
+  "next_action": "dispatch_generator"
+ },
+ "f19": {
+  "root_cause": "link_cut",
+  "affected_site": "FNH",
+  "next_action": "reroute_traffic"
+ },
+ "f20": {
+  "root_cause": "power_failure",
+  "affected_site": "BRK",
+  "next_action": "dispatch_power_technician"
+ },
+ "f21": {
+  "root_cause": "congestion",
+  "affected_site": "HRF",
+  "next_action": "add_capacity"
+ },
+ "f22": {
+  "root_cause": "power_failure",
+  "affected_site": "CRV",
+  "next_action": "dispatch_generator"
+ },
+ "f23": {
+  "root_cause": "link_cut",
+  "affected_site": "BRK",
+  "next_action": "reroute_traffic"
+ },
+ "f24": {
+  "root_cause": "power_failure",
+  "affected_site": "CRV",
+  "next_action": "dispatch_power_technician"
+ },
+ "f25": {
+  "root_cause": "overheating",
+  "affected_site": "BRK",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f26": {
+  "root_cause": "congestion",
+  "affected_site": "QUL",
+  "next_action": "rebalance_traffic"
+ },
+ "f27": {
+  "root_cause": "bad_configuration",
+  "affected_site": "SEL",
+  "next_action": "roll_back_change"
+ },
+ "f28": {
+  "root_cause": "congestion",
+  "affected_site": "RAV",
+  "next_action": "add_capacity"
+ },
+ "f29": {
+  "root_cause": "power_failure",
+  "affected_site": "WYN",
+  "next_action": "dispatch_power_technician"
+ },
+ "f30": {
+  "root_cause": "power_failure",
+  "affected_site": "UMB",
+  "next_action": "dispatch_generator"
+ },
+ "f31": {
+  "root_cause": "congestion",
+  "affected_site": "SEL",
+  "next_action": "rebalance_traffic"
+ },
+ "f32": {
+  "root_cause": "overheating",
+  "affected_site": "VEX",
+  "next_action": "reduce_site_load"
+ },
+ "f33": {
+  "root_cause": "link_cut",
+  "affected_site": "SEL",
+  "next_action": "reroute_traffic"
+ },
+ "f34": {
+  "root_cause": "congestion",
+  "affected_site": "UMB",
+  "next_action": "rebalance_traffic"
+ },
+ "f35": {
+  "root_cause": "overheating",
+  "affected_site": "RAV",
+  "next_action": "reduce_site_load"
+ },
+ "f36": {
+  "root_cause": "link_cut",
+  "affected_site": "TOR",
+  "next_action": "reroute_traffic"
+ },
+ "f37": {
+  "root_cause": "congestion",
+  "affected_site": "SEL",
+  "next_action": "add_capacity"
+ },
+ "f38": {
+  "root_cause": "overheating",
+  "affected_site": "SEL",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f39": {
+  "root_cause": "overheating",
+  "affected_site": "QUL",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f40": {
+  "root_cause": "power_failure",
+  "affected_site": "RAV",
+  "next_action": "dispatch_generator"
+ },
+ "f41": {
+  "root_cause": "link_cut",
+  "affected_site": "TOR",
+  "next_action": "reroute_traffic"
+ },
+ "f42": {
+  "root_cause": "overheating",
+  "affected_site": "VEX",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "f43": {
+  "root_cause": "bad_configuration",
+  "affected_site": "SEL",
+  "next_action": "roll_back_change"
+ },
+ "f44": {
+  "root_cause": "link_cut",
+  "affected_site": "SEL",
+  "next_action": "dispatch_fibre_crew"
+ },
+ "f45": {
+  "root_cause": "bad_configuration",
+  "affected_site": "QUL",
+  "next_action": "roll_back_change"
+ },
+ "f46": {
+  "root_cause": "power_failure",
+  "affected_site": "RAV",
+  "next_action": "dispatch_power_technician"
+ },
+ "f47": {
+  "root_cause": "link_cut",
+  "affected_site": "RAV",
+  "next_action": "dispatch_fibre_crew"
+ },
+ "f48": {
+  "root_cause": "bad_configuration",
+  "affected_site": "QUL",
+  "next_action": "correct_parameters"
+ },
+ "f49": {
+  "root_cause": "bad_configuration",
+  "affected_site": "QUL",
+  "next_action": "correct_parameters"
+ },
+ "f50": {
+  "root_cause": "power_failure",
+  "affected_site": "TOR",
+  "next_action": "dispatch_generator"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-06-26 01:53:29",
+   "site": "HRF",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-06-26 01:54:06",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-06-26 01:54:15",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Battery string voltage 41.3 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-06-26 01:54:20",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-06-26 01:54:30",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 98%, sector C 96%"
+  },
+  {
+   "time": "2031-06-26 01:54:30",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-06-26 01:54:34",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-06-26 01:55:01",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to BRK"
+  },
+  {
+   "time": "2031-06-26 01:55:08",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-06-26 01:55:22",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 99%, sector C 98%"
+  },
+  {
+   "time": "2031-06-26 01:55:32",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-06-26 01:55:40",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-06-26 01:55:43",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-06-26 01:55:58",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-06-26 01:56:25",
+   "site": "ALD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  }
+ ]
+}

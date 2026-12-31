@@ -1,0 +1,228 @@
+{
+ "started": "2026-12-31T21:14:47",
+ "heldout_fingerprint": "afdc11a4ef9360884a24f984b1a18cb4d1292950120315a39310495682c6ea4e",
+ "noise": 0.05962847939999439,
+ "best": "results\\harness-versions\\round-1",
+ "best_score": 1.0,
+ "level": 4,
+ "levels_tried": [
+  {
+   "level": 1,
+   "file": "20261231-210506-start-level1-practice.jsonl",
+   "root_cause": 1.0,
+   "affected_site": 1.0,
+   "next_action": 0.75,
+   "score": 0.9166666666666666,
+   "all_three": 0.75,
+   "not_json": 0,
+   "runs": 60
+  },
+  {
+   "level": 2,
+   "file": "20261231-210553-start-level2-practice.jsonl",
+   "root_cause": 0.9166666666666666,
+   "affected_site": 0.9166666666666666,
+   "next_action": 0.7166666666666667,
+   "score": 0.85,
+   "all_three": 0.7166666666666667,
+   "not_json": 0,
+   "runs": 60
+  },
+  {
+   "level": 3,
+   "file": "20261231-210648-start-level3-practice.jsonl",
+   "root_cause": 0.95,
+   "affected_site": 0.95,
+   "next_action": 0.7166666666666667,
+   "score": 0.8722222222222222,
+   "all_three": 0.7166666666666667,
+   "not_json": 0,
+   "runs": 60
+  },
+  {
+   "level": 4,
+   "misses": [
+    "p02 (link_cut at FNH) affected_site: wanted FNH, got BRK, 1 of 3",
+    "p02 (link_cut at FNH) next_action: wanted reroute_traffic, got dispatch_fibre_crew, 3 of 3",
+    "p03 (overheating at CRV) next_action: wanted reduce_site_load, got dispatch_cooling_technician, 3 of 3",
+    "p04 (overheating at DNM) next_action: wanted reduce_site_load, got dispatch_cooling_technician, 1 of 3",
+    "p05 (power_failure at CRV) next_action: wanted dispatch_power_technician, got dispatch_generator, 1 of 3",
+    "p06 (link_cut at GLD) affected_site: wanted GLD, got CRV, 2 of 3",
+    "p08 (congestion at CRV) next_action: wanted rebalance_traffic, got roll_back_change, 3 of 3",
+    "p08 (congestion at CRV) root_cause: wanted congestion, got bad_configuration, 3 of 3",
+    "p09 (bad_configuration at FNH) next_action: wanted correct_parameters, got roll_back_change, 2 of 3",
+    "p12 (congestion at ESK) next_action: wanted add_capacity, got roll_back_change, 2 of 3",
+    "p12 (congestion at ESK) root_cause: wanted congestion, got bad_configuration, 2 of 3",
+    "p13 (congestion at CRV) next_action: wanted rebalance_traffic, got roll_back_change, 3 of 3",
+    "p13 (congestion at CRV) root_cause: wanted congestion, got bad_configuration, 3 of 3",
+    "p15 (bad_configuration at FNH) next_action: wanted correct_parameters, got roll_back_change, 3 of 3",
+    "p17 (congestion at ESK) next_action: wanted add_capacity, got dispatch_cooling_technician, 3 of 3",
+    "p17 (congestion at ESK) root_cause: wanted congestion, got overheating, 3 of 3",
+    "p18 (power_failure at FNH) next_action: wanted dispatch_power_technician, got dispatch_generator, 2 of 3",
+    "p19 (link_cut at CRV) next_action: wanted reroute_traffic, got dispatch_fibre_crew, 3 of 3",
+    "p20 (power_failure at DNM) next_action: wanted dispatch_generator, got dispatch_power_technician, 1 of 3"
+   ],
+   "file": "20261231-211248-start-level4-practice.jsonl",
+   "root_cause": 0.8166666666666667,
+   "affected_site": 0.95,
+   "next_action": 0.5,
+   "score": 0.7555555555555555,
+   "all_three": 0.4666666666666667,
+   "not_json": 0,
+   "runs": 60
+  }
+ ],
+ "best_files": [
+  "20261231-211843-round-1-practice.jsonl"
+ ],
+ "practice": [
+  {
+   "file": "20261231-211248-start-level4-practice.jsonl",
+   "root_cause": 0.8166666666666667,
+   "affected_site": 0.95,
+   "next_action": 0.5,
+   "score": 0.7555555555555555,
+   "all_three": 0.4666666666666667,
+   "not_json": 0,
+   "runs": 60
+  },
+  {
+   "file": "20261231-211350-start-again-practice.jsonl",
+   "root_cause": 0.8,
+   "affected_site": 0.9666666666666667,
+   "next_action": 0.5,
+   "score": 0.7555555555555555,
+   "all_three": 0.5,
+   "not_json": 0,
+   "runs": 60
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "reason": "The model usually finds the right fault family but picks the next action by habit: always a fibre crew for a link cut, a cooling technician for overheating, and a roll-back for bad configuration. The instructions never say what evidence separates the two actions available for each cause. It also treats verified parameter changes and room temperatures still below the limit as root causes, which hides congestion, and it sometimes names the near end of a cut link. The single change is a decision guide that ties each cause to its deciding evidence, its affected site and the reading that selects the action. These are general rules based on comparing values, times and link availability, so they should carry over to unseen cases.",
+   "kept": true,
+   "rejected": null,
+   "harness": "results\\harness-versions\\round-1",
+   "practice_score": 1.0,
+   "practice": {
+    "file": "20261231-211843-round-1-practice.jsonl",
+    "root_cause": 1.0,
+    "affected_site": 1.0,
+    "next_action": 1.0,
+    "score": 1.0,
+    "all_three": 1.0,
+    "not_json": 0,
+    "runs": 60
+   },
+   "had_to_beat": 0.8151840349555499
+  }
+ ],
+ "heldout_start": {
+  "file": "20261231-211447-start-heldout.jsonl",
+  "root_cause": 0.84,
+  "affected_site": 1.0,
+  "next_action": 0.48,
+  "score": 0.7733333333333333,
+  "all_three": 0.48,
+  "not_json": 0,
+  "runs": 50
+ },
+ "noise_method": "repeats",
+ "heldout_before": {
+  "file": "20261231-212123-before-heldout.jsonl",
+  "root_cause": 0.88,
+  "affected_site": 0.98,
+  "next_action": 0.48,
+  "score": 0.78,
+  "all_three": 0.46,
+  "not_json": 0,
+  "runs": 50
+ },
+ "heldout_after": {
+  "file": "20261231-212211-after-heldout.jsonl",
+  "root_cause": 1.0,
+  "affected_site": 1.0,
+  "next_action": 1.0,
+  "score": 1.0,
+  "all_three": 1.0,
+  "not_json": 0,
+  "runs": 50
+ },
+ "heldout_gain": 0.21999999999999997,
+ "heldout_noise": 0.04,
+ "checks": {
+  "fresh_before": {
+   "file": "20261231-212701-before-fresh.jsonl",
+   "root_cause": 0.82,
+   "affected_site": 0.9333333333333333,
+   "next_action": 0.49333333333333335,
+   "score": 0.7488888888888889,
+   "all_three": 0.49333333333333335,
+   "not_json": 0,
+   "runs": 150
+  },
+  "fresh_after": {
+   "file": "20261231-212922-after-fresh.jsonl",
+   "root_cause": 1.0,
+   "affected_site": 1.0,
+   "next_action": 1.0,
+   "score": 1.0,
+   "all_three": 1.0,
+   "not_json": 0,
+   "runs": 150
+  },
+  "one_shot": {
+   "harness": "results\\harness-versions\\one-shot",
+   "reason": "The original listed the allowed labels but gave no method for reaching them. I added a step-by-step procedure: read the topology, discard noise, find the most upstream site that explains the burst, and separate cause from symptom. I also added distinguishing evidence for each root cause, restricted each cause to its two valid actions with a rule for choosing between them, and added tie-breakers and a final consistency check. The output format and allowed values are unchanged. I had no example cases to look at, so the action-choice rules and the link_cut site convention are based on general telecom practice and should be checked against scored cases."
+  },
+  "one_shot_practice": {
+   "file": "20261231-213158-one-shot-practice.jsonl",
+   "root_cause": 0.8,
+   "affected_site": 1.0,
+   "next_action": 0.6,
+   "score": 0.8,
+   "all_three": 0.6,
+   "not_json": 0,
+   "runs": 60
+  },
+  "one_shot_heldout": {
+   "file": "20261231-213307-one-shot-heldout.jsonl",
+   "root_cause": 0.8,
+   "affected_site": 0.98,
+   "next_action": 0.58,
+   "score": 0.7866666666666666,
+   "all_three": 0.58,
+   "not_json": 0,
+   "runs": 50
+  },
+  "opus_heldout": {
+   "file": "20261231-213403-opus-reference-heldout.jsonl",
+   "root_cause": 1.0,
+   "affected_site": 1.0,
+   "next_action": 0.8,
+   "score": 0.9333333333333333,
+   "all_three": 0.8,
+   "not_json": 0,
+   "runs": 30
+  },
+  "verdict": {
+   "result": "SUPPORTED",
+   "heldout": {
+    "gain": 0.21999999999999997,
+    "noise": 0.04,
+    "beyond_noise": true
+   },
+   "fresh": {
+    "gain": 0.25111111111111106,
+    "noise": 0.015396007178390021,
+    "beyond_noise": true
+   },
+   "loop_against_one_shot": {
+    "gain": 0.21333333333333337,
+    "noise": 0.018856180831641266,
+    "beyond_noise": true
+   }
+  }
+ }
+}

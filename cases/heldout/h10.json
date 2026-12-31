@@ -56,58 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-07-09 10:48:01",
+   "time": "2031-02-17 01:10:07",
    "site": "ESK",
-   "severity": "major",
-   "text": "Neighbour list and transmit settings do not match the network plan"
+   "severity": "minor",
+   "text": "Cabinet door open"
   },
   {
-   "time": "2031-07-09 10:48:15",
-   "site": "ESK",
-   "severity": "info",
-   "text": "Parameter change set CR-7781 applied 12 minutes before first alarm"
+   "time": "2031-02-17 01:10:07",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door open"
   },
   {
-   "time": "2031-07-09 10:48:55",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Handover failures 24%"
-  },
-  {
-   "time": "2031-07-09 10:49:03",
-   "site": "BRK",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
-  },
-  {
-   "time": "2031-07-09 10:49:09",
-   "site": "CRV",
+   "time": "2031-02-17 01:10:10",
+   "site": "ALD",
    "severity": "info",
    "text": "Scheduled log backup finished"
   },
   {
-   "time": "2031-07-09 10:49:38",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Handovers towards ESK failing, target cell not recognised"
-  },
-  {
-   "time": "2031-07-09 10:49:38",
+   "time": "2031-02-17 01:10:27",
    "site": "FNH",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-07-09 10:49:42",
-   "site": "HRF",
+   "time": "2031-02-17 01:10:36",
+   "site": "ALD",
    "severity": "minor",
    "text": "Clock drift 2 ms, corrected"
   },
   {
-   "time": "2031-07-09 10:50:45",
+   "time": "2031-02-17 01:10:41",
+   "site": "ALD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-02-17 01:11:16",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 29%, sector B 34%, sector C 99%"
+  },
+  {
+   "time": "2031-02-17 01:11:25",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Equipment room temperature 39 C, limit 40 C"
+  },
+  {
+   "time": "2031-02-17 01:11:28",
    "site": "FNH",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-02-17 01:11:28",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Parameter change set CR-5265 applied at 2031-02-17 00:50, verified against the network plan"
+  },
+  {
+   "time": "2031-02-17 01:12:20",
+   "site": "GLD",
    "severity": "minor",
-   "text": "Cabinet door closed"
+   "text": "Handovers into CRV rejected, no free resources"
+  },
+  {
+   "time": "2031-02-17 01:12:39",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-02-17 01:12:57",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers into CRV rejected, no free resources"
+  },
+  {
+   "time": "2031-02-17 01:12:59",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
   }
  ]
 }

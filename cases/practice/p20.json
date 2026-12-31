@@ -56,46 +56,112 @@
  },
  "alarms": [
   {
-   "time": "2031-07-26 20:21:02",
-   "site": "ESK",
-   "severity": "critical",
-   "text": "Equipment room temperature 49 C, limit 40 C"
-  },
-  {
-   "time": "2031-07-26 20:21:07",
-   "site": "HRF",
+   "time": "2031-01-15 12:10:01",
+   "site": "GLD",
    "severity": "info",
    "text": "Scheduled log backup finished"
   },
   {
-   "time": "2031-07-26 20:21:12",
-   "site": "ESK",
-   "severity": "major",
-   "text": "Cooling unit 1 stopped, compressor not running"
+   "time": "2031-01-15 12:10:35",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
   },
   {
-   "time": "2031-07-26 20:21:38",
+   "time": "2031-01-15 12:10:37",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-15 12:10:46",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-15 12:11:02",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Battery string voltage 49.9 V, cut-off 43.2 V"
+  },
+  {
+   "time": "2031-01-15 12:11:07",
    "site": "ALD",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-01-15 12:11:12",
+   "site": "BRK",
    "severity": "minor",
    "text": "Clock drift 2 ms, corrected"
   },
   {
-   "time": "2031-07-26 20:22:16",
+   "time": "2031-01-15 12:11:15",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Mains input voltage 0 V on all phases"
+  },
+  {
+   "time": "2031-01-15 12:11:34",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-01-15 12:11:46",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Equipment room temperature 49 C, limit 40 C"
+  },
+  {
+   "time": "2031-01-15 12:11:47",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-01-15 12:12:00",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  },
+  {
+   "time": "2031-01-15 12:12:16",
    "site": "BRK",
    "severity": "minor",
-   "text": "Handover attempts from ESK above normal"
+   "text": "Cabinet door open"
   },
   {
-   "time": "2031-07-26 20:22:19",
+   "time": "2031-01-15 12:12:16",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 98%, sector C 94%"
+  },
+  {
+   "time": "2031-01-15 12:12:22",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 99%, sector C 95%"
+  },
+  {
+   "time": "2031-01-15 12:12:30",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-01-15 12:12:35",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  },
+  {
+   "time": "2031-01-15 12:13:32",
    "site": "ESK",
    "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
-  },
-  {
-   "time": "2031-07-26 20:23:31",
-   "site": "CRV",
-   "severity": "info",
-   "text": "Scheduled log backup finished"
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
   }
  ]
 }

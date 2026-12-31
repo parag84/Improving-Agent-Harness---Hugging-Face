@@ -56,58 +56,100 @@
  },
  "alarms": [
   {
-   "time": "2031-03-01 00:51:03",
-   "site": "CRV",
-   "severity": "major",
-   "text": "Cooling units running normally, equipment load 98% of rating"
+   "time": "2031-12-07 08:21:00",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-03-01 00:51:20",
+   "time": "2031-12-07 08:21:08",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-12-07 08:21:46",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-12-07 08:21:55",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-12-07 08:22:01",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Cooling supply air 18 C, set point 18 C"
+  },
+  {
+   "time": "2031-12-07 08:22:02",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-12-07 08:22:02",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Equipment load 97% of rating"
+  },
+  {
+   "time": "2031-12-07 08:22:05",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Equipment room temperature 53 C, limit 40 C"
+  },
+  {
+   "time": "2031-12-07 08:22:19",
    "site": "CRV",
    "severity": "critical",
-   "text": "Equipment room temperature 55 C, limit 40 C"
+   "text": "Mains supply dip for 2 s, supply now normal"
   },
   {
-   "time": "2031-03-01 00:51:54",
-   "site": "ESK",
+   "time": "2031-12-07 08:22:25",
+   "site": "ALD",
    "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
+   "text": "Aircraft warning lamp needs replacement"
   },
   {
-   "time": "2031-03-01 00:52:04",
-   "site": "HRF",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
-  },
-  {
-   "time": "2031-03-01 00:52:14",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
-  },
-  {
-   "time": "2031-03-01 00:52:27",
-   "site": "CRV",
-   "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
-  },
-  {
-   "time": "2031-03-01 00:53:00",
-   "site": "GLD",
-   "severity": "minor",
-   "text": "Handover attempts from CRV above normal"
-  },
-  {
-   "time": "2031-03-01 00:53:08",
-   "site": "ESK",
+   "time": "2031-12-07 08:22:31",
+   "site": "ALD",
    "severity": "minor",
    "text": "Cabinet door open"
   },
   {
-   "time": "2031-03-01 00:53:24",
-   "site": "ALD",
+   "time": "2031-12-07 08:22:37",
+   "site": "HRF",
    "severity": "minor",
-   "text": "Handover attempts from CRV above normal"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-12-07 08:23:09",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-12-07 08:23:13",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 93%, sector C 93%"
+  },
+  {
+   "time": "2031-12-07 08:23:50",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 93%, sector C 99%"
+  },
+  {
+   "time": "2031-12-07 08:24:16",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Radio output power reduced by thermal protection"
   }
  ]
 }

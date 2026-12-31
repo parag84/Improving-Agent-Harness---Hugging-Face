@@ -56,58 +56,100 @@
  },
  "alarms": [
   {
-   "time": "2031-03-03 06:32:15",
-   "site": "DNM",
-   "severity": "major",
-   "text": "Radio resource use: sector A 97%, sector B 98%, sector C 99%"
-  },
-  {
-   "time": "2031-03-03 06:32:23",
-   "site": "ESK",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
-  },
-  {
-   "time": "2031-03-03 06:32:23",
-   "site": "BRK",
-   "severity": "minor",
-   "text": "Ground-water sensor in cable pit wet"
-  },
-  {
-   "time": "2031-03-03 06:32:44",
+   "time": "2031-07-13 22:23:06",
    "site": "GLD",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-03-03 06:32:53",
+   "time": "2031-07-13 22:23:16",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-07-13 22:23:34",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-07-13 22:24:03",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Loss of light on fibre link to ALD"
+  },
+  {
+   "time": "2031-07-13 22:24:12",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Loss of light on fibre link to CRV"
+  },
+  {
+   "time": "2031-07-13 22:24:33",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 99%, sector C 97%"
+  },
+  {
+   "time": "2031-07-13 22:24:41",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 99%, sector C 96%"
+  },
+  {
+   "time": "2031-07-13 22:25:10",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 59 ms"
+  },
+  {
+   "time": "2031-07-13 22:25:20",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 78 ms"
+  },
+  {
+   "time": "2031-07-13 22:25:37",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-07-13 22:25:47",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-07-13 22:25:57",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-07-13 22:26:07",
    "site": "HRF",
    "severity": "minor",
-   "text": "Handovers into DNM rejected, no free resources"
+   "text": "Cabinet door open"
   },
   {
-   "time": "2031-03-03 06:33:22",
-   "site": "ALD",
-   "severity": "minor",
-   "text": "Handovers into DNM rejected, no free resources"
-  },
-  {
-   "time": "2031-03-03 06:33:27",
-   "site": "ESK",
-   "severity": "info",
-   "text": "Scheduled log backup finished"
-  },
-  {
-   "time": "2031-03-03 06:33:30",
-   "site": "DNM",
+   "time": "2031-07-13 22:26:20",
+   "site": "BRK",
    "severity": "major",
-   "text": "Call set-up failures 19%, admission limit reached"
+   "text": "Optical signal degraded for 5 s, now within limits"
   },
   {
-   "time": "2031-03-03 06:34:22",
-   "site": "ESK",
+   "time": "2031-07-13 22:26:28",
+   "site": "HRF",
    "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-07-13 22:26:39",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
   }
  ]
 }

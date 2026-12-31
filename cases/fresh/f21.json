@@ -1,0 +1,143 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-12 04:19:00",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-05-12 04:19:01",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-05-12 04:19:20",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-05-12 04:20:06",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-05-12 04:20:06",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-05-12 04:20:12",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 98%, sector C 99%"
+  },
+  {
+   "time": "2031-05-12 04:20:31",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change set CR-9680 applied at 2031-05-12 04:14, verified against the network plan"
+  },
+  {
+   "time": "2031-05-12 04:20:53",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-05-12 04:21:12",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Equipment room temperature 39 C, limit 40 C"
+  },
+  {
+   "time": "2031-05-12 04:21:20",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-05-12 04:21:23",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-05-12 04:22:02",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-05-12 04:22:16",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-05-12 04:22:20",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handovers into HRF rejected, no free resources"
+  }
+ ]
+}

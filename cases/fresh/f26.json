@@ -1,0 +1,137 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-02-27 09:02:00",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-02-27 09:02:16",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 32%, sector B 42%, sector C 99%"
+  },
+  {
+   "time": "2031-02-27 09:02:29",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Handovers into QUL rejected, no free resources"
+  },
+  {
+   "time": "2031-02-27 09:02:39",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Equipment room temperature 37 C, limit 40 C"
+  },
+  {
+   "time": "2031-02-27 09:02:46",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-02-27 09:03:03",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-02-27 09:03:22",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Parameter change set CR-1306 applied at 2031-02-27 08:45, verified against the network plan"
+  },
+  {
+   "time": "2031-02-27 09:03:45",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-02-27 09:03:55",
+   "site": "MOR",
+   "severity": "minor",
+   "text": "Handovers into QUL rejected, no free resources"
+  },
+  {
+   "time": "2031-02-27 09:04:07",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-02-27 09:04:10",
+   "site": "VEX",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-02-27 09:04:14",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-02-27 09:04:33",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-17 17:19:41",
+   "site": "SEL",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-01-17 17:19:42",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-17 17:19:55",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-01-17 17:19:57",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-01-17 17:20:02",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Loss of light on fibre link to TOR"
+  },
+  {
+   "time": "2031-01-17 17:20:09",
+   "site": "TOR",
+   "severity": "major",
+   "text": "Loss of light on fibre link to SEL"
+  },
+  {
+   "time": "2031-01-17 17:20:40",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 86 ms"
+  },
+  {
+   "time": "2031-01-17 17:20:42",
+   "site": "WYN",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 93%, sector C 97%"
+  },
+  {
+   "time": "2031-01-17 17:21:00",
+   "site": "RAV",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-17 17:21:49",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-01-17 17:21:54",
+   "site": "RAV",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-01-17 17:22:12",
+   "site": "VEX",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-01-17 17:22:26",
+   "site": "SEL",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  }
+ ]
+}

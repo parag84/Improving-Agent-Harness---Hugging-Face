@@ -56,52 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-10-04 15:03:06",
-   "site": "BRK",
+   "time": "2031-10-27 21:32:19",
+   "site": "GLD",
    "severity": "critical",
-   "text": "Loss of light on fibre link to FNH"
+   "text": "Mains supply dip for 2 s, supply now normal"
   },
   {
-   "time": "2031-10-04 15:03:09",
-   "site": "FNH",
-   "severity": "critical",
-   "text": "Loss of light on fibre link to BRK"
+   "time": "2031-10-27 21:32:30",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
   },
   {
-   "time": "2031-10-04 15:03:36",
-   "site": "BRK",
+   "time": "2031-10-27 21:33:04",
+   "site": "CRV",
    "severity": "major",
-   "text": "Routing neighbour FNH down"
+   "text": "Radio resource use: sector A 97%, sector B 43%, sector C 36%"
   },
   {
-   "time": "2031-10-04 15:04:11",
-   "site": "ALD",
-   "severity": "minor",
-   "text": "Clock drift 2 ms, corrected"
-  },
-  {
-   "time": "2031-10-04 15:04:42",
-   "site": "ALD",
-   "severity": "info",
-   "text": "Operator login from maintenance terminal"
-  },
-  {
-   "time": "2031-10-04 15:04:54",
+   "time": "2031-10-27 21:33:10",
    "site": "BRK",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
-  },
-  {
-   "time": "2031-10-04 15:04:59",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Round-trip delay to core raised to 58 ms"
-  },
-  {
-   "time": "2031-10-04 15:05:20",
-   "site": "DNM",
    "severity": "minor",
    "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-10-27 21:33:32",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-10-27 21:33:39",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-10-27 21:33:40",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-10-27 21:33:49",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-10-27 21:34:05",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers into CRV rejected, no free resources"
+  },
+  {
+   "time": "2031-10-27 21:34:09",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Parameter change set CR-5580 applied at 2031-10-27 21:18, verified against the network plan"
+  },
+  {
+   "time": "2031-10-27 21:34:13",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Handovers into CRV rejected, no free resources"
+  },
+  {
+   "time": "2031-10-27 21:34:18",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Equipment room temperature 39 C, limit 40 C"
+  },
+  {
+   "time": "2031-10-27 21:34:30",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-10-27 21:35:13",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
   }
  ]
 }

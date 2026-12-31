@@ -56,64 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-01-26 08:30:06",
-   "site": "DNM",
-   "severity": "major",
-   "text": "Cooling units running normally, equipment load 94% of rating"
-  },
-  {
-   "time": "2031-01-26 08:30:08",
-   "site": "DNM",
-   "severity": "critical",
-   "text": "Equipment room temperature 58 C, limit 40 C"
-  },
-  {
-   "time": "2031-01-26 08:30:50",
+   "time": "2031-04-24 04:25:10",
    "site": "ESK",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-01-26 08:30:52",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-01-26 08:31:04",
-   "site": "DNM",
    "severity": "major",
-   "text": "Radio output power reduced by thermal protection"
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
   },
   {
-   "time": "2031-01-26 08:31:22",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Handover attempts from DNM above normal"
-  },
-  {
-   "time": "2031-01-26 08:31:26",
+   "time": "2031-04-24 04:25:21",
    "site": "ALD",
-   "severity": "info",
-   "text": "Security certificate expires in 41 days"
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
   },
   {
-   "time": "2031-01-26 08:32:00",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Aircraft warning lamp needs replacement"
-  },
-  {
-   "time": "2031-01-26 08:32:03",
+   "time": "2031-04-24 04:25:33",
    "site": "BRK",
    "severity": "info",
    "text": "Security certificate expires in 41 days"
   },
   {
-   "time": "2031-01-26 08:32:08",
-   "site": "ALD",
+   "time": "2031-04-24 04:25:46",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-04-24 04:26:07",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-24 04:26:09",
+   "site": "BRK",
    "severity": "minor",
-   "text": "Handover attempts from DNM above normal"
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-04-24 04:26:09",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-04-24 04:26:10",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Loss of light on fibre link to GLD"
+  },
+  {
+   "time": "2031-04-24 04:26:33",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Backup link FNH - GLD out of service for planned work"
+  },
+  {
+   "time": "2031-04-24 04:26:36",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 94%, sector C 95%"
+  },
+  {
+   "time": "2031-04-24 04:27:57",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-04-24 04:28:13",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-24 04:28:19",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-04-24 04:28:29",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
   }
  ]
 }

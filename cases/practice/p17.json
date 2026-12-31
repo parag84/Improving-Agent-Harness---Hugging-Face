@@ -56,46 +56,88 @@
  },
  "alarms": [
   {
-   "time": "2031-08-23 00:24:10",
-   "site": "DNM",
+   "time": "2031-12-25 04:06:20",
+   "site": "ALD",
    "severity": "major",
-   "text": "Radio resource use: sector A 94%, sector B 99%, sector C 96%"
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
   },
   {
-   "time": "2031-08-23 00:24:21",
+   "time": "2031-12-25 04:06:58",
    "site": "ALD",
    "severity": "info",
-   "text": "Scheduled log backup finished"
+   "text": "Operator login from maintenance terminal"
   },
   {
-   "time": "2031-08-23 00:25:02",
-   "site": "ALD",
+   "time": "2031-12-25 04:06:58",
+   "site": "FNH",
    "severity": "minor",
-   "text": "Handovers into DNM rejected, no free resources"
+   "text": "Fan 3 speed below nominal, temperature 24 C"
   },
   {
-   "time": "2031-08-23 00:25:07",
-   "site": "BRK",
+   "time": "2031-12-25 04:07:05",
+   "site": "DNM",
    "severity": "info",
-   "text": "Security certificate expires in 41 days"
+   "text": "Routine battery self-test passed"
   },
   {
-   "time": "2031-08-23 00:25:09",
-   "site": "HRF",
+   "time": "2031-12-25 04:07:17",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 96%, sector B 95%, sector C 98%"
+  },
+  {
+   "time": "2031-12-25 04:07:34",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-12-25 04:07:47",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-12-25 04:07:48",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-12-25 04:08:00",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into ESK rejected, no free resources"
+  },
+  {
+   "time": "2031-12-25 04:08:03",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Equipment room temperature 36 C, limit 40 C"
+  },
+  {
+   "time": "2031-12-25 04:08:23",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Parameter change set CR-2152 applied at 2031-12-25 04:01, verified against the network plan"
+  },
+  {
+   "time": "2031-12-25 04:08:45",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-12-25 04:08:50",
+   "site": "ALD",
    "severity": "minor",
    "text": "Cabinet door closed"
   },
   {
-   "time": "2031-08-23 00:25:26",
-   "site": "DNM",
+   "time": "2031-12-25 04:08:52",
+   "site": "BRK",
    "severity": "major",
-   "text": "Call set-up failures 16%, admission limit reached"
-  },
-  {
-   "time": "2031-08-23 00:25:44",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Handovers into DNM rejected, no free resources"
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
   }
  ]
 }

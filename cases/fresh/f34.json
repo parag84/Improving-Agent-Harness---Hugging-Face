@@ -1,0 +1,143 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-04-15 02:08:27",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-04-15 02:08:36",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-04-15 02:08:37",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-15 02:08:51",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-04-15 02:09:03",
+   "site": "RAV",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-04-15 02:09:19",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Radio resource use: sector A 95%, sector B 29%, sector C 22%"
+  },
+  {
+   "time": "2031-04-15 02:09:29",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Equipment room temperature 37 C, limit 40 C"
+  },
+  {
+   "time": "2031-04-15 02:09:48",
+   "site": "MOR",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-15 02:09:52",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Backup link TOR - WYN out of service for planned work"
+  },
+  {
+   "time": "2031-04-15 02:10:11",
+   "site": "VEX",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-15 02:10:12",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Parameter change set CR-1071 applied at 2031-04-15 01:49, verified against the network plan"
+  },
+  {
+   "time": "2031-04-15 02:11:08",
+   "site": "RAV",
+   "severity": "minor",
+   "text": "Handovers into UMB rejected, no free resources"
+  },
+  {
+   "time": "2031-04-15 02:11:19",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Handovers into UMB rejected, no free resources"
+  },
+  {
+   "time": "2031-04-15 02:11:40",
+   "site": "TOR",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  }
+ ]
+}

@@ -56,58 +56,94 @@
  },
  "alarms": [
   {
-   "time": "2031-07-21 01:04:03",
+   "time": "2031-05-01 21:05:03",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-05-01 21:05:04",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-05-01 21:05:04",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-05-01 21:05:09",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-01 21:06:01",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Equipment load 61% of rating"
+  },
+  {
+   "time": "2031-05-01 21:06:04",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Cooling supply air 31 C, set point 18 C"
+  },
+  {
+   "time": "2031-05-01 21:06:04",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-05-01 21:06:09",
    "site": "DNM",
    "severity": "major",
-   "text": "Running on battery, 44% charge remaining"
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
   },
   {
-   "time": "2031-07-21 01:04:17",
-   "site": "FNH",
+   "time": "2031-05-01 21:06:19",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Equipment room temperature 51 C, limit 40 C"
+  },
+  {
+   "time": "2031-05-01 21:06:28",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-05-01 21:06:39",
+   "site": "BRK",
    "severity": "minor",
-   "text": "Cabinet door open"
+   "text": "Radio output power reduced by thermal protection"
   },
   {
-   "time": "2031-07-21 01:04:17",
+   "time": "2031-05-01 21:06:55",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 96%, sector C 93%"
+  },
+  {
+   "time": "2031-05-01 21:07:32",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 95%, sector C 99%"
+  },
+  {
+   "time": "2031-05-01 21:08:07",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-05-01 21:08:25",
    "site": "DNM",
    "severity": "critical",
-   "text": "Mains supply lost, input voltage 0 V"
-  },
-  {
-   "time": "2031-07-21 01:04:23",
-   "site": "HRF",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
-  },
-  {
-   "time": "2031-07-21 01:04:32",
-   "site": "ALD",
-   "severity": "minor",
-   "text": "Handover attempts from DNM above normal"
-  },
-  {
-   "time": "2031-07-21 01:05:01",
-   "site": "FNH",
-   "severity": "minor",
-   "text": "Cabinet door closed"
-  },
-  {
-   "time": "2031-07-21 01:05:06",
-   "site": "DNM",
-   "severity": "minor",
-   "text": "Non-essential radio units switched off to save power"
-  },
-  {
-   "time": "2031-07-21 01:05:39",
-   "site": "HRF",
-   "severity": "minor",
-   "text": "Handover attempts from DNM above normal"
-  },
-  {
-   "time": "2031-07-21 01:06:21",
-   "site": "FNH",
-   "severity": "info",
-   "text": "Routine battery self-test passed"
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
   }
  ]
 }

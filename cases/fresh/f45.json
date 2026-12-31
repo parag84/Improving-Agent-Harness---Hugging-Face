@@ -1,0 +1,161 @@
+{
+ "site_map": {
+  "core_site": "MOR",
+  "sites": {
+   "MOR": "Morvenstead",
+   "QUL": "Quillbeck",
+   "RAV": "Ravensholm",
+   "SEL": "Selwick",
+   "TOR": "Torrindale",
+   "UMB": "Umberleigh",
+   "VEX": "Vexholme",
+   "WYN": "Wynscar"
+  },
+  "links": [
+   {
+    "from": "MOR",
+    "to": "QUL",
+    "type": "main"
+   },
+   {
+    "from": "MOR",
+    "to": "RAV",
+    "type": "main"
+   },
+   {
+    "from": "QUL",
+    "to": "SEL",
+    "type": "main"
+   },
+   {
+    "from": "SEL",
+    "to": "TOR",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "UMB",
+    "type": "main"
+   },
+   {
+    "from": "RAV",
+    "to": "VEX",
+    "type": "main"
+   },
+   {
+    "from": "UMB",
+    "to": "WYN",
+    "type": "main"
+   },
+   {
+    "from": "TOR",
+    "to": "WYN",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-08-06 18:17:01",
+   "site": "WYN",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-08-06 18:17:08",
+   "site": "UMB",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-08-06 18:17:43",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-08-06 18:18:01",
+   "site": "TOR",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-08-06 18:18:11",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-08-06 18:18:15",
+   "site": "QUL",
+   "severity": "major",
+   "text": "Parameter change set CR-2941 applied at 2031-08-06 18:03"
+  },
+  {
+   "time": "2031-08-06 18:18:28",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-08-06 18:18:42",
+   "site": "SEL",
+   "severity": "minor",
+   "text": "Handovers towards QUL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-08-06 18:18:51",
+   "site": "MOR",
+   "severity": "minor",
+   "text": "Handovers towards QUL failing, target cell not recognised"
+  },
+  {
+   "time": "2031-08-06 18:18:53",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-08-06 18:19:03",
+   "site": "UMB",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-08-06 18:19:21",
+   "site": "MOR",
+   "severity": "major",
+   "text": "Radio resource use: sector A 93%, sector B 98%, sector C 96%"
+  },
+  {
+   "time": "2031-08-06 18:19:35",
+   "site": "WYN",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-08-06 18:19:46",
+   "site": "SEL",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 95%, sector C 98%"
+  },
+  {
+   "time": "2031-08-06 18:19:49",
+   "site": "WYN",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-08-06 18:19:58",
+   "site": "TOR",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-08-06 18:20:27",
+   "site": "SEL",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  }
+ ]
+}

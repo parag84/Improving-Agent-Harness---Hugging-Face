@@ -1,0 +1,167 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-07-15 22:32:04",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-07-15 22:33:11",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings differ from the network plan"
+  },
+  {
+   "time": "2031-07-15 22:33:12",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-07-15 22:33:15",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 91% for 3 minutes, now 52%"
+  },
+  {
+   "time": "2031-07-15 22:33:15",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Parameter change set CR-6977 applied at 2030-11-30 22:32"
+  },
+  {
+   "time": "2031-07-15 22:33:25",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers towards BRK failing, target cell not recognised"
+  },
+  {
+   "time": "2031-07-15 22:33:25",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-07-15 22:33:34",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Handovers towards BRK failing, target cell not recognised"
+  },
+  {
+   "time": "2031-07-15 22:33:43",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-07-15 22:33:44",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-07-15 22:34:01",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 93%, sector C 97%"
+  },
+  {
+   "time": "2031-07-15 22:34:13",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-07-15 22:34:14",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Parameter change CR-0417 applied and verified against the network plan"
+  },
+  {
+   "time": "2031-07-15 22:34:18",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Radio resource use: sector A 98%, sector B 94%, sector C 95%"
+  },
+  {
+   "time": "2031-07-15 22:34:41",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Handovers towards BRK failing, target cell not recognised"
+  },
+  {
+   "time": "2031-07-15 22:34:44",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-07-15 22:34:54",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-07-15 22:35:15",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-03-11 08:57:17",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-03-11 08:57:25",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Cooling unit 2 stopped for planned filter change, room 23 C, unit 1 carrying load"
+  },
+  {
+   "time": "2031-03-11 08:57:49",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Equipment room temperature 41 C for 1 minute, now 27 C"
+  },
+  {
+   "time": "2031-03-11 08:57:49",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-03-11 08:58:16",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 99%, sector B 28%, sector C 41%"
+  },
+  {
+   "time": "2031-03-11 08:58:25",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Equipment room temperature 37 C, limit 40 C"
+  },
+  {
+   "time": "2031-03-11 08:58:25",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-03-11 08:58:31",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Parameter change set CR-2052 applied at 2031-03-11 08:45, verified against the network plan"
+  },
+  {
+   "time": "2031-03-11 08:58:36",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-03-11 08:58:38",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-03-11 08:58:54",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-03-11 08:59:04",
+   "site": "ALD",
+   "severity": "critical",
+   "text": "Mains supply dip for 2 s, supply now normal"
+  },
+  {
+   "time": "2031-03-11 08:59:50",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Optical signal degraded for 5 s, now within limits"
+  },
+  {
+   "time": "2031-03-11 09:00:12",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into ESK rejected, no free resources"
+  }
+ ]
+}
