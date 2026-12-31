@@ -1,6 +1,7 @@
 """The experiment itself. Run the steps in order:
 
-python evolve.py start    score the starting harness: practice twice for noise, then held-out
+python evolve.py start    score the starting harness on practice, raising the difficulty while it is
+                          above 80%, then again for noise, then held-out
 python evolve.py rounds   3 rounds: Opus edits the harness, plain code keeps or discards the edit
 python evolve.py finish   score the starting and final harness on held-out in one sitting
 
@@ -10,12 +11,13 @@ and the rounds step never opens a held-out case, answer or score.
 import hashlib, json, re, shutil, sys
 from datetime import datetime
 from pathlib import Path
-import run, score
+import check_solvable, generate, run, score
 
 HERE = Path(__file__).resolve().parent
 OPUS = "claude-opus-5-6"
 LOG, VERSIONS = HERE / "results" / "experiment.json", HERE / "results" / "harness-versions"
 ROUNDS, PRACTICE_TRIALS, HELDOUT_TRIALS, LIMIT = 3, 3, 5, 0.80
+SEED = 7
 ROLE = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm bursts.
 You see its current instructions, the practice cases it got wrong with the right answers, and what
 earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind.
@@ -95,19 +97,30 @@ def start():
     if LOG.exists():
         sys.exit(f"{LOG} exists already. Move the results folder away to begin again.")
     first = keep_version(VERSIONS / "start", run.harness_text(HERE / "harness"))
-    a, b = (measure("practice", PRACTICE_TRIALS, first, f"start-{x}") for x in "ab")
-    level = (a["score"] + b["score"]) / 2
-    if level > LIMIT:
-        print(f"Practice starts at {level:.1%}, above {LIMIT:.0%}, so the cases are too easy.\n"
-              "Run 'python generate.py --level 2' (then 3), commit the new cases, and run this step again.\n"
-              "The held-out set was not run.")
+    tried = []
+    for level in (1, 2, 3):
+        generate.write(generate.build(SEED, level, {"practice": 4, "heldout": 2}), HERE)
+        if check_solvable.main(HERE):
+            sys.exit("A case has no single answer. Nothing was run.")
+        a = measure("practice", PRACTICE_TRIALS, first, f"start-level{level}")
+        tried.append({"level": level, **a})
+        (HERE / "results" / "difficulty.json").write_text(json.dumps(tried, indent=1), encoding="utf-8")
+        if a["score"] <= LIMIT:
+            break
+        print(f"Difficulty {level} is too easy: {a['score']:.1%} is above {LIMIT:.0%}.\n")
+    else:
+        print("STOPPED: practice is above 80% at all 3 difficulty levels. The held-out set was not run.\n"
+              + "\n".join(f"  Level {t['level']}: score {t['score']:.1%}, cause {t['root_cause']:.1%}, site "
+                          f"{t['affected_site']:.1%}, action {t['next_action']:.1%}, all three {t['all_three']:.1%}" for t in tried))
         return
+    b = measure("practice", PRACTICE_TRIALS, first, "start-again")
+    best = (a["score"] + b["score"]) / 2
     state = {"started": datetime.now().isoformat(timespec="seconds"), "heldout_fingerprint": fingerprint("heldout"),
-             "noise": abs(a["score"] - b["score"]), "best": first, "best_score": level,
+             "noise": abs(a["score"] - b["score"]), "best": first, "best_score": best, "level": level, "levels_tried": tried,
              "best_files": [a["file"], b["file"]], "practice": [a, b], "rounds": []}
     state["heldout_start"] = measure("heldout", HELDOUT_TRIALS, first, "start")
     save(state)
-    print(f"Practice {level:.1%}, noise {state['noise']:.1%}. Next: python evolve.py rounds")
+    print(f"DONE: difficulty {level}, practice {best:.1%}, noise {state['noise']:.1%}. Next: python evolve.py rounds")
 
 
 def rounds():
@@ -141,7 +154,7 @@ def rounds():
             entry["harness"] = keep_version(folder, text)
             m = measure("practice", PRACTICE_TRIALS, entry["harness"], f"round-{n}")
             entry.update(practice_score=m["score"], practice=m, had_to_beat=state["best_score"] + state["noise"])
-            entry["kept"] = m["score"] > entry["had_to_beat"]
+            entry["kept"] = m["score"] > entry["had_to_beat"] + 1e-9   # an exact tie is not a gain
             if entry["kept"]:
                 state.update(best=entry["harness"], best_score=m["score"], best_files=[m["file"]])
             print(f"Round {n} {'KEPT' if entry['kept'] else 'DISCARDED'}: {m['score']:.1%}, had to beat {entry['had_to_beat']:.1%}\n")

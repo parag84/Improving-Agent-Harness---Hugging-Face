@@ -14,7 +14,7 @@ Needs Python 3.9 or later and Claude Code, signed in. Nothing to install.
 
 ## The experiment
 
-    python evolve.py start     starting scores: practice twice for noise, then held-out
+    python evolve.py start     starting scores; makes the cases harder while practice is above 80%
     python evolve.py rounds    3 rounds: Opus edits the harness, code keeps or discards each edit
     python evolve.py finish    held-out before and after in one sitting, then the table
 

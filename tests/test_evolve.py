@@ -17,7 +17,8 @@ class Loop(unittest.TestCase):
         shutil.copytree(ROOT / "harness", self.tmp / "harness")
         self.data = generate.build(7, 1, {"practice": 4, "heldout": 2})
         generate.write(self.data, self.tmp)
-        self.truth = {run.case_text(c): a for rows in self.data.values() for c, a in rows}
+        self.truth = {run.case_text(c): a for level in (1, 2, 3) for rows in
+                      generate.build(7, level, {"practice": 4, "heldout": 2}).values() for c, a in rows}
         self.ideas, self.sent = [], []
         for target, value in [(run, {"HERE": self.tmp}), (score, {"HERE": self.tmp}),
                               (evolve, {"HERE": self.tmp, "LOG": self.tmp / "results" / "experiment.json",
@@ -68,11 +69,23 @@ class Loop(unittest.TestCase):
         self.assertNotIn("heldout", text)
         self.assertIn(run.case_text(self.data["practice"][0][0]), text)
 
-    def test_easy_cases_stop_before_heldout(self):
+    def test_too_easy_at_every_level_stops_before_heldout(self):
         (self.tmp / "harness" / "instructions.md").write_text(GOOD)
         evolve.start()
         self.assertFalse(evolve.LOG.exists())
-        self.assertFalse(list((self.tmp / "results").glob("*heldout*")))
+        self.assertFalse(list((self.tmp / "results").glob("*-heldout.jsonl")))
+        tried = json.loads((self.tmp / "results" / "difficulty.json").read_text())
+        self.assertEqual([t["level"] for t in tried], [1, 2, 3])
+
+    def test_gain_equal_to_the_noise_is_not_kept(self):
+        evolve.start()
+        s = json.loads(evolve.LOG.read_text())
+        s.update(best_score=(70 / 180 + 80 / 180) / 2, noise=abs(70 / 180 - 80 / 180))   # rounds to just under 85/180
+        evolve.save(s)
+        self.ideas = ["root_cause affected_site next_action v%d" % i for i in range(3)]
+        with mock.patch.object(evolve, "measure", lambda *a: {"score": 85 / 180, "file": s["best_files"][0]}):
+            evolve.rounds()
+        self.assertFalse(json.loads(evolve.LOG.read_text())["rounds"][0]["kept"])
 
     def test_changed_heldout_is_caught(self):
         evolve.start()
