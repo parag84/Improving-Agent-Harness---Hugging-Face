@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-11-10 03:57:04",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 29%, sector C 35%"
+  },
+  {
+   "time": "2031-11-10 03:57:41",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-11-10 03:57:41",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-10 03:57:43",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into ESK rejected, no free resources"
+  },
+  {
+   "time": "2031-11-10 03:57:57",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-11-10 03:58:06",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Call set-up failures 12%, admission limit reached"
+  },
+  {
+   "time": "2031-11-10 03:59:04",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-11-10 03:59:50",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  }
+ ]
+}

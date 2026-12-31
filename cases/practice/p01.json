@@ -1,0 +1,125 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-04-20 12:09:08",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to ALD"
+  },
+  {
+   "time": "2031-04-20 12:09:20",
+   "site": "ALD",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to DNM"
+  },
+  {
+   "time": "2031-04-20 12:09:21",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-20 12:09:26",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-20 12:09:36",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-20 12:10:04",
+   "site": "ALD",
+   "severity": "major",
+   "text": "Routing neighbour DNM down"
+  },
+  {
+   "time": "2031-04-20 12:10:07",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-04-20 12:10:11",
+   "site": "HRF",
+   "severity": "critical",
+   "text": "Heartbeat lost, site unreachable"
+  },
+  {
+   "time": "2031-04-20 12:10:19",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-04-20 12:10:27",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-04-20 12:10:42",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Heartbeat lost, site unreachable"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-10 20:14:02",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Mains supply lost, input voltage 0 V"
+  },
+  {
+   "time": "2031-05-10 20:14:18",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Running on battery, 36% charge remaining"
+  },
+  {
+   "time": "2031-05-10 20:14:37",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-05-10 20:15:12",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-05-10 20:15:27",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Non-essential radio units switched off to save power"
+  },
+  {
+   "time": "2031-05-10 20:16:14",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handover attempts from ESK above normal"
+  },
+  {
+   "time": "2031-05-10 20:16:38",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-05-10 20:16:44",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  }
+ ]
+}

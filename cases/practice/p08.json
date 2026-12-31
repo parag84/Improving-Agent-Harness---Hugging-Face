@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-10-04 15:03:06",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to FNH"
+  },
+  {
+   "time": "2031-10-04 15:03:09",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to BRK"
+  },
+  {
+   "time": "2031-10-04 15:03:36",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Routing neighbour FNH down"
+  },
+  {
+   "time": "2031-10-04 15:04:11",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-10-04 15:04:42",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-10-04 15:04:54",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-10-04 15:04:59",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 58 ms"
+  },
+  {
+   "time": "2031-10-04 15:05:20",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  }
+ ]
+}

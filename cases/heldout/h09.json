@@ -1,0 +1,125 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-06-07 11:50:12",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-06-07 11:50:13",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 26%, sector B 96%, sector C 30%"
+  },
+  {
+   "time": "2031-06-07 11:50:23",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Call set-up failures 17%, admission limit reached"
+  },
+  {
+   "time": "2031-06-07 11:50:32",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-06-07 11:51:13",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-06-07 11:51:45",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers into BRK rejected, no free resources"
+  },
+  {
+   "time": "2031-06-07 11:52:02",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Handovers into BRK rejected, no free resources"
+  },
+  {
+   "time": "2031-06-07 11:52:04",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-06-07 11:52:08",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Handovers into BRK rejected, no free resources"
+  },
+  {
+   "time": "2031-06-07 11:52:20",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-06-07 11:52:44",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  }
+ ]
+}

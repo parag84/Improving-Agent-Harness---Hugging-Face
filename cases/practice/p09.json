@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-08 01:35:04",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Mains supply lost, input voltage 0 V"
+  },
+  {
+   "time": "2031-01-08 01:35:09",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Battery exhausted, DC bus voltage below cut-off"
+  },
+  {
+   "time": "2031-01-08 01:35:43",
+   "site": "BRK",
+   "severity": "major",
+   "text": "No signal received on link to FNH"
+  },
+  {
+   "time": "2031-01-08 01:36:13",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Site controller shutting down"
+  },
+  {
+   "time": "2031-01-08 01:36:34",
+   "site": "GLD",
+   "severity": "major",
+   "text": "No signal received on link to FNH"
+  },
+  {
+   "time": "2031-01-08 01:37:26",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-01-08 01:37:28",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-01-08 01:37:43",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  }
+ ]
+}

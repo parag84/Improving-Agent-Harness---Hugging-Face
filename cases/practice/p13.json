@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-22 02:48:15",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-22 02:48:16",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-22 02:48:17",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Mains supply lost, input voltage 0 V"
+  },
+  {
+   "time": "2031-01-22 02:48:18",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Battery exhausted, DC bus voltage below cut-off"
+  },
+  {
+   "time": "2031-01-22 02:49:00",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Site controller shutting down"
+  },
+  {
+   "time": "2031-01-22 02:49:08",
+   "site": "BRK",
+   "severity": "major",
+   "text": "No signal received on link to ESK"
+  },
+  {
+   "time": "2031-01-22 02:50:01",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-01-22 02:50:50",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-22 02:50:58",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  }
+ ]
+}

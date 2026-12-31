@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-21 02:44:08",
+   "site": "HRF",
+   "severity": "critical",
+   "text": "Equipment room temperature 55 C, limit 40 C"
+  },
+  {
+   "time": "2031-05-21 02:44:16",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Cooling unit 1 stopped, compressor not running"
+  },
+  {
+   "time": "2031-05-21 02:44:57",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-05-21 02:45:06",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-05-21 02:45:24",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-05-21 02:46:08",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-05-21 02:46:21",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handover attempts from HRF above normal"
+  },
+  {
+   "time": "2031-05-21 02:46:42",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-03-01 00:51:03",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Cooling units running normally, equipment load 98% of rating"
+  },
+  {
+   "time": "2031-03-01 00:51:20",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Equipment room temperature 55 C, limit 40 C"
+  },
+  {
+   "time": "2031-03-01 00:51:54",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-03-01 00:52:04",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-03-01 00:52:14",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-03-01 00:52:27",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-03-01 00:53:00",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Handover attempts from CRV above normal"
+  },
+  {
+   "time": "2031-03-01 00:53:08",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-03-01 00:53:24",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handover attempts from CRV above normal"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-07-26 20:21:02",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Equipment room temperature 49 C, limit 40 C"
+  },
+  {
+   "time": "2031-07-26 20:21:07",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-07-26 20:21:12",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Cooling unit 1 stopped, compressor not running"
+  },
+  {
+   "time": "2031-07-26 20:21:38",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-07-26 20:22:16",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handover attempts from ESK above normal"
+  },
+  {
+   "time": "2031-07-26 20:22:19",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-07-26 20:23:31",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  }
+ ]
+}

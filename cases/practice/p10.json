@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-07-21 01:04:03",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Running on battery, 44% charge remaining"
+  },
+  {
+   "time": "2031-07-21 01:04:17",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-07-21 01:04:17",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Mains supply lost, input voltage 0 V"
+  },
+  {
+   "time": "2031-07-21 01:04:23",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-07-21 01:04:32",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  },
+  {
+   "time": "2031-07-21 01:05:01",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-07-21 01:05:06",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Non-essential radio units switched off to save power"
+  },
+  {
+   "time": "2031-07-21 01:05:39",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  },
+  {
+   "time": "2031-07-21 01:06:21",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  }
+ ]
+}

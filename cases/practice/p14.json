@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-05-20 07:44:01",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Last parameter change was 379 days ago"
+  },
+  {
+   "time": "2031-05-20 07:44:09",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings do not match the network plan"
+  },
+  {
+   "time": "2031-05-20 07:44:48",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handovers towards HRF failing, target cell not recognised"
+  },
+  {
+   "time": "2031-05-20 07:45:18",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Handover failures 39%"
+  },
+  {
+   "time": "2031-05-20 07:45:22",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-05-20 07:45:24",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-05-20 07:45:33",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-05-20 07:46:20",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  }
+ ]
+}

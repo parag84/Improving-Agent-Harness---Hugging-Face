@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-02-17 14:35:00",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 98%, sector C 94%"
+  },
+  {
+   "time": "2031-02-17 14:35:28",
+   "site": "HRF",
+   "severity": "major",
+   "text": "Call set-up failures 9%, admission limit reached"
+  },
+  {
+   "time": "2031-02-17 14:36:03",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-02-17 14:36:21",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Handovers into HRF rejected, no free resources"
+  },
+  {
+   "time": "2031-02-17 14:37:02",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-02-17 14:37:09",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-02-17 14:37:10",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-02-17 14:37:16",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  }
+ ]
+}

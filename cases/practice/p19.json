@@ -1,0 +1,95 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-09-17 00:55:14",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio resource use: sector A 35%, sector B 38%, sector C 98%"
+  },
+  {
+   "time": "2031-09-17 00:55:30",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-09-17 00:55:43",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Call set-up failures 11%, admission limit reached"
+  },
+  {
+   "time": "2031-09-17 00:56:42",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers into ESK rejected, no free resources"
+  },
+  {
+   "time": "2031-09-17 00:57:01",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-09-17 00:57:38",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  }
+ ]
+}

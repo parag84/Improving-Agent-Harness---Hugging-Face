@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-06-04 10:00:10",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Equipment room temperature 52 C, limit 40 C"
+  },
+  {
+   "time": "2031-06-04 10:00:10",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Cooling units running normally, equipment load 97% of rating"
+  },
+  {
+   "time": "2031-06-04 10:00:16",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-06-04 10:00:40",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handover attempts from ESK above normal"
+  },
+  {
+   "time": "2031-06-04 10:01:10",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-06-04 10:01:39",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-06-04 10:01:40",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-06-04 10:02:30",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  }
+ ]
+}

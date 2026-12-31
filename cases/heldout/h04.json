@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-03-03 06:32:15",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 97%, sector B 98%, sector C 99%"
+  },
+  {
+   "time": "2031-03-03 06:32:23",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-03-03 06:32:23",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-03-03 06:32:44",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Routine battery self-test passed"
+  },
+  {
+   "time": "2031-03-03 06:32:53",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handovers into DNM rejected, no free resources"
+  },
+  {
+   "time": "2031-03-03 06:33:22",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers into DNM rejected, no free resources"
+  },
+  {
+   "time": "2031-03-03 06:33:27",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-03-03 06:33:30",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Call set-up failures 19%, admission limit reached"
+  },
+  {
+   "time": "2031-03-03 06:34:22",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  }
+ ]
+}

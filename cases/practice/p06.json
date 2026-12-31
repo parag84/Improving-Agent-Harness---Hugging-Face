@@ -1,0 +1,119 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-01-26 08:30:06",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Cooling units running normally, equipment load 94% of rating"
+  },
+  {
+   "time": "2031-01-26 08:30:08",
+   "site": "DNM",
+   "severity": "critical",
+   "text": "Equipment room temperature 58 C, limit 40 C"
+  },
+  {
+   "time": "2031-01-26 08:30:50",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-26 08:30:52",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-01-26 08:31:04",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio output power reduced by thermal protection"
+  },
+  {
+   "time": "2031-01-26 08:31:22",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  },
+  {
+   "time": "2031-01-26 08:31:26",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-26 08:32:00",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-01-26 08:32:03",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-01-26 08:32:08",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handover attempts from DNM above normal"
+  }
+ ]
+}

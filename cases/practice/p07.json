@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-07-13 12:25:03",
+   "site": "CRV",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to GLD"
+  },
+  {
+   "time": "2031-07-13 12:25:13",
+   "site": "HRF",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-07-13 12:25:15",
+   "site": "GLD",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to CRV"
+  },
+  {
+   "time": "2031-07-13 12:25:28",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-07-13 12:25:32",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Round-trip delay to core raised to 83 ms"
+  },
+  {
+   "time": "2031-07-13 12:26:11",
+   "site": "CRV",
+   "severity": "major",
+   "text": "Routing neighbour GLD down"
+  },
+  {
+   "time": "2031-07-13 12:26:27",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-07-13 12:27:33",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  }
+ ]
+}

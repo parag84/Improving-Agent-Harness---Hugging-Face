@@ -1,0 +1,107 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-12-17 09:29:14",
+   "site": "BRK",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to ESK"
+  },
+  {
+   "time": "2031-12-17 09:29:14",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Loss of light on fibre link to BRK"
+  },
+  {
+   "time": "2031-12-17 09:29:19",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-12-17 09:29:35",
+   "site": "BRK",
+   "severity": "major",
+   "text": "Routing neighbour ESK down"
+  },
+  {
+   "time": "2031-12-17 09:30:14",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-12-17 09:30:57",
+   "site": "DNM",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-12-17 09:31:09",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Cabinet door open"
+  },
+  {
+   "time": "2031-12-17 09:31:19",
+   "site": "ESK",
+   "severity": "critical",
+   "text": "Heartbeat lost, site unreachable"
+  }
+ ]
+}

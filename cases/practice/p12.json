@@ -1,0 +1,125 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-09-16 07:59:03",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Parameter change set CR-9284 applied 12 minutes before first alarm"
+  },
+  {
+   "time": "2031-09-16 07:59:13",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-09-16 07:59:14",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings do not match the network plan"
+  },
+  {
+   "time": "2031-09-16 07:59:35",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-09-16 08:00:15",
+   "site": "GLD",
+   "severity": "major",
+   "text": "Handover failures 24%"
+  },
+  {
+   "time": "2031-09-16 08:00:28",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-09-16 08:00:28",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Handovers towards GLD failing, target cell not recognised"
+  },
+  {
+   "time": "2031-09-16 08:00:43",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-09-16 08:00:49",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Handovers towards GLD failing, target cell not recognised"
+  },
+  {
+   "time": "2031-09-16 08:01:42",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Fan 3 speed below nominal, temperature 24 C"
+  },
+  {
+   "time": "2031-09-16 08:02:00",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  }
+ ]
+}

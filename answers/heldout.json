@@ -1,0 +1,52 @@
+{
+ "h01": {
+  "root_cause": "overheating",
+  "affected_site": "ESK",
+  "next_action": "reduce_site_load"
+ },
+ "h02": {
+  "root_cause": "overheating",
+  "affected_site": "CRV",
+  "next_action": "dispatch_cooling_technician"
+ },
+ "h03": {
+  "root_cause": "link_cut",
+  "affected_site": "ESK",
+  "next_action": "dispatch_fibre_crew"
+ },
+ "h04": {
+  "root_cause": "congestion",
+  "affected_site": "DNM",
+  "next_action": "add_capacity"
+ },
+ "h05": {
+  "root_cause": "link_cut",
+  "affected_site": "BRK",
+  "next_action": "reroute_traffic"
+ },
+ "h06": {
+  "root_cause": "bad_configuration",
+  "affected_site": "FNH",
+  "next_action": "correct_parameters"
+ },
+ "h07": {
+  "root_cause": "power_failure",
+  "affected_site": "ESK",
+  "next_action": "dispatch_generator"
+ },
+ "h08": {
+  "root_cause": "power_failure",
+  "affected_site": "FNH",
+  "next_action": "dispatch_power_technician"
+ },
+ "h09": {
+  "root_cause": "congestion",
+  "affected_site": "BRK",
+  "next_action": "rebalance_traffic"
+ },
+ "h10": {
+  "root_cause": "bad_configuration",
+  "affected_site": "ESK",
+  "next_action": "roll_back_change"
+ }
+}

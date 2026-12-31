@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-11-19 22:43:04",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-11-19 22:43:07",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Rectifier module fault, no DC output"
+  },
+  {
+   "time": "2031-11-19 22:43:12",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-11-19 22:43:20",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Mains supply lost, input voltage 0 V"
+  },
+  {
+   "time": "2031-11-19 22:43:28",
+   "site": "BRK",
+   "severity": "major",
+   "text": "No signal received on link to FNH"
+  },
+  {
+   "time": "2031-11-19 22:43:30",
+   "site": "GLD",
+   "severity": "major",
+   "text": "No signal received on link to FNH"
+  },
+  {
+   "time": "2031-11-19 22:43:30",
+   "site": "FNH",
+   "severity": "critical",
+   "text": "Site controller shutting down"
+  },
+  {
+   "time": "2031-11-19 22:45:22",
+   "site": "ESK",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  },
+  {
+   "time": "2031-11-19 22:45:40",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Aircraft warning lamp needs replacement"
+  }
+ ]
+}

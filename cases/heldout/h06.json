@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-02-13 16:54:00",
+   "site": "CRV",
+   "severity": "minor",
+   "text": "Ground-water sensor in cable pit wet"
+  },
+  {
+   "time": "2031-02-13 16:54:10",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-02-13 16:54:14",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Last parameter change was 370 days ago"
+  },
+  {
+   "time": "2031-02-13 16:54:14",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings do not match the network plan"
+  },
+  {
+   "time": "2031-02-13 16:54:21",
+   "site": "GLD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-02-13 16:54:38",
+   "site": "GLD",
+   "severity": "minor",
+   "text": "Handovers towards FNH failing, target cell not recognised"
+  },
+  {
+   "time": "2031-02-13 16:54:51",
+   "site": "FNH",
+   "severity": "major",
+   "text": "Handover failures 18%"
+  },
+  {
+   "time": "2031-02-13 16:56:05",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers towards FNH failing, target cell not recognised"
+  },
+  {
+   "time": "2031-02-13 16:56:21",
+   "site": "DNM",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  }
+ ]
+}

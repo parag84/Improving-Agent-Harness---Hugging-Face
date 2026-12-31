@@ -1,0 +1,101 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-08-23 00:24:10",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Radio resource use: sector A 94%, sector B 99%, sector C 96%"
+  },
+  {
+   "time": "2031-08-23 00:24:21",
+   "site": "ALD",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-08-23 00:25:02",
+   "site": "ALD",
+   "severity": "minor",
+   "text": "Handovers into DNM rejected, no free resources"
+  },
+  {
+   "time": "2031-08-23 00:25:07",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Security certificate expires in 41 days"
+  },
+  {
+   "time": "2031-08-23 00:25:09",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  },
+  {
+   "time": "2031-08-23 00:25:26",
+   "site": "DNM",
+   "severity": "major",
+   "text": "Call set-up failures 16%, admission limit reached"
+  },
+  {
+   "time": "2031-08-23 00:25:44",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Handovers into DNM rejected, no free resources"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "site_map": {
+  "core_site": "ALD",
+  "sites": {
+   "ALD": "Alderwick",
+   "BRK": "Brackmoor",
+   "CRV": "Corvane",
+   "DNM": "Dunmarrow",
+   "ESK": "Eskerlow",
+   "FNH": "Fennholt",
+   "GLD": "Gildermere",
+   "HRF": "Harrowfen"
+  },
+  "links": [
+   {
+    "from": "ALD",
+    "to": "BRK",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "CRV",
+    "type": "main"
+   },
+   {
+    "from": "ALD",
+    "to": "DNM",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "ESK",
+    "type": "main"
+   },
+   {
+    "from": "BRK",
+    "to": "FNH",
+    "type": "main"
+   },
+   {
+    "from": "CRV",
+    "to": "GLD",
+    "type": "main"
+   },
+   {
+    "from": "DNM",
+    "to": "HRF",
+    "type": "main"
+   },
+   {
+    "from": "FNH",
+    "to": "GLD",
+    "type": "backup"
+   }
+  ]
+ },
+ "alarms": [
+  {
+   "time": "2031-07-09 10:48:01",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Neighbour list and transmit settings do not match the network plan"
+  },
+  {
+   "time": "2031-07-09 10:48:15",
+   "site": "ESK",
+   "severity": "info",
+   "text": "Parameter change set CR-7781 applied 12 minutes before first alarm"
+  },
+  {
+   "time": "2031-07-09 10:48:55",
+   "site": "ESK",
+   "severity": "major",
+   "text": "Handover failures 24%"
+  },
+  {
+   "time": "2031-07-09 10:49:03",
+   "site": "BRK",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-07-09 10:49:09",
+   "site": "CRV",
+   "severity": "info",
+   "text": "Scheduled log backup finished"
+  },
+  {
+   "time": "2031-07-09 10:49:38",
+   "site": "BRK",
+   "severity": "minor",
+   "text": "Handovers towards ESK failing, target cell not recognised"
+  },
+  {
+   "time": "2031-07-09 10:49:38",
+   "site": "FNH",
+   "severity": "info",
+   "text": "Operator login from maintenance terminal"
+  },
+  {
+   "time": "2031-07-09 10:49:42",
+   "site": "HRF",
+   "severity": "minor",
+   "text": "Clock drift 2 ms, corrected"
+  },
+  {
+   "time": "2031-07-09 10:50:45",
+   "site": "FNH",
+   "severity": "minor",
+   "text": "Cabinet door closed"
+  }
+ ]
+}
