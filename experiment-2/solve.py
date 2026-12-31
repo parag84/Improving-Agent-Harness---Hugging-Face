@@ -24,16 +24,17 @@ def solve(text):
     core = re.search(r"Core site: (\w+)", text)[1]
     sites = re.findall(r"\b([A-Z]{3}) [A-Z][a-z]", re.search(r"Sites: (.*)", text)[1])
     links = {m[0]: m[1:] for m in re.findall(r"^(L\d+): (\w+) - (\w+), cable route (\w+)", text, re.M)}
-    log = text.split("OPERATIONS LOG")[1].split("ALARMS")[0]
+    log = text.split("OPERATIONS LOG")[1].split("\nALARMS")[0]
     out = set(re.findall(r"link (L\d+) out of service(?!, finished)", log))
     generator_test = set(re.findall(r"generator test at (\w+)", log))
+    day = re.search(r"^ALARMS on (\S+)$", text, re.M)[1]        # from the text, never assumed
     clock = {s: int(n) * (-1 if way == "fast" else 1) for s, n, way in re.findall(r"Clock check: (\w+) clock is (\d+) min (\w+)", log)}
     alarms = [dict(zip(("id", "time", "site", "sev", "text"), m)) for m in
               re.findall(r"^(A\d+)  (\S+)  (\w+)  (\w+)  (.*)$", text, re.M)]
     cleared = {m[1] for a in alarms if (m := re.match(r"(A\d+) cleared", a["text"]))}
     live = [a for a in alarms if a["id"] not in cleared and a["sev"] != "CLEARED"]
     for a in live:
-        a["at"] = datetime.strptime("2031-03-14 " + a["time"], "%Y-%m-%d %H:%M:%S") + timedelta(minutes=clock.get(a["site"], 0))
+        a["at"] = datetime.strptime(day + " " + a["time"], "%Y-%m-%d %H:%M:%S") + timedelta(minutes=clock.get(a["site"], 0))
 
     def by_site(pattern):
         found = {}
@@ -48,7 +49,8 @@ def solve(text):
     dark = set(by_site(r"equipment shutting down"))
     power = {s: v for s, v in by_site(r"Mains input lost|No mains supply|Running on battery|equipment shutting down").items() if s not in generator_test}
     for s, v in power.items():
-        add("power_failure", s, "dispatch_power_technician" if s in dark else "dispatch_generator", min(a["at"] for a, _ in v), [a["id"] for a, _ in v])
+        others = len(set(sites) - paths(core, links, out, {s})) > 1
+        add("power_failure", s, "dispatch_generator" if others and s not in dark else "dispatch_power_technician", min(a["at"] for a, _ in v), [a["id"] for a, _ in v])
     cut = {}
     for s, v in by_site(r"Loss of light on link (L\d+)").items():
         for a, m in v:
@@ -71,7 +73,7 @@ def solve(text):
     wrong = by_site(r"differs from network plan, last changed (\S+ \S+)")
     for s, v in wrong.items():
         a, m = v[0]
-        stamp = datetime.strptime("2031-03-14 " + a["time"], "%Y-%m-%d %H:%M:%S")
+        stamp = datetime.strptime(day + " " + a["time"], "%Y-%m-%d %H:%M:%S")
         recent = stamp - datetime.strptime(m[1], "%Y-%m-%d %H:%M") <= timedelta(hours=24)
         add("bad_configuration", s, "roll_back_change" if recent else "correct_parameters", a["at"], [a["id"]])
     upset = dark | (set(sites) - alive) | set(hot) | set(wrong)

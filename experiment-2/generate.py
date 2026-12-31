@@ -114,6 +114,9 @@ def plan(rng, net, count):
         alone_dark = {f["where"]} & dark
         f["impact"] = 20 - len(reach(net, set(out) | set(f.get("links", [])), alone_dark))
         f["action"] = action(net, f, alive)
+        if f["cause"] == "power_failure":          # generators are scarce: only for a running site that others depend on
+            needed = len(reach(net, out, {f["where"]})) < 19
+            f["action"] = "dispatch_generator" if needed and not f["variant"] else "dispatch_power_technician"
     return faults, out, dark, lost, alive, upset, cut
 
 
@@ -122,8 +125,9 @@ def action(net, f, alive):
     if f["cause"] == "fibre_cut":
         ends = {e for k in f["links"] for e in net["links"][k]["ends"]}
         return "reroute_traffic" if ends <= alive else "dispatch_fibre_crew"
-    return {"power_failure": ("dispatch_power_technician", "dispatch_generator"),
-            "overheating": ("dispatch_cooling_technician", "reduce_site_load"),
+    if f["cause"] == "power_failure":
+        return None                                # set in plan(), it depends on the map
+    return {"overheating": ("dispatch_cooling_technician", "reduce_site_load"),
             "congestion": ("rebalance_traffic", "add_capacity"),
             "bad_configuration": ("roll_back_change", "correct_parameters")}[f["cause"]][0 if v else 1]
 
@@ -298,7 +302,7 @@ def make_case(rng, net, count, level):
                "side_effects": [ids[id(e)] for e in stamped if e[4] == i and not e[5]]} for i in order]
     rng.shuffle(log)
     case = {"core": core, "sites": net["names"], "links": {k: {"ends": list(l["ends"]), "route": l["route"]} for k, l in net["links"].items()},
-            "log": log or ["Nothing to report"], "alarms": alarms}
+            "date": f"{t0:%Y-%m-%d}", "log": log or ["Nothing to report"], "alarms": alarms}
     return case, answer
 
 
@@ -320,7 +324,7 @@ def build(seed, level, cases, net="first", prefix="c"):
 def text(case):
     lines = ["NETWORK", f"Core site: {case['core']}", "Sites: " + ", ".join(f"{k} {v}" for k, v in case["sites"].items()), "Links:"]
     lines += [f"{k}: {l['ends'][0]} - {l['ends'][1]}, cable route {l['route']}" for k, l in case["links"].items()]
-    lines += ["", "OPERATIONS LOG"] + case["log"] + ["", "ALARMS"]
+    lines += ["", "OPERATIONS LOG"] + case["log"] + ["", f"ALARMS on {case['date']}"]
     return "\n".join(lines + [f"{a['id']}  {a['time']}  {a['site']}  {a['severity'].upper()}  {a['text']}" for a in case["alarms"]])
 
 

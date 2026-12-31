@@ -52,12 +52,15 @@ scored 93.3%. The full tables are in `results/before-after.md` and `results/chec
 
 ## Second, harder experiment
 
-`experiment-2/` asks a harder question: if the harness states every rule from the start, can feedback
-still improve how Haiku works? It has 20 sites, several overlapping faults, three separate loops and
-100 held-out cases. `experiment-2/RULES.md` holds its success rules. It has no results yet.
+`experiment-2/` asks a harder question: can feedback recover working rules that nobody wrote down? It has
+20 sites, several overlapping faults, three separate loops and 100 held-out cases. The result is compared
+with a full rulebook. `experiment-2/RULES.md` holds its success rules and every change made to them.
+
+A first pilot gave Haiku every rule from the start. It scored 95.8% to 98.5%, so there was nothing left to
+improve. The main test has no results yet.
 
     python experiment-2/evolve.py try        3 cases, to check it works
-    python experiment-2/evolve.py pilot      find the difficulty on throwaway cases
+    python experiment-2/evolve.py pilot      find a fair difficulty on throwaway cases
     python publish.py                        put the difficulty and the rules on record
     python experiment-2/evolve.py full       everything else; run it again to resume
     python experiment-2/solve.py             prove 4,800 generated cases each have one answer

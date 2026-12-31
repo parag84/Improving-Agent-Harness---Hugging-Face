@@ -35,6 +35,11 @@ class Cases(unittest.TestCase):
                 for h in ("1", "2", "3")}
         self.assertEqual(len(seen), 1)
 
+    def test_a_case_without_its_date_cannot_be_solved(self):
+        case, _ = next(iter(generate.build("test", 3, 1).values()))
+        with self.assertRaises(TypeError):
+            solve.solve(generate.text(case).replace(f"ALARMS on {case['date']}", "ALARMS"))
+
     def test_text_never_shows_the_answer(self):
         for case, _ in generate.build("test", 4, 20).values():
             self.assertFalse([w for w in generate.CAUSES + ["side_effects", "dispatch_"] if w in generate.text(case)])
@@ -78,7 +83,9 @@ class WholeRun(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
-        shutil.copytree(ROOT / "harness", self.tmp / "harness")
+        for d in ("harness", "rulebook"):
+            shutil.copytree(ROOT / d, self.tmp / d)
+        self.rules, self.unfair = (ROOT / "rulebook" / "instructions.md").read_text().strip(), False
         self.truth, self.sent, self.calls, self.fail_at, self.steps = {}, [], 0, None, True
         for s in [evolve.pilot_cases(n) for n in generate.LEVELS] + [x for n in generate.LEVELS for x in evolve.build_sets(n).values()]:
             self.truth.update({generate.text(c): a for c, a in s.values()})
@@ -107,6 +114,8 @@ class WholeRun(unittest.TestCase):
                 now += "\nSTEP" if self.steps else f"\nHint {len(self.sent)}."
             return {**base, "reply": json.dumps({"reason": "r", "instructions": now})}
         chance = 0.45 + 0.2 * harness.count("STEP")
+        if harness == self.rules:
+            chance = 0.5 if self.unfair else 1
         good = random.random() < chance
         a = self.truth[prompt]
         return {**base, "reply": json.dumps({"faults": a if good else [{"cause": "congestion", "location": "ZZZ", "action": "x"}]})}
@@ -136,10 +145,17 @@ class WholeRun(unittest.TestCase):
         sets = evolve.build_sets(state["level"])
         secret = [generate.text(c) for k in ("hidden", "heldout") for c, _ in sets[k].values()]
         self.assertTrue(any(generate.text(c) in p for c, _ in sets["shown"].values() for p in self.sent))
-        self.assertFalse([1 for s in secret for p in self.sent if s in p])
+        self.assertFalse([1 for s in secret + [self.rules] for p in self.sent if s in p])
+        self.assertTrue(0.5 < state["verdict"]["gap_closed"] <= 1)
         before = self.calls
         evolve.full()                           # a finished run asks nothing again
         self.assertEqual(self.calls, before)
+
+    def test_pilot_stops_if_the_rulebook_does_badly(self):
+        self.unfair = True
+        evolve.pilot()
+        with self.assertRaises(SystemExit):
+            evolve.full()
 
     def test_no_real_gain_is_not_called_supported(self):
         self.steps = False

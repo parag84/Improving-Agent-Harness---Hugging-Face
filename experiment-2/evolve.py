@@ -6,7 +6,7 @@ python publish.py                      put the difficulty and the rules on recor
 python experiment-2/evolve.py full     starting scores, three loops, final test, summary
 
 Every answer is saved as it arrives. If a step stops, run the same command again and it carries on.
-Opus gets text only and never sees a hidden practice case, a held-out case or any of their scores.
+Opus gets text only. It never sees the full rulebook, a hidden practice case, a held-out case or any of their scores.
 """
 import hashlib, json, math, random, shutil, statistics, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -21,23 +21,24 @@ import run as first_experiment
 HAIKU, OPUS = "claude-haiku-5-5", "claude-opus-5-6"
 RESULTS = HERE / "results"
 LOOPS, ROUNDS, SHOWN_TO_OPUS = 3, 5, 12
-START_TRIALS, TRIALS, WORKERS = 4, 2, 4
-LOW, HIGH = 0.40, 0.65
+START_TRIALS, TRIALS, WORKERS = 4, 2, 6
+LOW, HIGH, CEILING, FIRST_LEVEL = 0.20, 0.80, 0.90, 3
 SEED = 21
 FORMAT = """Keep the final answer format exactly: one JSON object with a "faults" list, where each fault has
 "cause", "location", "action" and "evidence". Working may come before it, but the JSON must come last.
-Keep every rule about what counts as a fault, its location, its action and the order. They are correct.
 
 Reply with one JSON object and nothing else:
 {"reason": "what goes wrong and why this change should fix it", "instructions": "the full new instructions"}"""
 ROLE = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm storms.
-You see its current instructions, some practice cases it got wrong with the right answers, and what
-earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind, on this
+The operations team follows its own rules, and not all of them are in the instructions. Work out what
+is missing from the right answers. You see the current instructions, some practice cases the model got
+wrong with the right answers, and what earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind, on this
 network or another. You may change how the model works through a case, not only the wording.
 State general methods. Never name a site or refer to a particular case.
 """ + FORMAT
 NO_FEEDBACK = """You improve the instructions given to a small, fixed model that diagnoses telecom alarm storms.
-You see only its current instructions. Rewrite them to work as well as you can on unseen cases. You may
+The operations team follows its own rules, and not all of them are in the instructions. You see only the
+current instructions. Rewrite them to work as well as you can on unseen cases. You may
 change how the model works through a case, not only the wording.
 """ + FORMAT
 
@@ -118,6 +119,11 @@ def start_harness():
     return (HERE / "harness" / "instructions.md").read_text(encoding="utf-8").strip()
 
 
+def rulebook():
+    """Every rule, written by the people who made the cases. Shows the best score to expect. Never sent to Opus as a hint."""
+    return (HERE / "rulebook" / "instructions.md").read_text(encoding="utf-8").strip()
+
+
 def pilot_cases(level):
     return generate.build(f"pilot-{SEED}", level, 40, prefix="t")
 
@@ -134,13 +140,14 @@ def try_out():
         print("  Haiku: " + ("unreadable reply" if got is None else "; ".join(f"{g.get('cause')} {g.get('location')} {g.get('action')}" for g in got) or "no real fault"))
     seconds, cost = statistics.mean(r["seconds"] for r in rows), statistics.mean(r["cost_usd"] or 0 for r in rows)
     print(f"\nThe calls work. {seconds:.0f} s and ${cost:.4f} per Haiku call.\n"
-          f"About 3,200 Haiku calls at most: {3200 * seconds / WORKERS / 3600:.1f} hours and ${3200 * cost:.2f}, plus about 120 Opus calls.\n"
+          f"About 3,300 Haiku calls at most: {3300 * seconds / WORKERS / 3600:.1f} hours and ${3300 * cost:.2f}, plus about 120 Opus calls.\n"
           "Next: python experiment-2/evolve.py pilot")
 
 
 def pilot():
-    """Level 2 first, then harder or easier. The first level from 40% to 65% is used, else the nearest to the middle."""
-    note, tried, level = RESULTS / "pilot.json", {}, 2
+    """Level 3 first, then harder or easier, until the starting harness scores 20% to 80%. Then the rulebook must reach 90%,
+    which shows that the cases are fair to Haiku."""
+    note, tried, level = RESULTS / "pilot.json", {}, FIRST_LEVEL
     while level in generate.LEVELS and level not in tried:
         s = measure(pilot_cases(level), 1, start_harness(), f"pilot-level{level}")
         tried[level] = score.mean(s)
@@ -149,11 +156,16 @@ def pilot():
         level += 1 if tried[level] > HIGH else -1
     pick = min(tried, key=lambda n: (not LOW <= tried[n] <= HIGH, abs(tried[n] - (LOW + HIGH) / 2)))
     ok = LOW <= tried[pick] <= HIGH
-    write(note, {"scores": {str(k): v for k, v in tried.items()}, "level": pick, "in_range": ok})
+    best = score.mean(measure(pilot_cases(pick), 1, rulebook(), f"pilot-level{pick}-rulebook")) if ok else None
+    write(note, {"scores": {str(k): v for k, v in tried.items()}, "level": pick, "rulebook": best, "in_range": ok and best >= CEILING})
     print("Pilot scores: " + ", ".join(f"level {k} {v:.1%}" for k, v in tried.items()))
     if not ok:
         print(f"STOPPED: no level gave a starting score from {LOW:.0%} to {HIGH:.0%}. Paste this output before going on.")
+    elif best < CEILING:
+        print(f"STOPPED: even the full rulebook scored only {best:.1%}, so the cases may be unfair. Paste this output before going on.")
     else:
+        seconds = statistics.mean(json.loads(l)["seconds"] for l in (RESULTS / "replies" / f"pilot-level{pick}.jsonl").read_text(encoding="utf-8").splitlines())
+        print(f"The full rulebook scored {best:.1%}. At {seconds:.0f} s per call, the full run takes up to about {3240 * seconds / WORKERS / 3600:.1f} hours.")
         print(f"DONE: level {pick} is used. Next: python publish.py, then python experiment-2/evolve.py full")
 
 
@@ -172,7 +184,7 @@ def begin():
     """Fix the cases and note the commit that holds the rules, before any practice or held-out call."""
     note = RESULTS / "pilot.json"
     if not note.exists() or not read(note)["in_range"]:
-        sys.exit("Run 'python experiment-2/evolve.py pilot' first. It has to find a difficulty from 40% to 65%.")
+        sys.exit("Run 'python experiment-2/evolve.py pilot' first. It has to find a fair difficulty.")
     git = lambda *a: subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
     if git("status", "--porcelain", "--", "."):
         sys.exit("The rules and the pilot result must be on record first. Run: python publish.py")
@@ -302,16 +314,18 @@ def improve(state, sets, n):
     return best
 
 
-def verdict(start, loops, plain, state):
+def verdict(start, loops, plain, full, state):
     groups = [[c for c in start if c[0] == "h"], [c for c in start if c[0] == "n"]]
     look = lambda after, before, only=None: score.interval(score.gains(after, before, only), groups)
     out = {"average": look(loops, start), "each_loop": [look(l, start) for l in loops], "first_network": look(loops, start, groups[0]),
            "new_network": look(loops, start, groups[1]), "against_no_feedback": look(loops, plain),
-           "no_feedback": look(plain, start), "changes_kept": [sum(r["kept"] for r in l["rounds"]) for l in state["loops"]]}
+           "no_feedback": look(plain, start), "rulebook": look(full, start), "changes_kept": [sum(r["kept"] for r in l["rounds"]) for l in state["loops"]]}
     if out["average"]["low"] > 0 and sum(l["low"] > 0 for l in out["each_loop"]) >= 2 and out["new_network"]["low"] > 0:
         out["result"] = "SUPPORTED"
     else:
         out["result"] = "NOT SUPPORTED" if out["average"]["gain"] <= 0 else "UNCLEAR"
+    room = out["rulebook"]["gain"]
+    out["gap_closed"] = out["average"]["gain"] / room if room > 0 else None
     out["feedback_matters"] = out["against_no_feedback"]["low"] > 0
     out["repeated_improvement"] = sum(k >= 2 for k in out["changes_kept"]) >= 2
     return out
@@ -340,7 +354,8 @@ def full():
     loops = [measure(held, TRIALS, text, f"final-loop{n}") if text != start_harness() else start for n, text in enumerate(finals, 1)]
     bare = measure(held, TRIALS, plain, "final-no-feedback")
     opus = measure(held, 1, start_harness(), "final-opus", OPUS)
-    v = state["verdict"] = verdict(start, loops, bare, state)
+    whole = measure(held, TRIALS, rulebook(), "final-rulebook")
+    v = state["verdict"] = verdict(start, loops, bare, whole, state)
     write(note, state)
 
     pct = lambda x: f"{x:.1%}"
@@ -351,11 +366,12 @@ def full():
     out = [f"Difficulty level {state['level']}. Haiku's starting score on practice was {pct(score.mean(first))}.", "",
            "| 100 held-out cases | Score | Same network | New network | All faults right | Also in order | Also right evidence |", "|---|---|---|---|---|---|---|",
            line("Haiku, starting harness", start)] + [line(f"Haiku, loop {n}", g) for n, g in enumerate(loops, 1)] + \
-          [line("Haiku, rewrite without feedback", bare), line("Opus, starting harness", opus), "",
+          [line("Haiku, rewrite without feedback", bare), line("Haiku, full rulebook", whole), line("Opus, starting harness", opus), "",
            "| Loop | Changes kept | Rounds run | Held-out gain |", "|---|---|---|---|"]
     out += [f"| {n} | {v['changes_kept'][n - 1]} | {len(state['loops'][n - 1]['rounds'])} | {rng(v['each_loop'][n - 1])} |" for n in range(1, LOOPS + 1)]
     out += ["", f"Average gain of the loops: {rng(v['average'])}.", f"On the new network: {rng(v['new_network'])}.",
-            f"Loops against the rewrite without feedback: {rng(v['against_no_feedback'])}.", "",
+            f"Loops against the rewrite without feedback: {rng(v['against_no_feedback'])}.",
+            f"Share of the gap to the full rulebook that the loops closed: {'none to close' if v['gap_closed'] is None else format(v['gap_closed'], '.0%')}.", "",
             f"Main claim: {v['result']}", f"Feedback matters: {'YES' if v['feedback_matters'] else 'NOT SHOWN'}",
             f"Improves over several rounds: {'YES' if v['repeated_improvement'] else 'NOT SHOWN'}"]
     write(RESULTS / "summary.md", "\n".join(out) + "\n")
