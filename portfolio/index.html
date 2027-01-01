@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI that went from 59% to 99% without retraining | Parag</title>
+<title>The AI wasn’t the problem. Its instructions were. | Parag</title>
 <meta name="description" content="A small AI model went from 59% to 99% at diagnosing telecom faults. The model never changed. Only its written instructions did.">
-<meta property="og:title" content="The AI that went from 59% to 99% without retraining">
+<meta property="og:title" content="The AI wasn’t the problem. Its instructions were.">
 <meta property="og:description" content="On 100 telecom fault cases it had never seen, rewriting an AI's instructions did what retraining usually does.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://evolve-the-harness.vercel.app/share.png">
@@ -22,8 +22,8 @@
 
 <header class="top">
   <div class="col">
-    <h1>The AI that went from 59% to 99% without being retrained</h1>
-    <p class="standfirst">Its job was to find real faults in a flood of telecom alarms. I changed nothing inside the model. A second AI studied its mistakes and rewrote its instructions.</p>
+    <h1>The AI wasn’t the problem. Its instructions were.</h1>
+    <p class="standfirst">A small AI model had to find the real faults in a flood of telecom alarms, and scored 59%. I changed nothing inside it. A second AI studied its mistakes and rewrote its instructions, and the score rose to 99%.</p>
     <p class="byline">By Parag <span>1 January 2027</span></p>
   </div>
   <figure class="wide hero">
@@ -38,6 +38,7 @@
     <ul class="brief">
       <li><b>The result.</b> A small AI model diagnosing telecom faults averaged <span data-v="runs.start.score">59.2</span>%. After a larger model rewrote its instructions, it averaged 99% on 100 cases neither had seen.</li>
       <li><b>Why it matters.</b> Nothing was retrained. The fix is a few pages of plain English that a team can read and correct, and the whole experiment cost about $13.</li>
+      <li><b>Where it applies.</b> Any repeated judgement with known right answers, from fault triage to ticket routing, design reviews and policy checks. <a href="#apply">See where it could be used.</a></li>
       <li><b>The caveat.</b> Every site and alarm is invented. It has not been tried on a real network.</li>
     </ul>
   </div>
@@ -49,8 +50,9 @@
   <div class="wide scrolly" data-chart="map">
     <figure class="sticky"><div class="graphic" data-step="0">
       <figcaption><b>An invented mobile network</b><span id="map-note">20 sites, each linked back to a core site, KEL</span></figcaption>
-      <svg class="net" id="story-map" viewBox="-6 6 624 492" role="img" aria-label="Map of an invented network of 20 sites. The surrounding text describes what it shows at each step."></svg>
+      <svg class="net" id="story-map" viewBox="-6 -14 624 512" role="img" aria-label="Map of an invented network of 20 sites. The surrounding text describes what it shows at each step."></svg>
       <p class="keys"><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>Wasted trip</span><span><i class="k-spill"></i>Traffic spilling over</span></p>
+      <div class="timebox" aria-hidden="true"><p><b>The alarms, minute by minute</b><span id="time-note"></span></p><svg class="time" id="story-time" viewBox="0 0 600 78"></svg></div>
     </div></figure>
     <div class="steps">
       <article><p>This is one of the test cases. Twenty mobile sites serve a region, and a control room watches them for trouble.</p></article>
@@ -121,10 +123,31 @@
 
 <section class="chapter closing" id="ch4">
   <div class="col">
-    <h2>What I take from it</h2>
+    <h2>The takeaway</h2>
+    <p class="lede">Before paying for a bigger model or a retraining project, write down what your experts know, and let the AI’s own mistakes show you what is missing.</p>
     <p><b>Better instructions can do work we assume needs a better model.</b> The small model with good instructions beat the larger model with poor ones by 23 points.</p>
     <p><b>The result is something people can check.</b> What the AI learned is written in plain English. An operations team could read it, correct it or throw it away, which is not possible with a retrained model.</p>
-    <p><b>It captures know-how.</b> Rules that lived only in the right answers, such as when a generator is really needed, ended up written down.</p>
+    <p><b>It captures know-how.</b> Rules that lived only in the right answers, such as when a generator is really needed, ended up written down. That document is useful to new staff as well as to the AI.</p>
+    <h2 id="apply">Where this could be used</h2>
+    <p>Nothing in the method is specific to alarms. It suits any repeated judgement where three things are true: there are past cases with known right answers, the rules live more in experienced people’s heads than on paper, and a wrong answer can be caught by a simple check instead of an opinion.</p>
+  </div>
+  <div class="wide uses">
+    <article><h3>Network operations</h3><p>Sorting real faults from noise, as tested here. Also judging the risk of planned changes and writing up outages.</p><p class="learn">It would write down which alarms are side effects and when a crew is really needed.</p></article>
+    <article><h3>Customer care</h3><p>Sending each complaint or ticket to the right team the first time, and spotting the ones linked to a known fault.</p><p class="learn">It would write down what experienced agents hear in a customer’s wording.</p></article>
+    <article><h3>Field service</h3><p>Deciding which jobs need a visit, which skills to send and which parts to load.</p><p class="learn">It would write down the lessons hidden in past job records.</p></article>
+    <article><h3>Design and product</h3><p>Checking screens and wording against the design system, accessibility rules and tone of voice before a review.</p><p class="learn">It would write down the comments senior reviewers make again and again.</p></article>
+    <article><h3>Finance and compliance</h3><p>Matching invoices, and checking expenses and contracts against policy.</p><p class="learn">It would write down the exceptions that approvers apply from memory.</p></article>
+    <article><h3>People and knowledge</h3><p>Answering staff questions from policies and handbooks, and helping new joiners find their feet.</p><p class="learn">It would write down the answers team leads give every week.</p></article>
+  </div>
+  <div class="col">
+    <p class="source">These are my suggestions for where to try it next. Only the first was tested here, and only on invented data.</p>
+    <h2 class="gap">How a team could start</h2>
+    <ol>
+      <li>Collect 50 to 100 past cases where the right answer is known.</li>
+      <li>Write the first instructions honestly, gaps included, and measure how a small model does.</li>
+      <li>Let a stronger model read the mistakes and rewrite the instructions. Keep a rewrite only if the score clearly improves.</li>
+      <li>Hold back a set of cases that neither model sees until the end, and judge the result on those.</li>
+    </ol>
     <h2>Where it falls short</h2>
     <ul>
       <li>The network is invented and all cases come from one generator. Nothing here was tested on real alarms.</li>
@@ -161,7 +184,7 @@
       </div>
     </div>
     <div class="map">
-      <svg class="net" id="map" viewBox="-6 6 624 492" role="group" aria-label="Map of the invented network with 20 sites"></svg>
+      <svg class="net" id="map" viewBox="-6 -14 624 512" role="group" aria-label="Map of the invented network with 20 sites"></svg>
       <p class="keys" id="legend" hidden><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>Wasted trip</span><span><i class="k-miss"></i>Missed fault</span><span><i class="k-spill"></i>Traffic spilling over</span></p>
     </div>
   </div>

@@ -42,15 +42,18 @@ const linkPath = l => {
   const [a, b] = l.split(" "), p = SITES[a], q = SITES[b];
   return l === "CAX GOS" ? `M${p} V470 Q110 485 125 485 H475 Q490 485 490 470 V${q[1]}` : `M${p} L${q}`;
 };
+const TAGS = { ARD: "Mains power lost", DRU: "Overheating" };
 function drawMap(map) {
   const nodes = {};
   LINKS.forEach(l => svg(map, "path", { d: linkPath(l), class: "link" }));
   ["DRU CAX", "DRU MIR"].forEach(l => svg(map, "path", { d: linkPath(l), class: "spill" }));
   for (const s in SITES) {
     const g = svg(map, "g", { class: "node" + (s === "KEL" ? " core" : ""), transform: `translate(${SITES[s]})`, "data-site": s });
+    svg(g, "path", { class: "mast", d: "M-16 -15V-33M-21 -15L-16 -29L-11 -15M-19 -21H-13M-21 -30a5.5 5.5 0 0 1 0 -8M-11 -30a5.5 5.5 0 0 0 0 -8" });
     svg(g, "rect", { class: "ring", x: -29, y: -17, width: 58, height: 34, rx: 17 });
     svg(g, "rect", { class: "body", x: -27, y: -15, width: 54, height: 30, rx: 15 });
     svg(g, "text", { y: 1 }, s);
+    if (TAGS[s]) svg(g, "text", { class: "tag", x: 34, y: 1 }, TAGS[s]);
     const b = svg(g, "g", { class: "badge", transform: "translate(25 -15)" });
     svg(b, "circle", { r: 9.5 }); svg(b, "text", { y: .5 }, "0");
     svg(g, "rect", { class: "hit", x: -36, y: -26, width: 72, height: 52, rx: 20 });
@@ -79,7 +82,23 @@ const storyMap = $("#story-map"), story = drawMap(storyMap);
 badges(story, ALARMS.length);
 const MAP_NOTE = ["20 sites, each linked back to a core site, KEL", "Number of alarms raised by each site, 13:54 to 15:31", "The two real faults",
   "The two real faults, and the overload they caused", "First instructions: four crews sent, two wasted", "Rewritten instructions: two crews sent, both right"];
+/* The same 61 alarms as a strip: one square per alarm, stacked by minute */
+const timeSvg = $("#story-time"), mins = t => +t.slice(0, 2) * 60 + +t.slice(3), T0 = mins(ALARMS[0].time), T1 = mins(ALARMS[ALARMS.length - 1].time);
+const stack = {}, X = m => 8 + (m - T0) * 584 / (T1 - T0);
+ALARMS.forEach(a => {
+  const m = mins(a.time), k = stack[m] = (stack[m] || 0) + 1;
+  const kind = REAL.includes(a.site) ? "t-real" : (a.site === "CAX" || a.site === "MIR") && m >= mins("14:49") ? "t-spill" : "";
+  svg(timeSvg, "rect", { x: X(m) - 2.5, y: 58 - k * 10, width: 5, height: 8.5, class: kind });
+});
+svg(timeSvg, "path", { d: `M4 60H596`, class: "axis" });
+[ALARMS[0].time, "14:30", "15:00", ALARMS[ALARMS.length - 1].time].forEach(t => svg(timeSvg, "text", { x: X(mins(t)), y: 74 }, t));
+const FROM_REAL = ALARMS.filter(a => REAL.includes(a.site)).length;
+const TIME_NOTE = ["", `${ALARMS.length} alarms in ${T1 - T0} minutes`, `Only ${FROM_REAL} of ${ALARMS.length} came from the two faulty sites`,
+  "Hollow squares are the overload next door", "The AI chased the overload next door", `Only ${FROM_REAL} of ${ALARMS.length} came from the two faulty sites`];
 function mapStep(i) {
+  timeSvg.parentNode.classList.toggle("on", i >= 1);
+  timeSvg.setAttribute("class", "time" + (i >= 2 ? " sorted" : "") + (i === 3 || i === 5 ? " spillon" : "") + (i === 4 ? " wasteon" : ""));
+  $("#time-note").textContent = TIME_NOTE[i];
   storyMap.classList.toggle("counts", i === 1);
   storyMap.classList.toggle("solved", i === 3 || i === 5);
   for (const s in story) {
