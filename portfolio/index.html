@@ -69,7 +69,7 @@
 <section class="chapter" id="ch2">
   <div class="col"><h2>What changed: the instructions, not the model</h2>
   <p>The usual way to improve an AI model is to retrain it on new examples, which takes data, money and specialist skills. A <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">recent research article</a> proposes a cheaper route: leave the model as it is and improve the written instructions it works from. Engineers call those instructions, and the tools around them, the harness.</p>
-  <p>To test the idea, I wrote a full rulebook for diagnosing network faults and generated every case from it. I then withheld the rulebook from both models. The starting instructions say only that the operations team follows rules that are not all written down.</p></div>
+  <p>The test was built around a full rulebook for diagnosing network faults. Every case was generated from it, and the rulebook was withheld from both models. The starting instructions say only that the operations team follows rules that are not all written down.</p></div>
   <div class="wide scrolly" data-chart="book">
     <figure class="sticky"><div class="graphic book" data-step="0" aria-hidden="true">
       <figcaption><b>The small model’s instructions</b><span><b id="words">192</b> words</span></figcaption>
@@ -114,7 +114,7 @@
     </div></figure>
     <div class="steps">
       <article><p>With its first instructions, the small model averages <b data-v="runs.start.score">59.2</b>%. It gets every fault in a case right, with the right action, in only <span data-v="runs.start.right">4.0</span>% of its answers.</p></article>
-      <article><p><b>Would longer instructions have been enough?</b> No. I asked the larger model for a rewrite without showing it any mistakes. The result ran to <span data-v="words.nofeedback">1,117</span> words and scored <span data-v="runs.nofeedback.score">61.1</span>%.</p></article>
+      <article><p><b>Would longer instructions have been enough?</b> No. The larger model was also asked for a rewrite without being shown any mistakes. The result ran to <span data-v="words.nofeedback">1,117</span> words and scored <span data-v="runs.nofeedback.score">61.1</span>%.</p></article>
       <article><p><b>Would a more capable model have been enough?</b> Only in part. The larger model, working from the first instructions, scores <span data-v="runs.opus.score">76.5</span>%.</p></article>
       <article><p>With instructions rewritten from its mistakes, the small model scores <b data-v="runs.loop1.score">99.8</b>%. The second and third runs score <span data-v="runs.loop2.score">99.5</span>% and <span data-v="runs.loop3.score">99.0</span>%. The average gain is <span data-v="gain.gain">40.2</span> percentage points, with a 95% confidence range of <span data-v="gain.low">35.8</span> to <span data-v="gain.high">45.0</span>.</p></article>
       <article><p>An average hides what the mistakes were. With the first instructions, 200 answers contained <b data-v="runs.start.invented">375</b> false alarms. On a real network, each could send a crew to a site with nothing to fix. A further <span data-v="runs.start.wrong">151</span> faults were given the wrong cause or action, and <span data-v="runs.start.missed">7</span> were missed.</p></article>
@@ -179,7 +179,7 @@
       <li><b>An uneven comparison.</b> The larger model answered each test case once and the small model twice, so the comparison between the two is less precise than the main result.</li>
     </ul>
     <h2>My part in it</h2>
-    <p>I chose the idea and the telecom problem, and set the rules: invented data only, a final test hidden from the larger model, a written plan before any work, and a three-case trial before any full run. When the first version of the experiment proved too easy, I asked for a harder one built around unwritten rules. I ran every experiment. Claude, an AI assistant made by Anthropic, wrote the code and built this page under my direction.</p>
+    <p>I chose the idea and the telecom problem, and set the rules: invented data only, a final test hidden from the larger model, a written plan before any work, and a three-case trial before any full run. When the first version of the experiment proved too easy, I asked for a harder one and chose to build it around unwritten rules. I ran every experiment. Claude, an AI assistant made by Anthropic, wrote the code, the test cases and the rulebook, and built this page, under my direction.</p>
   </div>
 </section>
 
