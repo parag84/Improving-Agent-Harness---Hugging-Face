@@ -192,3 +192,37 @@ footer h2{font-size:1.6rem;border-top:4px solid var(--ink);padding-top:.7rem}foo
 @media(max-width:480px){.net text{font-size:15px}}
 @media(min-width:861px){#story-map{max-height:60svh}}
 @media(max-width:480px){.net text{font-size:16px}.node .tag{font-size:15px}}
+
+/* v6: visual takeaway */
+.closing .lede{margin-bottom:0!important}
+.bars-fig{margin-top:2.2rem}.bars{display:grid;gap:.9rem;margin-top:1.1rem;font-family:var(--sans)}
+.bars>div{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr) 4.6rem;gap:1rem;align-items:center;font-size:1.02rem;line-height:1.3}
+.bars i{height:30px;background:linear-gradient(#B9A48E,#B9A48E) left/var(--w,0%) 100% no-repeat var(--empty)}
+.bars b{font:600 1.5rem var(--serif);font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.bars .win i{background-image:linear-gradient(var(--blue),var(--blue))}.bars .win>span{font-weight:700}.bars .win b{color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem;margin-top:2.6rem}
+.facts>div{border-top:4px solid var(--ink);padding-top:.7rem}
+.facts>div>b{display:block;font:600 clamp(2.2rem,4.2vw,3.3rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--blue);font-variant-numeric:lining-nums}
+.facts h3,.uses h3,.conds b,.flow b{font:700 1.1rem/1.3 var(--sans);margin:0}.facts h3{margin-top:.5rem}
+.facts p,.closing .facts p{margin-top:.3rem;font-size:1.05rem;line-height:1.45;color:var(--soft)}
+.conds,.flow{list-style:none;display:grid;gap:0 2.5rem;counter-reset:n;font-size:1.05rem;line-height:1.45}
+.conds{grid-template-columns:repeat(3,1fr);margin-top:1.6rem}
+.conds li{counter-increment:n;padding-left:3.1rem;position:relative;color:var(--soft)}.conds b,.flow b{display:block;color:var(--ink)}
+.conds li::before{content:"";position:absolute;left:0;top:.1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/62% no-repeat}
+.uses{margin-top:2.4rem}.uses article{border-top:2px solid var(--ink);padding-block:.9rem 1.8rem}
+.uses svg{width:38px;height:38px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:.5rem}
+.uses .learn{margin-top:.7rem;background:var(--card);border-left:3px solid var(--blue);padding:.5rem .7rem;color:var(--ink);font-size:.98rem;line-height:1.4}
+.uses .learn span{display:block;font-size:.85rem;font-weight:700;color:var(--soft);margin-bottom:.1rem}
+.flow{grid-template-columns:repeat(4,1fr);gap:0;margin-top:1.8rem;color:var(--soft)}
+.flow li{counter-increment:n;position:relative;padding:3.6rem 1.5rem 0 0}
+.flow li::before{content:counter(n);position:absolute;left:0;top:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ink);color:#fff;font:700 1.2rem/2.6rem var(--sans);text-align:center;z-index:1}
+.flow li::after{content:"";position:absolute;left:2.6rem;right:0;top:1.3rem;border-top:2px solid var(--ink)}
+.flow li:last-child::after{display:none}.flow li:last-child::before{background:var(--blue)}
+.flow .loop b::after{content:" ↻";color:var(--blue)}
+.limits{list-style:none!important;padding:0!important;gap:0!important}.limits li{border-top:1px solid var(--rule);padding-block:.7rem}
+@media(max-width:860px){
+  .bars>div{grid-template-columns:1fr 4.2rem;gap:.2rem .8rem}.bars>div>span{grid-column:1/-1}.bars i{height:22px}
+  .facts,.conds{grid-template-columns:1fr;gap:1.4rem}
+  .flow{grid-template-columns:1fr;gap:1.3rem}.flow li{padding:0 0 0 3.6rem;min-height:2.8rem}
+  .flow li::after{left:1.3rem;right:auto;top:2.6rem;bottom:-1.3rem;border-top:0;border-left:2px solid var(--ink)}
+}

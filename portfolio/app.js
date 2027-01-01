@@ -136,6 +136,8 @@ function examStep(i) {
   $("#dots-who").textContent = fixed ? EXAM[3][1] : EXAM[0][1];
 }
 
+$$(".bars [data-run]").forEach(r => $("i", r).style.setProperty("--w", DATA.runs[r.dataset.run].score + "%"));
+
 /* ---------- Scroll drives every graphic ---------- */
 const CHART = { map: mapStep, book: bookStep, exam: examStep };
 const scrollies = $$(".scrolly").map(box => ({ box, graphic: $(".graphic", box), steps: $$(".steps article", box), now: -1 }));

@@ -126,37 +126,57 @@
 <section class="chapter closing" id="ch4">
   <div class="col">
     <h2>The takeaway</h2>
-    <p class="lede">When an AI model underperforms, check what it has been told before paying for a bigger model or a retraining project. The missing piece may be knowledge your experts never wrote down.</p>
-    <p><b>Good instructions were worth more than a bigger model.</b> The small model with rewritten instructions outscored the larger model with the original ones by about 23 percentage points.</p>
-    <p><b>The improvement can be read and checked.</b> Everything the small model gained is written in plain English. A team can review it, correct it or reject it. Changes made by retraining cannot be read in the same way.</p>
-    <p><b>The process records expertise.</b> Rules that were implied only by the right answers, such as when a site needs a generator and when a technician will do, ended up on the page. A new member of staff could learn from the same document.</p>
-    <h2 id="apply">Where this could be used</h2>
-    <p>The method does not depend on telecom alarms. It should suit any repeated judgement that meets three conditions. Past cases exist with known right answers. Experienced staff apply rules that are not fully written down. And an answer can be marked right or wrong by a fixed check, not by opinion.</p>
+    <p class="lede">When an AI model underperforms, check what it has been told before paying for a bigger model or a retraining project.</p>
   </div>
-  <div class="wide uses">
-    <article><h3>Network operations</h3><p>Telling real faults from side effects, as tested here. The same approach could assess the risk of planned changes.</p><p class="learn">A rule it might capture: an overload beside an overheating site is not a fault of its own.</p></article>
-    <article><h3>Customer care</h3><p>Routing each complaint to the right team at the first attempt, and linking complaints to a known outage.</p><p class="learn">A rule it might capture: several “no signal” reports from one area within an hour point to a site, not to the handsets.</p></article>
-    <article><h3>Field service</h3><p>Deciding whether a job needs a site visit, and which skills and parts to send.</p><p class="learn">A rule it might capture: a power failure at a site that others depend on needs a generator, not only a technician.</p></article>
-    <article><h3>Design and product</h3><p>Checking screens and wording against the design system, accessibility standards and tone of voice before a review.</p><p class="learn">A rule it might capture: the corrections senior reviewers make repeatedly, such as error messages that do not say what to do next.</p></article>
-    <article><h3>Finance and compliance</h3><p>Matching invoices to orders, and checking expenses and contracts against policy.</p><p class="learn">A rule it might capture: the exceptions that approvers allow from memory.</p></article>
-    <article><h3>People and knowledge</h3><p>Answering staff questions from policies and handbooks.</p><p class="learn">A rule it might capture: how a policy is applied in practice where its wording is unclear.</p></article>
+  <figure class="wide bars-fig">
+    <figcaption><b>What was tried, and what it scored</b><span>Average score on the 100 test cases</span></figcaption>
+    <div class="bars">
+      <div data-run="start"><span>Small model, first instructions</span><i></i><b><span data-v="runs.start.score">59.2</span>%</b></div>
+      <div data-run="nofeedback"><span>Small model, longer instructions written without feedback</span><i></i><b><span data-v="runs.nofeedback.score">61.1</span>%</b></div>
+      <div data-run="opus"><span>Larger model, first instructions</span><i></i><b><span data-v="runs.opus.score">76.5</span>%</b></div>
+      <div data-run="loop1" class="win"><span>Small model, instructions rewritten from its mistakes</span><i></i><b><span data-v="runs.loop1.score">99.8</span>%</b></div>
+    </div>
+    <p class="source">The last bar shows the first of three runs. The others scored 99.5% and 99.0%.</p>
+  </figure>
+  <div class="wide facts">
+    <div><b>23 points</b><h3>Instructions beat size</h3><p>The small model’s lead over the larger one, once its instructions were rewritten.</p></div>
+    <div><b><span data-v="words.loop1">1,240</span> words</b><h3>The gain can be read</h3><p>The whole improvement is a plain-English document that a team can check and correct.</p></div>
+    <div><b>$13</b><h3>It is cheap to try</h3><p>The cost in model fees of the entire experiment. The larger model is needed only to write the instructions.</p></div>
   </div>
+
   <div class="col">
-    <p class="source">These six are suggestions, not findings. Only the first was tested here, and only on invented data.</p>
-    <h2 class="gap">How a team could start</h2>
-    <ol>
-      <li>Collect past cases in which the right answer is known and agreed. This experiment used 60 for practice and 100 for the final test.</li>
-      <li>Write the first instructions honestly, gaps included, and measure how a small model performs with them.</li>
-      <li>Let a more capable model read the mistakes and rewrite the instructions. Keep a rewrite only if the score rises.</li>
-      <li>Set aside test cases that neither model sees until the end, and judge the result on those alone.</li>
-    </ol>
-    <h2>Where it falls short</h2>
-    <ul>
-      <li>The network, the alarms and the rules are invented, and one program generated every case. Real alarms are messier, and nothing here was tested on them.</li>
-      <li>The small model recovered rules. It did not become better at reasoning. Given the full rulebook from the start, it scored <span data-v="runs.rulebook.score">98.8</span>%.</li>
-      <li>One rule was never found: a room counts as overheating above 45°C. The rewritten instructions use a shortcut that works on these cases and could fail on others.</li>
-      <li>The rewritten instructions are weaker at ranking faults by urgency. In one of the three runs, only <span data-v="runs.loop2.order">55.0</span>% of answers listed the faults in the right order.</li>
-      <li>The larger model answered each test case once and the small model twice, so the comparison between the two is less precise than the main result.</li>
+    <h2 id="apply" class="gap">Where this could be used</h2>
+    <p>The method does not depend on telecom alarms. It should suit any repeated judgement that meets three conditions.</p>
+  </div>
+  <ol class="wide conds">
+    <li><b>Known answers</b>Past cases exist where the right answer is agreed.</li>
+    <li><b>Unwritten rules</b>Experienced staff apply rules that are not fully written down.</li>
+    <li><b>A fixed check</b>An answer can be marked right or wrong without relying on opinion.</li>
+  </ol>
+  <div class="wide uses">
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M7 21l5-11 5 11M9.5 16h5M8 7a5.5 5.5 0 0 1 0-5M16 7a5.5 5.5 0 0 0 0-5"/></svg><h3>Network operations</h3><p>Telling real faults from side effects, as tested here.</p><p class="learn"><span>A rule it might capture</span>An overload beside an overheating site is not a fault of its own.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14v-2a7 7 0 0 1 14 0v2M19 18a4 4 0 0 1-4 3h-2"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/></svg><h3>Customer care</h3><p>Routing each complaint to the right team at the first attempt.</p><p class="learn"><span>A rule it might capture</span>Several “no signal” reports from one area within an hour point to a site, not to the handsets.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v10H2zM13 10h4.5l3.5 3.5V17H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg><h3>Field service</h3><p>Deciding whether a job needs a visit, and what to send.</p><p class="learn"><span>A rule it might capture</span>A power failure at a site that others depend on needs a generator, not only a technician.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 13h5M7 16h8"/><rect x="15" y="12" width="3.5" height="3.5"/></svg><h3>Design and product</h3><p>Checking screens and wording against the design system before a review.</p><p class="learn"><span>A rule it might capture</span>An error message must say what the user should do next.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><h3>Finance and compliance</h3><p>Checking invoices, expenses and contracts against policy.</p><p class="learn"><span>A rule it might capture</span>The exceptions that approvers allow from memory.</p></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2.5zM5 20.5A2 2 0 0 0 7 22h12M9 7.5h6"/></svg><h3>People and knowledge</h3><p>Answering staff questions from policies and handbooks.</p><p class="learn"><span>A rule it might capture</span>How a policy is applied where its wording is unclear.</p></article>
+  </div>
+  <div class="col"><p class="source">These six are suggestions, not findings. Only the first was tested here, and only on invented data.</p>
+    <h2 class="gap">How a team could start</h2></div>
+  <ol class="wide flow">
+    <li><b>Collect cases</b>Gather past cases with agreed right answers. This experiment used 60 for practice and 100 for the test.</li>
+    <li><b>Write and measure</b>Write the first instructions honestly, gaps included, and score a small model on the practice cases.</li>
+    <li class="loop"><b>Rewrite from mistakes</b>Let a more capable model read the mistakes and rewrite. Keep a rewrite only if the score rises. Repeat.</li>
+    <li><b>Test on unseen cases</b>Judge the result only on cases that neither model has seen.</li>
+  </ol>
+  <div class="col">
+    <h2 class="gap">Where it falls short</h2>
+    <ul class="limits">
+      <li><b>Invented data.</b> The network, the alarms and the rules are invented, and one program generated every case. Real alarms are messier.</li>
+      <li><b>Rules, not reasoning.</b> The small model recovered rules. It did not become better at reasoning. Given the full rulebook from the start, it scored <span data-v="runs.rulebook.score">98.8</span>%.</li>
+      <li><b>One rule missed.</b> A room counts as overheating above 45°C. The rewritten instructions use a shortcut that works on these cases and could fail on others.</li>
+      <li><b>Weaker on urgency.</b> In one of the three runs, only <span data-v="runs.loop2.order">55.0</span>% of answers listed the faults in the right order.</li>
+      <li><b>An uneven comparison.</b> The larger model answered each test case once and the small model twice, so the comparison between the two is less precise than the main result.</li>
     </ul>
     <h2>My part in it</h2>
     <p>I chose the idea and the telecom problem, and set the rules: invented data only, a final test hidden from the larger model, a written plan before any work, and a three-case trial before any full run. When the first version of the experiment proved too easy, I asked for a harder one built around unwritten rules. I ran every experiment. Claude, an AI assistant made by Anthropic, wrote the code and built this page under my direction.</p>
