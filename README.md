@@ -56,8 +56,24 @@ scored 93.3%. The full tables are in `results/before-after.md` and `results/chec
 20 sites, several overlapping faults, three separate loops and 100 held-out cases. The result is compared
 with a full rulebook. `experiment-2/RULES.md` holds its success rules and every change made to them.
 
-A first pilot gave Haiku every rule from the start. It scored 95.8% to 98.5%, so there was nothing left to
-improve. The main test has no results yet.
+| Haiku, 100 held-out cases | Score | All faults right |
+|---|---|---|
+| Starting harness | 59.2% | 4.0% |
+| Rewrite by Opus without feedback | 61.1% | 2.5% |
+| Full rulebook | 98.8% | 93.5% |
+| Three loops with feedback | 99.8%, 99.5%, 99.0% | 99.0%, 96.5%, 94.0% |
+
+The average gain is 40.2 points (95% range 35.8 to 45.0), and 39.3 points on a network that no practice
+case used. Full tables are in `experiment-2/results/summary.md`.
+
+**Read this with care:**
+
+- The loops found most of the unwritten rules, but not all. Instead of the 45 C limit for overheating they
+  learned a pattern in these invented cases, which could fail elsewhere.
+- The first change in each loop did almost all the work. Second changes added 2.4 and 0.8 points on practice.
+- The order of urgency was not part of the main score, and one loop got it right in only 55.0% of cases.
+- A first pilot gave Haiku every rule from the start. It scored 95.8% to 98.5%, so this does not show that
+  feedback improves reasoning once every rule is given.
 
     python experiment-2/evolve.py try        3 cases, to check it works
     python experiment-2/evolve.py pilot      find a fair difficulty on throwaway cases
