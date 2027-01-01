@@ -1,0 +1,153 @@
+{
+ "level": 3,
+ "rules_commit": "9f44262d484057e31204fbaebd1b05c058363969",
+ "begun": "2026-12-31T22:34:06+00:00",
+ "fingerprints": {
+  "shown": "65a4424586e2304da0b9e8caae009b8cf39d20cecb58f7df9010538e993811a8",
+  "hidden": "97285a4bdc6aacafda589071fb213d230aa0dc3102384f7903875205d2ec7e08",
+  "heldout": "200ebc9e7a64bfd0b34f57748b30d3b23f544c488c45e38846f8cb976b411cb3"
+ },
+ "loops": [
+  {
+   "rounds": [
+    {
+     "round": 1,
+     "replies": "loop1-round1",
+     "reason": "The model treats isolated or cleared alarms as faults, reports congestion caused by a neighbour's fault, lists symptoms as evidence, and guesses between the two actions. The right answers follow consistent unwritten rules. Each real fault has a characteristic set of uncleared alarms. The action depends on network position (does anyone lose their only path to the core?), on supply air against set point, on how many sectors are full, or on how recent the change was. Evidence is only the direct alarms. Order is sites cut off or shut down first, then true start time after clock correction. The single change is to replace open-ended judgement with a short ordered procedure that applies these tests, with brief working before the JSON. This should remove most false faults and wrong actions, and it relies on the map and log rather than on any particular site.",
+     "kept": true,
+     "rejected": null,
+     "shown_gain": 0.39937996031746037,
+     "hidden_gain": 0.3636129148629149,
+     "gain": 0.38745761183261185,
+     "standard_error": 0.031148545061605904,
+     "score": 0.9758201058201058,
+     "had": 0.588362493987494
+    },
+    {
+     "round": 2,
+     "replies": "loop1-round2",
+     "reason": "Seven of the eight false faults are congestion that is really a side effect of a neighbour's fault. The model finds the neighbour fault but then argues it away. Most often it backdates the congestion by the '20 min' in the sector load text, so the overload appears to start before the neighbour's fault. It also dismisses a neighbour because the link between them is under planned work, or because it thinks a bad configuration cannot push traffic. In the right answers, the congestion is dropped whenever a directly linked site has a real fault whose first alarm has an earlier corrected timestamp than the congestion alarms. The same mistake affects ordering: a bad configuration was placed by its 'last changed' date instead of its alarm time. The single change is one definition of start time, the corrected timestamp of the fault's first evidence alarm, used in both the side-effect test and the ordering. Step 3 becomes a mechanical neighbour check that rules out these arguments. Congestion with no earlier neighbour fault is still reported. The one wrong action was a path-tracing slip, not a missing rule, so I left that step unchanged.",
+     "kept": true,
+     "rejected": null,
+     "shown_gain": 0.016984126984126983,
+     "hidden_gain": 0.038571428571428576,
+     "gain": 0.02417989417989418,
+     "standard_error": 0.0065650312569048175,
+     "score": 1.0,
+     "had": 0.9758201058201058
+    }
+   ],
+   "done": true,
+   "final": "loop1-round2"
+  },
+  {
+   "rounds": [
+    {
+     "round": 1,
+     "replies": "loop2-round1",
+     "reason": "The model treats single alarming readings as faults, reports side effects as separate faults, and guesses the action. The right answers show consistent unwritten rules. Cleared alarms, lone temperature or heat-load readings, and sector loads without refused calls are not faults. Congestion beside a site with a power, overheating or configuration fault is displaced traffic. Loss of light towards a site that has shut down is not a cable cut. Fibre action depends on whether any site loses its path to the core. Configuration action depends on how recent the change was. Overheating action depends on whether cooling has failed. Evidence covers only direct symptoms, not consequences such as lost contact, failed handovers or reduced radio output. For power failures, the cases fit a rule based on whether other sites depend on the failed site, though only four examples support it. The rebalance_traffic and reduce_site_load conditions are inferred, because no right answer shown uses them. The single change is to replace one-shot judgement with a short ordered working procedure that applies these checks before the JSON is written.",
+     "kept": true,
+     "rejected": null,
+     "shown_gain": 0.41636408730158736,
+     "hidden_gain": 0.40218434343434345,
+     "gain": 0.41163750601250604,
+     "standard_error": 0.029455357312086653,
+     "score": 1.0,
+     "had": 0.588362493987494
+    }
+   ],
+   "done": true,
+   "final": "loop2-round1"
+  },
+  {
+   "rounds": [
+    {
+     "round": 1,
+     "replies": "loop3-round1",
+     "reason": "Most errors are false faults: single warning readings, quickly cleared alarms, and overload at sites next to a faulty site are all reported as faults. The other large group is wrong actions, because the instructions list the action options without saying how to choose. The right answers follow consistent unwritten rules. Fibre action depends on whether any site is cut off. Power action depends on whether other sites rely on the failed site. Congestion action depends on whether one sector or all are overloaded. Overheating action depends on cooling supply air against set point. Configuration action depends on how recent the change was. Evidence includes only direct symptoms, and order follows sites cut off, then clock-corrected start time. The one change is to replace the open-ended request with a short worked procedure that filters, attributes side effects, picks the action by test, then orders. The power, ordering and configuration-age rules are inferred from a limited number of cases.",
+     "kept": true,
+     "rejected": null,
+     "shown_gain": 0.4070783730158731,
+     "hidden_gain": 0.39718434343434345,
+     "gain": 0.4037803631553632,
+     "standard_error": 0.029597090755574047,
+     "score": 0.9921428571428572,
+     "had": 0.588362493987494
+    },
+    {
+     "round": 2,
+     "replies": "loop3-round2",
+     "reason": "Both mistakes come from the model adding its own reasoning to the tests for whether a candidate fault is real. In one case it treated an overloaded site as real congestion because the link to its overheating neighbour was out of service. The right answer still treats that overload as a side effect. This fits traffic moving between neighbouring sites by radio coverage, so the state of the link should not matter. In the other case it dropped a lasting loss of light because only one end reported it and the other end had sent a routine corrected-errors message. The right answer counts it as a fibre cut. The change adds a closed candidate check to Step 3: every uncleared loss of light and every overload with refused calls gets its own line, and can be dropped only for a listed reason. It also states that neighbours are read from the map whatever the link state, and that one uncleared loss of light alarm is enough. The radio coverage explanation is inferred from one case.",
+     "kept": true,
+     "rejected": null,
+     "shown_gain": 0.009285714285714286,
+     "hidden_gain": 0.004999999999999999,
+     "gain": 0.007857142857142858,
+     "standard_error": 0.004623804578122134,
+     "score": 1.0,
+     "had": 0.9921428571428572
+    }
+   ],
+   "done": true,
+   "final": "loop3-round2"
+  }
+ ],
+ "verdict": {
+  "average": {
+   "gain": 0.4023511303511304,
+   "low": 0.35770358345358344,
+   "high": 0.4504694564694565
+  },
+  "each_loop": [
+   {
+    "gain": 0.40592520442520447,
+    "low": 0.36053968253968255,
+    "high": 0.4544747474747475
+   },
+   {
+    "gain": 0.40275853775853776,
+    "low": 0.35801779701779707,
+    "high": 0.45095165945165944
+   },
+   {
+    "gain": 0.39836964886964893,
+    "low": 0.35321957671957677,
+    "high": 0.4468544973544974
+   }
+  ],
+  "first_network": {
+   "gain": 0.4120846560846561,
+   "low": 0.3485317460317461,
+   "high": 0.4798809523809524
+  },
+  "new_network": {
+   "gain": 0.39261760461760464,
+   "low": 0.3308345358345359,
+   "high": 0.4610767195767196
+  },
+  "against_no_feedback": {
+   "gain": 0.38383068783068786,
+   "low": 0.3392460317460318,
+   "high": 0.4324947089947091
+  },
+  "no_feedback": {
+   "gain": 0.01852044252044252,
+   "low": -0.005733525733525741,
+   "high": 0.04264345839345841
+  },
+  "rulebook": {
+   "gain": 0.39559187109187116,
+   "low": 0.3487763347763348,
+   "high": 0.44553835978835976
+  },
+  "changes_kept": [
+   2,
+   1,
+   2
+  ],
+  "result": "SUPPORTED",
+  "gap_closed": 1.0170864462927487,
+  "feedback_matters": true,
+  "repeated_improvement": true
+ }
+}
