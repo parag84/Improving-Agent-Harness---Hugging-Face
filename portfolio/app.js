@@ -74,6 +74,7 @@ function show(state) {
 group("state", show);
 show("before");
 const real = new Set(CASE.answer.map(a => a.location));
+CASE.log.split("ALARMS on")[0].split("\n").slice(1).filter(Boolean).forEach(l => el($("#planned"), "li", "", l));
 CASE.log.split("\n").filter(l => /^A\d/.test(l)).forEach(l => {
   const [, time, site, level, text] = l.split(/ {2,}/), tr = el($("#log tbody"), "tr");
   const own = { ARD: /Mains input lost|Running on battery/, DRU: /Room temperature 51|Cooling supply air|Equipment load/ }[site];
