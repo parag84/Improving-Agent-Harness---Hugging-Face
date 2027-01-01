@@ -34,13 +34,9 @@ def mistakes(rows, answers):
 
 
 def explorer(rows, answers):
-    """For each of the 100 cases: the right answer, and each setup's average score and first answer."""
-    short = lambda faults: [[f.get("cause"), f.get("location"), f.get("action")] for f in faults or []]
+    """The average score of each setup on each of the 100 cases, in case order."""
     marks = {k: score.by_case(rs, answers) for k, rs in rows.items()}
-    first = {k: {r["case"]: r["reply"] for r in rs if r["trial"] == 1} for k, rs in rows.items()}
-    return [{"id": c, "answer": short(answers[c]),
-             "runs": {k: [round(100 * marks[k][c]["score"]), short(score.parse(first[k][c]))] for k in rows}}
-            for c in sorted(answers)]
+    return {k: [round(100 * marks[k][c]["score"]) for c in sorted(answers)] for k in rows}
 
 
 def build():
@@ -57,6 +53,7 @@ def build():
     reply = lambda k: score.parse(next(r["reply"] for r in rows[k] if r["case"] == SHOWN_CASE and r["trial"] == 1))
     marks = {k: round(100 * score.by_case(rows[k], answers)[SHOWN_CASE]["score"]) for k in ("start", "loop1", "loop2", "loop3")}
     words = lambda f: len(read(f).split())
+    alarms = [l.split() for l in case.splitlines() if l.startswith("A0")]
     loops = [runs[f"loop{i}"]["score"] for i in (1, 2, 3)]
     v = exp["verdict"]["average"]
     sites = {}
@@ -66,10 +63,11 @@ def build():
     return {
         "sites": sites, "cases": explorer(rows, answers),
         "runs": runs, "practice": practice,
-        "words": {"start": words("harness/instructions.md"), "round1": words("results/harness/loop1-round1/instructions.md"), "loop1": words("results/harness/loop1-round2/instructions.md")},
+        "words": {"start": words("harness/instructions.md"), "nofeedback": words("results/harness/no-feedback/instructions.md"), "round1": words("results/harness/loop1-round1/instructions.md"), "loop1": words("results/harness/loop1-round2/instructions.md")},
         "gain": {k: round(100 * v[k], 1) for k in ("gain", "low", "high")},
         "loopsMean": round(sum(loops) / 3, 1),
-        "case": {"id": SHOWN_CASE, "marks": marks, "log": case[case.index("OPERATIONS LOG"):].strip(),
+        "case": {"id": SHOWN_CASE, "marks": marks, "alarms": len(alarms),
+                 "critical": sum(a[3] == "CRITICAL" for a in alarms), "busy": len({a[2] for a in alarms}), "log": case[case.index("OPERATIONS LOG"):].strip(),
                  "answer": [{p: f[p] for p in score.PARTS} for f in answers[SHOWN_CASE]],
                  "before": [{p: f[p] for p in score.PARTS} for f in reply("start")],
                  "after": [{p: f[p] for p in score.PARTS} for f in reply("loop1")]},

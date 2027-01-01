@@ -27,8 +27,11 @@ class Portfolio(unittest.TestCase):
             self.assertEqual(float(shown.replace(",", "")), value, path)
         self.assertEqual(round(self.data["loopsMean"]), 99)
         self.assertEqual(round(self.data["runs"]["start"]["score"]), 59)
-        self.assertIn("73 generators", (ROOT / "portfolio/app.js").read_text(encoding="utf-8"))
-        self.assertEqual(self.data["runs"]["start"]["generator"], 73)
+        runs = self.data["runs"]
+        self.assertEqual(round(runs["loop1"]["score"] - runs["opus"]["score"]), 23)
+        self.assertEqual((runs["loop1"]["invented"], runs["loop1"]["wrong"], runs["loop1"]["missed"]), (0, 0, 2))
+        self.assertEqual(self.data["case"]["busy"], 20)
+        self.assertEqual([round(sum(v) / 100, 1) for v in (self.data["cases"]["start"], self.data["cases"]["loop1"])], [59.2, 99.8])
         for k in ("loop1", "loop2", "loop3"):
             self.assertEqual(self.data["runs"][k]["invented"] + self.data["runs"][k]["generator"], 0)
 
@@ -48,7 +51,7 @@ class Portfolio(unittest.TestCase):
             for sentence in quote.split(". "):
                 self.assertIn(sentence, first)
         self.assertIn("The right answers follow consistent unwritten rules.", (loop / "loop1-round1/opus-reply.json").read_text(encoding="utf-8"))
-        self.assertEqual(len((loop / "no-feedback/instructions.md").read_text(encoding="utf-8").split()), 1117)
+        self.assertEqual(self.data["words"]["round1"], 1003)
         self.assertEqual(self.data["practice"], [[58.8, 97.6, 100.0], [58.8, 100.0], [58.8, 99.2, 100.0]])
 
 
