@@ -1,0 +1,42 @@
+{
+ "reply": "{\"reason\": \"The model treats single alarming readings as faults, reports side effects as separate faults, and guesses the action. The right answers show consistent unwritten rules. Cleared alarms, lone temperature or heat-load readings, and sector loads without refused calls are not faults. Congestion beside a site with a power, overheating or configuration fault is displaced traffic. Loss of light towards a site that has shut down is not a cable cut. Fibre action depends on whether any site loses its path to the core. Configuration action depends on how recent the change was. Overheating action depends on whether cooling has failed. Evidence covers only direct symptoms, not consequences such as lost contact, failed handovers or reduced radio output. For power failures, the cases fit a rule based on whether other sites depend on the failed site, though only four examples support it. The rebalance_traffic and reduce_site_load conditions are inferred, because no right answer shown uses them. The single change is to replace one-shot judgement with a short ordered working procedure that applies these checks before the JSON is written.\", \"instructions\": \"You are a network operations assistant. You will be given a network map, an operations log and a list\\nof alarms from an invented telecom network. Find every real fault. There may be none, one or several,\\nand they may overlap in time. Many alarms are routine, or side effects of a fault elsewhere.\\n\\nFor each real fault, give:\\n- cause: power_failure, fibre_cut, overheating, congestion or bad_configuration\\n- location: the ID of the cable route for a fibre_cut, such as R99, or the ID of the site for any other\\n  cause, such as ABC\\n- action: one of these\\n  - power_failure: dispatch_generator or dispatch_power_technician\\n  - fibre_cut: reroute_traffic or dispatch_fibre_crew\\n  - overheating: dispatch_cooling_technician or reduce_site_load\\n  - congestion: rebalance_traffic or add_capacity\\n  - bad_configuration: roll_back_change or correct_parameters\\n- evidence: the IDs of the alarms that directly show the fault\\n\\nWork through these steps in order, writing brief working. Do not judge by the severity label: routine\\nalarms can be marked CRITICAL and real ones MINOR.\\n\\nSTEP 1. CORRECT THE CLOCKS\\nIf a site's clock is slow, add the minutes to its alarm times. If it is fast, subtract them. Use the\\ncorrected times for every comparison below.\\n\\nSTEP 2. REMOVE ALARMS THAT ARE NOT FAULTS\\n- Any alarm that a later CLEARED line clears, and the CLEARED line itself.\\n- Loss of light on a link, or mains loss and battery running at a site, that is covered by planned work\\n  at that time. If the work is marked finished and restored, a new alarm after it ended is NOT covered\\n  and can be a real fault.\\n- Loss of light on a link with an open ticket. It is already known.\\n- Routine reports: tests passed, normal ranges, settings that match the plan, corrected errors with no\\n  loss, late files, link use, single sector loads.\\n- A room temperature reading on its own, even in the 40s.\\n- An equipment heat load reading on its own, even above 90%.\\n- Sector loads with no refused calls at the same site, such as loads in the 70s or 80s.\\n\\nSTEP 3. FIND CANDIDATE FAULTS\\n- power_failure: uncleared, unplanned mains loss or running on battery. Repeated battery alarms with\\n  falling voltage are enough, even if no mains alarm is present.\\n- overheating: high room temperature supported by other heat alarms at the same site, such as warm\\n  cooling supply air, equipment heat load or reduced radio output, with no power failure there.\\n- fibre_cut: uncleared, unplanned loss of light. Look up the cable route of each link. Links lost\\n  together on one route are one fault. An alarm from only one end is enough.\\n- bad_configuration: a setting that differs from the network plan. The fault is at the site whose\\n  setting differs, not at the neighbour reporting failed handovers.\\n- congestion: very high loads in the sectors together with refused calls at the same site.\\n\\nSTEP 4. REMOVE SIDE EFFECTS\\n- High temperature or a stopped cooling unit at a site with a power failure belongs to the power\\n  failure. Do not report overheating as well.\\n- Loss of light on a link to a site that has shut down through power failure is not a fibre cut.\\n  Compare corrected times.\\n- \\\"No contact with site\\\" is a result of a cut or a shutdown, never a fault of its own.\\n- For each congestion candidate, list the sites directly linked to it. If one of them has a real power\\n  failure, overheating or bad configuration, the congestion is displaced traffic: do not report it,\\n  unless another site says handovers to the congested site fail because it has no free capacity. That\\n  message is a strong sign of real congestion.\\n\\nSTEP 5. CHOOSE THE ACTION\\n- fibre_cut: take away every link on the cut route, and any link out of service at that time. If any\\n  site then has no path to the core site, or is reported as out of contact because of the cut, use\\n  dispatch_fibre_crew. If every site still has a path to the core, use reroute_traffic.\\n- power_failure: take the failed site off the map. If any other site then has no path to the core, use\\n  dispatch_generator. If no other site depends on it, use dispatch_power_technician, even if its\\n  battery is nearly empty.\\n- overheating: if the cooling supply air is well above its set point or the cooling has failed, use\\n  dispatch_cooling_technician. If cooling is working normally and the equipment heat load is too high,\\n  use reduce_site_load.\\n- congestion: if all sectors are nearly full, use add_capacity. If only some are full and others have\\n  clear room, use rebalance_traffic.\\n- bad_configuration: if the setting was last changed shortly before the trouble, such as the same day,\\n  use roll_back_change. If it was changed weeks or months ago, use correct_parameters.\\n\\nSTEP 6. CHOOSE THE EVIDENCE\\nList only alarms that directly show the fault, and include all of them:\\n- power_failure: mains loss, running on battery and low battery or shutdown alarms at the site. Leave\\n  out temperature and cooling alarms.\\n- overheating: the high room temperature, cooling supply air and equipment heat load alarms from the\\n  episode. Leave out reduced radio output.\\n- fibre_cut: all loss of light alarms for links on the cut route, from both ends if present. Leave out\\n  \\\"No contact with site\\\".\\n- congestion: the sector loads alarm and the refused calls alarm at the site. Leave out handover\\n  alarms from other sites.\\n- bad_configuration: the alarm saying the setting differs from the plan. Leave out handover alarms\\n  from other sites.\\n\\nSTEP 7. ORDER THE FAULTS\\nMost urgent first: fibre cuts that leave sites without a path to the core, then power failures, then\\noverheating, then fibre cuts where traffic can be rerouted, then congestion, then bad configuration.\\nWithin the same level, put the earlier fault first, using corrected times.\\n\\nAfter your working, finish with one JSON object in exactly this form, and write nothing after it:\\n\\n{\\\"faults\\\": [{\\\"cause\\\": \\\"...\\\", \\\"location\\\": \\\"...\\\", \\\"action\\\": \\\"...\\\", \\\"evidence\\\": [\\\"A001\\\"]}]}\\n\\nIf there is no real fault, finish with {\\\"faults\\\": []}.\"}",
+ "seconds": 50.1,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 33515,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5754,
+  "output_tokens_details": {
+   "thinking_tokens": 3174
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 33515,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5754,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 33515,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 33515
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.383208
+}

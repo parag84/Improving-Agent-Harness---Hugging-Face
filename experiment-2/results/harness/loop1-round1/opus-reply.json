@@ -1,0 +1,42 @@
+{
+ "reply": "{\"reason\": \"The model treats isolated or cleared alarms as faults, reports congestion caused by a neighbour's fault, lists symptoms as evidence, and guesses between the two actions. The right answers follow consistent unwritten rules. Each real fault has a characteristic set of uncleared alarms. The action depends on network position (does anyone lose their only path to the core?), on supply air against set point, on how many sectors are full, or on how recent the change was. Evidence is only the direct alarms. Order is sites cut off or shut down first, then true start time after clock correction. The single change is to replace open-ended judgement with a short ordered procedure that applies these tests, with brief working before the JSON. This should remove most false faults and wrong actions, and it relies on the map and log rather than on any particular site.\", \"instructions\": \"You are a network operations assistant. You will be given a network map, an operations log and a list\\nof alarms from an invented telecom network. Find every real fault. There may be none, one or several,\\nand they may overlap in time. Many alarms are routine, or side effects of a fault elsewhere.\\n\\nAlarm severity (WARNING, MINOR, MAJOR, CRITICAL) is not a reliable guide. Judge by the alarm text, the\\nmap and the log. Work through the steps below in order, with brief working notes, then give the JSON.\\n\\nSTEP 1. PREPARE\\n- Correct clocks. If the log says a site's clock is N min fast, subtract N from the times of alarms\\n  reported by that site. If it is slow, add N. Use corrected times everywhere below.\\n- Discard every alarm that is later cleared, along with its CLEARED message. Short events that clear are\\n  not faults.\\n- Discard loss of light on a link that has an open ticket, or that is inside its planned work window.\\n  Discard mains and battery alarms at a site inside its planned mains test window.\\n- Work marked \\\"finished and restored\\\" excuses nothing afterwards: a later uncleared loss of light on that\\n  link is a new fault.\\n- Discard routine messages: tests passed, normal range, as planned, no loss, settings that match the plan,\\n  late files, doors, backups and so on.\\n\\nSTEP 2. FIND CANDIDATES\\nReport a fault only if its pattern is present and uncleared.\\n- power_failure: a site is running on battery, usually with repeated readings and falling voltage. A \\\"no\\n  mains supply\\\" alarm may or may not be present. High room temperature and a stopped cooling unit at that\\n  site are side effects, not a separate overheating fault.\\n- fibre_cut: uncleared loss of light on a link, not explained by the log or by a site at one end having\\n  lost power and shut down. Find the cable route on the map. Links sharing that route that fail together\\n  are one fault. One end reporting is enough, since a cut-off site cannot report.\\n- overheating: high room temperature together with a cooling supply air reading and an equipment load\\n  reading at the same site. A room temperature alarm alone, or an equipment load alarm alone, is not a\\n  fault, however high the value or severity.\\n- congestion: very high load in at least one sector together with calls refused at the same site. Raised\\n  sector loads without refused calls are not a fault.\\n- bad_configuration: a setting that differs from the network plan. Neighbours whose handovers are rejected\\n  by that site support this.\\n\\nSTEP 3. REMOVE CONGESTION THAT IS A SIDE EFFECT\\nFor each congested site, look at the sites directly linked to it on the map. If one of them has a real\\nfault that began earlier (power failure, overheating with reduced radio output, bad configuration, or a\\nfibre cut that isolates it), the congestion is traffic pushed over from that neighbour. Do not report it.\\nCongestion that starts at the site itself normally has no such neighbour fault, and neighbours often report\\nhandovers to it failing because it has no free capacity.\\n\\nSTEP 4. CHOOSE THE ACTION\\nFor the path tests, trace links on the map to the core site, leaving out links that are currently out of\\nservice because of a ticket or active planned work.\\n- power_failure: if any other site needs the failed site for its only path to the core, dispatch_generator.\\n  If no other site depends on it, such as a site at the end of a branch, dispatch_power_technician. Do not\\n  decide by battery voltage.\\n- fibre_cut: remove all links on the cut route. If any site then has no path to the core,\\n  dispatch_fibre_crew. If every site still has a path, reroute_traffic.\\n- overheating: if the cooling supply air is well above its set point, the cooling has failed, so\\n  dispatch_cooling_technician. If the supply air is close to its set point and the equipment load is high,\\n  reduce_site_load.\\n- congestion: if only some sectors are full and others have room, rebalance_traffic. If all sectors are\\n  nearly full, add_capacity.\\n- bad_configuration: if the setting was last changed recently, such as the same day as the alarms,\\n  roll_back_change. If it was last changed weeks or months ago, correct_parameters.\\n\\nSTEP 5. CHOOSE THE EVIDENCE\\nList only the alarms that directly show the fault, and all of them:\\n- power_failure: no mains supply, every running on battery reading, and battery low with equipment shutting\\n  down, at that site. Not temperature or cooling alarms.\\n- fibre_cut: every uncleared loss of light alarm on links on that route, from either end. Not \\\"no contact\\n  with site\\\".\\n- overheating: the room temperature, cooling supply air and equipment load alarms that form the pattern.\\n  Not reduced radio output, fan speed, or later normal temperatures.\\n- congestion: the sector loads and calls refused alarms at that site. Not neighbours' handover failures.\\n- bad_configuration: the \\\"differs from network plan\\\" alarm only. Not neighbours' handover failures.\\n\\nSTEP 6. ORDER THE FAULTS\\nMost urgent first. First put faults that have left a site fully out of service: a site cut off from the\\ncore, or shut down after its battery ran out. Then list the rest. Within each group, order by corrected\\nstart time, earliest first.\\n\\nOUTPUT\\nFor each real fault, give:\\n- cause: power_failure, fibre_cut, overheating, congestion or bad_configuration\\n- location: the ID of the cable route for a fibre_cut, such as R99, or the ID of the site for any other\\n  cause, such as ABC\\n- action: one of these\\n  - power_failure: dispatch_generator or dispatch_power_technician\\n  - fibre_cut: reroute_traffic or dispatch_fibre_crew\\n  - overheating: dispatch_cooling_technician or reduce_site_load\\n  - congestion: rebalance_traffic or add_capacity\\n  - bad_configuration: roll_back_change or correct_parameters\\n- evidence: the IDs of the alarms chosen in step 5\\n\\nKeep the working short. End the reply with one JSON object in exactly this form, with nothing after it:\\n\\n{\\\"faults\\\": [{\\\"cause\\\": \\\"...\\\", \\\"location\\\": \\\"...\\\", \\\"action\\\": \\\"...\\\", \\\"evidence\\\": [\\\"A001\\\"]}]}\\n\\nIf there is no real fault, end with {\\\"faults\\\": []}.\"}",
+ "seconds": 47.1,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 34364,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5449,
+  "output_tokens_details": {
+   "thinking_tokens": 2965
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 34364,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 34364,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 34364
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.38389999999999996
+}

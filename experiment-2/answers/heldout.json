@@ -1,0 +1,3280 @@
+{
+ "h001": [
+  {
+   "cause": "bad_configuration",
+   "location": "MIR",
+   "action": "roll_back_change",
+   "evidence": [
+    "A002"
+   ],
+   "side_effects": [
+    "A003",
+    "A013",
+    "A015"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "HEL",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A011",
+    "A012",
+    "A014"
+   ],
+   "side_effects": [
+    "A016",
+    "A023",
+    "A024",
+    "A026",
+    "A027"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A029",
+    "A038"
+   ],
+   "side_effects": [
+    "A033",
+    "A035"
+   ]
+  }
+ ],
+ "h002": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A023",
+    "A024",
+    "A046"
+   ],
+   "side_effects": [
+    "A025"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R46",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A033"
+   ],
+   "side_effects": []
+  }
+ ],
+ "h003": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A013",
+    "A014",
+    "A015"
+   ],
+   "side_effects": [
+    "A018"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A023",
+    "A025",
+    "A026",
+    "A028"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "PEL",
+   "action": "roll_back_change",
+   "evidence": [
+    "A051"
+   ],
+   "side_effects": [
+    "A031",
+    "A033",
+    "A035"
+   ]
+  }
+ ],
+ "h004": [
+  {
+   "cause": "fibre_cut",
+   "location": "R52",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A035",
+    "A036"
+   ],
+   "side_effects": [
+    "A039",
+    "A040",
+    "A041"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "OAK",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A044",
+    "A049"
+   ],
+   "side_effects": [
+    "A046",
+    "A047",
+    "A050",
+    "A053",
+    "A054",
+    "A058"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "EVO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A024",
+    "A025",
+    "A037"
+   ],
+   "side_effects": [
+    "A030",
+    "A031"
+   ]
+  }
+ ],
+ "h005": [
+  {
+   "cause": "fibre_cut",
+   "location": "R44",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A022"
+   ],
+   "side_effects": [
+    "A024",
+    "A025"
+   ]
+  }
+ ],
+ "h006": [
+  {
+   "cause": "overheating",
+   "location": "PEL",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A001",
+    "A002",
+    "A003"
+   ],
+   "side_effects": [
+    "A004",
+    "A020",
+    "A022"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "NOR",
+   "action": "add_capacity",
+   "evidence": [
+    "A027",
+    "A031"
+   ],
+   "side_effects": [
+    "A034"
+   ]
+  }
+ ],
+ "h007": [
+  {
+   "cause": "fibre_cut",
+   "location": "R54",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A038"
+   ],
+   "side_effects": [
+    "A042",
+    "A044",
+    "A045",
+    "A046"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A014",
+    "A029"
+   ],
+   "side_effects": [
+    "A020",
+    "A024",
+    "A030",
+    "A033"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "HEL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A005",
+    "A006",
+    "A007"
+   ],
+   "side_effects": [
+    "A008",
+    "A041",
+    "A043",
+    "A047",
+    "A048"
+   ]
+  }
+ ],
+ "h008": [
+  {
+   "cause": "power_failure",
+   "location": "SAB",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A002",
+    "A012"
+   ],
+   "side_effects": [
+    "A008",
+    "A009"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "QUA",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A031",
+    "A032",
+    "A033"
+   ],
+   "side_effects": [
+    "A019",
+    "A020",
+    "A023",
+    "A026",
+    "A038"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "BYL",
+   "action": "correct_parameters",
+   "evidence": [
+    "A018"
+   ],
+   "side_effects": [
+    "A021",
+    "A024",
+    "A025",
+    "A029",
+    "A036",
+    "A037",
+    "A039",
+    "A040"
+   ]
+  }
+ ],
+ "h009": [
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A011",
+    "A012",
+    "A023"
+   ],
+   "side_effects": [
+    "A018",
+    "A019"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "DRU",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A027",
+    "A028",
+    "A030"
+   ],
+   "side_effects": [
+    "A032",
+    "A041",
+    "A042",
+    "A043",
+    "A044"
+   ]
+  }
+ ],
+ "h010": [
+  {
+   "cause": "bad_configuration",
+   "location": "DRU",
+   "action": "roll_back_change",
+   "evidence": [
+    "A001"
+   ],
+   "side_effects": [
+    "A011",
+    "A013",
+    "A014",
+    "A024",
+    "A026",
+    "A027",
+    "A028"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "BYL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A015",
+    "A016",
+    "A017"
+   ],
+   "side_effects": [
+    "A021",
+    "A029",
+    "A030",
+    "A031",
+    "A032"
+   ]
+  }
+ ],
+ "h011": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A018",
+    "A019"
+   ],
+   "side_effects": [
+    "A023"
+   ]
+  }
+ ],
+ "h012": [],
+ "h013": [
+  {
+   "cause": "fibre_cut",
+   "location": "R47",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A021",
+    "A022"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "congestion",
+   "location": "QUA",
+   "action": "add_capacity",
+   "evidence": [
+    "A031",
+    "A033"
+   ],
+   "side_effects": [
+    "A036"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "PEL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A059",
+    "A060",
+    "A061"
+   ],
+   "side_effects": [
+    "A054",
+    "A056",
+    "A062"
+   ]
+  }
+ ],
+ "h014": [
+  {
+   "cause": "bad_configuration",
+   "location": "LUM",
+   "action": "roll_back_change",
+   "evidence": [
+    "A035"
+   ],
+   "side_effects": [
+    "A007",
+    "A021",
+    "A023"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "DRU",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A009",
+    "A010",
+    "A015"
+   ],
+   "side_effects": [
+    "A017",
+    "A026",
+    "A027",
+    "A029",
+    "A030"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "JAR",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A032",
+    "A033"
+   ],
+   "side_effects": [
+    "A034"
+   ]
+  }
+ ],
+ "h015": [
+  {
+   "cause": "fibre_cut",
+   "location": "R58",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A006",
+    "A007"
+   ],
+   "side_effects": [
+    "A008",
+    "A009",
+    "A010"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A032",
+    "A033",
+    "A044"
+   ],
+   "side_effects": [
+    "A038",
+    "A041"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "OAK",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A055",
+    "A056",
+    "A057"
+   ],
+   "side_effects": [
+    "A049",
+    "A050",
+    "A058"
+   ]
+  }
+ ],
+ "h016": [
+  {
+   "cause": "fibre_cut",
+   "location": "R52",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A043",
+    "A044"
+   ],
+   "side_effects": [
+    "A045",
+    "A046",
+    "A048"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "CAX",
+   "action": "correct_parameters",
+   "evidence": [
+    "A011"
+   ],
+   "side_effects": [
+    "A012",
+    "A013",
+    "A016",
+    "A017",
+    "A026",
+    "A027",
+    "A028",
+    "A030"
+   ]
+  }
+ ],
+ "h017": [
+  {
+   "cause": "congestion",
+   "location": "MIR",
+   "action": "add_capacity",
+   "evidence": [
+    "A022",
+    "A024"
+   ],
+   "side_effects": [
+    "A025"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "NOR",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A012",
+    "A013",
+    "A014"
+   ],
+   "side_effects": [
+    "A019",
+    "A047",
+    "A048",
+    "A049",
+    "A050"
+   ]
+  }
+ ],
+ "h018": [
+  {
+   "cause": "fibre_cut",
+   "location": "R43",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A007"
+   ],
+   "side_effects": [
+    "A008"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "PEL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A039",
+    "A041",
+    "A042"
+   ],
+   "side_effects": [
+    "A013",
+    "A015",
+    "A045"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "LUM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A020",
+    "A035"
+   ],
+   "side_effects": [
+    "A029",
+    "A030"
+   ]
+  }
+ ],
+ "h019": [
+  {
+   "cause": "power_failure",
+   "location": "HEL",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A001",
+    "A002",
+    "A006"
+   ],
+   "side_effects": [
+    "A003",
+    "A004"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "GOS",
+   "action": "correct_parameters",
+   "evidence": [
+    "A018"
+   ],
+   "side_effects": [
+    "A005",
+    "A019",
+    "A020",
+    "A021",
+    "A025",
+    "A026",
+    "A027",
+    "A028"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "ARD",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A032",
+    "A033",
+    "A035"
+   ],
+   "side_effects": [
+    "A036",
+    "A044",
+    "A046"
+   ]
+  }
+ ],
+ "h020": [
+  {
+   "cause": "fibre_cut",
+   "location": "R58",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A018",
+    "A019"
+   ],
+   "side_effects": [
+    "A022",
+    "A023",
+    "A024"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A004",
+    "A005",
+    "A006"
+   ],
+   "side_effects": [
+    "A007"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "LUM",
+   "action": "roll_back_change",
+   "evidence": [
+    "A051"
+   ],
+   "side_effects": [
+    "A030",
+    "A036",
+    "A038"
+   ]
+  }
+ ],
+ "h021": [
+  {
+   "cause": "overheating",
+   "location": "HEL",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A013",
+    "A015",
+    "A018"
+   ],
+   "side_effects": [
+    "A022",
+    "A029",
+    "A030",
+    "A032",
+    "A033"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "JAR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A006",
+    "A008",
+    "A027"
+   ],
+   "side_effects": [
+    "A021",
+    "A023"
+   ]
+  }
+ ],
+ "h022": [
+  {
+   "cause": "power_failure",
+   "location": "IVY",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A009",
+    "A010",
+    "A023"
+   ],
+   "side_effects": [
+    "A016",
+    "A019"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A029",
+    "A030"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "overheating",
+   "location": "JAR",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A037",
+    "A038",
+    "A040"
+   ],
+   "side_effects": [
+    "A042",
+    "A046",
+    "A047"
+   ]
+  }
+ ],
+ "h023": [
+  {
+   "cause": "fibre_cut",
+   "location": "R43",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A014"
+   ],
+   "side_effects": [
+    "A016"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "TUR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A030",
+    "A044"
+   ],
+   "side_effects": [
+    "A038",
+    "A042",
+    "A048",
+    "A050",
+    "A051",
+    "A053"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "OAK",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A035",
+    "A037",
+    "A039"
+   ],
+   "side_effects": [
+    "A047",
+    "A055",
+    "A057"
+   ]
+  }
+ ],
+ "h024": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A015",
+    "A016",
+    "A017"
+   ],
+   "side_effects": [
+    "A019"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "OAK",
+   "action": "correct_parameters",
+   "evidence": [
+    "A046"
+   ],
+   "side_effects": [
+    "A027",
+    "A034",
+    "A037"
+   ]
+  }
+ ],
+ "h025": [
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A032"
+   ],
+   "side_effects": [
+    "A036",
+    "A037"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "LUM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A011",
+    "A024"
+   ],
+   "side_effects": [
+    "A019",
+    "A020"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "RIS",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A056",
+    "A057",
+    "A058"
+   ],
+   "side_effects": [
+    "A051",
+    "A052",
+    "A059"
+   ]
+  }
+ ],
+ "h026": [
+  {
+   "cause": "fibre_cut",
+   "location": "R52",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A029",
+    "A030"
+   ],
+   "side_effects": [
+    "A032",
+    "A033",
+    "A034"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R68",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A012",
+    "A013"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "power_failure",
+   "location": "SAB",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A021",
+    "A031"
+   ],
+   "side_effects": [
+    "A025",
+    "A027"
+   ]
+  }
+ ],
+ "h027": [
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A011"
+   ],
+   "side_effects": [
+    "A014"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "FIR",
+   "action": "roll_back_change",
+   "evidence": [
+    "A031"
+   ],
+   "side_effects": [
+    "A006",
+    "A009",
+    "A010",
+    "A018",
+    "A019",
+    "A020",
+    "A021"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A035",
+    "A036",
+    "A037"
+   ],
+   "side_effects": []
+  }
+ ],
+ "h028": [
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A041",
+    "A048"
+   ],
+   "side_effects": [
+    "A045",
+    "A047",
+    "A049",
+    "A050",
+    "A051",
+    "A052",
+    "A055"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "PEL",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A007",
+    "A008",
+    "A019"
+   ],
+   "side_effects": [
+    "A015",
+    "A016"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "DRU",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A017",
+    "A018"
+   ],
+   "side_effects": [
+    "A037"
+   ]
+  }
+ ],
+ "h029": [
+  {
+   "cause": "congestion",
+   "location": "QUA",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A046",
+    "A047"
+   ],
+   "side_effects": [
+    "A020"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A021",
+    "A022",
+    "A023"
+   ],
+   "side_effects": []
+  }
+ ],
+ "h030": [
+  {
+   "cause": "fibre_cut",
+   "location": "R51",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A013"
+   ],
+   "side_effects": [
+    "A016"
+   ]
+  }
+ ],
+ "h031": [
+  {
+   "cause": "fibre_cut",
+   "location": "R58",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A020",
+    "A021"
+   ],
+   "side_effects": [
+    "A023",
+    "A024",
+    "A025"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "EVO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A022",
+    "A030"
+   ],
+   "side_effects": [
+    "A027",
+    "A028",
+    "A043",
+    "A044",
+    "A045",
+    "A046"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "ARD",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A047",
+    "A051"
+   ],
+   "side_effects": [
+    "A053"
+   ]
+  }
+ ],
+ "h032": [
+  {
+   "cause": "fibre_cut",
+   "location": "R66",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A011"
+   ],
+   "side_effects": [
+    "A012"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "SAB",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A001",
+    "A002",
+    "A003"
+   ],
+   "side_effects": [
+    "A004"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "GOS",
+   "action": "roll_back_change",
+   "evidence": [
+    "A022"
+   ],
+   "side_effects": [
+    "A023",
+    "A024",
+    "A025",
+    "A026",
+    "A029",
+    "A030",
+    "A032",
+    "A033"
+   ]
+  }
+ ],
+ "h033": [
+  {
+   "cause": "power_failure",
+   "location": "LUM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A005",
+    "A007",
+    "A021"
+   ],
+   "side_effects": [
+    "A014",
+    "A017",
+    "A023",
+    "A025",
+    "A026",
+    "A030"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "HEL",
+   "action": "roll_back_change",
+   "evidence": [
+    "A001"
+   ],
+   "side_effects": [
+    "A016",
+    "A020",
+    "A022",
+    "A024",
+    "A034",
+    "A035",
+    "A037",
+    "A038"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "NOR",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A045",
+    "A046",
+    "A047"
+   ],
+   "side_effects": [
+    "A048",
+    "A053",
+    "A054",
+    "A056",
+    "A057"
+   ]
+  }
+ ],
+ "h034": [],
+ "h035": [
+  {
+   "cause": "congestion",
+   "location": "GOS",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A022",
+    "A023"
+   ],
+   "side_effects": [
+    "A027"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "SAB",
+   "action": "correct_parameters",
+   "evidence": [
+    "A031"
+   ],
+   "side_effects": [
+    "A034",
+    "A042",
+    "A043"
+   ]
+  }
+ ],
+ "h036": [
+  {
+   "cause": "bad_configuration",
+   "location": "OAK",
+   "action": "correct_parameters",
+   "evidence": [
+    "A008"
+   ],
+   "side_effects": [
+    "A012",
+    "A022",
+    "A023"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "GOS",
+   "action": "add_capacity",
+   "evidence": [
+    "A013",
+    "A014"
+   ],
+   "side_effects": [
+    "A015"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "CAX",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A039",
+    "A041",
+    "A050"
+   ],
+   "side_effects": [
+    "A047",
+    "A048"
+   ]
+  }
+ ],
+ "h037": [
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A001",
+    "A002",
+    "A005"
+   ],
+   "side_effects": [
+    "A003",
+    "A004"
+   ]
+  }
+ ],
+ "h038": [
+  {
+   "cause": "congestion",
+   "location": "QUA",
+   "action": "add_capacity",
+   "evidence": [
+    "A024",
+    "A026"
+   ],
+   "side_effects": [
+    "A002"
+   ]
+  }
+ ],
+ "h039": [],
+ "h040": [
+  {
+   "cause": "power_failure",
+   "location": "TUR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A003",
+    "A011"
+   ],
+   "side_effects": [
+    "A009",
+    "A010",
+    "A012",
+    "A015",
+    "A017",
+    "A018"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "HEL",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A037",
+    "A039"
+   ],
+   "side_effects": [
+    "A042"
+   ]
+  }
+ ],
+ "h041": [
+  {
+   "cause": "bad_configuration",
+   "location": "QUA",
+   "action": "roll_back_change",
+   "evidence": [
+    "A011"
+   ],
+   "side_effects": [
+    "A013",
+    "A018",
+    "A025",
+    "A026",
+    "A029",
+    "A030"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "CAX",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A004",
+    "A005",
+    "A006"
+   ],
+   "side_effects": [
+    "A007",
+    "A032",
+    "A033",
+    "A035",
+    "A036"
+   ]
+  }
+ ],
+ "h042": [],
+ "h043": [
+  {
+   "cause": "power_failure",
+   "location": "MIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A017",
+    "A028"
+   ],
+   "side_effects": [
+    "A024",
+    "A026"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "GOS",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A051",
+    "A054"
+   ],
+   "side_effects": [
+    "A052",
+    "A053"
+   ]
+  }
+ ],
+ "h044": [
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A043",
+    "A044",
+    "A045"
+   ],
+   "side_effects": [
+    "A049",
+    "A050",
+    "A051",
+    "A052",
+    "A053"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "MIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A059",
+    "A060",
+    "A065"
+   ],
+   "side_effects": [
+    "A022",
+    "A024",
+    "A028",
+    "A029",
+    "A063",
+    "A064"
+   ]
+  }
+ ],
+ "h045": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A001",
+    "A002",
+    "A003"
+   ],
+   "side_effects": [
+    "A005"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "JAR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A014",
+    "A016",
+    "A025"
+   ],
+   "side_effects": [
+    "A023",
+    "A024",
+    "A027",
+    "A030",
+    "A031",
+    "A035"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "EVO",
+   "action": "correct_parameters",
+   "evidence": [
+    "A038"
+   ],
+   "side_effects": [
+    "A041",
+    "A042",
+    "A051",
+    "A053"
+   ]
+  }
+ ],
+ "h046": [
+  {
+   "cause": "power_failure",
+   "location": "ARD",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A033",
+    "A040"
+   ],
+   "side_effects": [
+    "A036",
+    "A037",
+    "A041",
+    "A043",
+    "A045",
+    "A047",
+    "A049"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "LUM",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A020",
+    "A021",
+    "A022"
+   ],
+   "side_effects": [
+    "A023",
+    "A027",
+    "A028"
+   ]
+  }
+ ],
+ "h047": [
+  {
+   "cause": "power_failure",
+   "location": "EVO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A005",
+    "A006",
+    "A013"
+   ],
+   "side_effects": [
+    "A009",
+    "A010",
+    "A015",
+    "A017",
+    "A020",
+    "A023",
+    "A025"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "MIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A018",
+    "A031"
+   ],
+   "side_effects": [
+    "A027",
+    "A028"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "TUR",
+   "action": "correct_parameters",
+   "evidence": [
+    "A049"
+   ],
+   "side_effects": [
+    "A036",
+    "A044",
+    "A046"
+   ]
+  }
+ ],
+ "h048": [
+  {
+   "cause": "fibre_cut",
+   "location": "R45",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A032",
+    "A033",
+    "A034"
+   ],
+   "side_effects": [
+    "A035"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "OAK",
+   "action": "correct_parameters",
+   "evidence": [
+    "A040"
+   ],
+   "side_effects": [
+    "A003",
+    "A011",
+    "A014"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R67",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A043",
+    "A045"
+   ],
+   "side_effects": []
+  }
+ ],
+ "h049": [],
+ "h050": [
+  {
+   "cause": "fibre_cut",
+   "location": "R44",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A039"
+   ],
+   "side_effects": [
+    "A040",
+    "A041"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A023"
+   ],
+   "side_effects": [
+    "A024"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "EVO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A002",
+    "A003",
+    "A007"
+   ],
+   "side_effects": [
+    "A004",
+    "A006"
+   ]
+  }
+ ],
+ "n001": [
+  {
+   "cause": "power_failure",
+   "location": "UPT",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A013",
+    "A029"
+   ],
+   "side_effects": [
+    "A021",
+    "A023"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R47",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A026",
+    "A027"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "congestion",
+   "location": "ROS",
+   "action": "add_capacity",
+   "evidence": [
+    "A033",
+    "A034"
+   ],
+   "side_effects": [
+    "A036"
+   ]
+  }
+ ],
+ "n002": [],
+ "n003": [
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A027",
+    "A028"
+   ],
+   "side_effects": [
+    "A030",
+    "A031"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R58",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A022"
+   ],
+   "side_effects": [
+    "A025"
+   ]
+  }
+ ],
+ "n004": [],
+ "n005": [
+  {
+   "cause": "overheating",
+   "location": "INV",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A008",
+    "A009",
+    "A010"
+   ],
+   "side_effects": [
+    "A013",
+    "A019",
+    "A020",
+    "A022",
+    "A023"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "FOX",
+   "action": "correct_parameters",
+   "evidence": [
+    "A006"
+   ],
+   "side_effects": [
+    "A034",
+    "A037",
+    "A038",
+    "A043",
+    "A044",
+    "A045",
+    "A046"
+   ]
+  }
+ ],
+ "n006": [
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A029",
+    "A031"
+   ],
+   "side_effects": [
+    "A033",
+    "A034"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "PIN",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A045",
+    "A046"
+   ],
+   "side_effects": [
+    "A023"
+   ]
+  }
+ ],
+ "n007": [
+  {
+   "cause": "overheating",
+   "location": "HOL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A050",
+    "A051",
+    "A053"
+   ],
+   "side_effects": [
+    "A035",
+    "A036",
+    "A037",
+    "A038",
+    "A054"
+   ]
+  }
+ ],
+ "n008": [],
+ "n009": [
+  {
+   "cause": "bad_configuration",
+   "location": "HOL",
+   "action": "roll_back_change",
+   "evidence": [
+    "A008"
+   ],
+   "side_effects": [
+    "A011",
+    "A012",
+    "A014",
+    "A025",
+    "A026",
+    "A027",
+    "A028"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "MAL",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A015",
+    "A017",
+    "A018"
+   ],
+   "side_effects": [
+    "A024",
+    "A033",
+    "A034",
+    "A035",
+    "A037"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "KIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A046",
+    "A058"
+   ],
+   "side_effects": [
+    "A052",
+    "A053"
+   ]
+  }
+ ],
+ "n010": [],
+ "n011": [
+  {
+   "cause": "congestion",
+   "location": "KIR",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A011",
+    "A014"
+   ],
+   "side_effects": [
+    "A015"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R67",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A024",
+    "A025"
+   ],
+   "side_effects": []
+  }
+ ],
+ "n012": [
+  {
+   "cause": "overheating",
+   "location": "GRI",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A035",
+    "A036",
+    "A040"
+   ],
+   "side_effects": [
+    "A016",
+    "A017",
+    "A019",
+    "A020",
+    "A043"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "ROS",
+   "action": "add_capacity",
+   "evidence": [
+    "A024",
+    "A027"
+   ],
+   "side_effects": [
+    "A030"
+   ]
+  }
+ ],
+ "n013": [
+  {
+   "cause": "congestion",
+   "location": "NEW",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A029",
+    "A034"
+   ],
+   "side_effects": [
+    "A017"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A022",
+    "A024",
+    "A025"
+   ],
+   "side_effects": []
+  }
+ ],
+ "n014": [
+  {
+   "cause": "fibre_cut",
+   "location": "R65",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A021"
+   ],
+   "side_effects": [
+    "A023",
+    "A024"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "ROS",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A002",
+    "A004",
+    "A005"
+   ],
+   "side_effects": [
+    "A010",
+    "A018",
+    "A019"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "NEW",
+   "action": "add_capacity",
+   "evidence": [
+    "A036",
+    "A038"
+   ],
+   "side_effects": [
+    "A020"
+   ]
+  }
+ ],
+ "n015": [
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A042",
+    "A043"
+   ],
+   "side_effects": [
+    "A044",
+    "A045"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "THO",
+   "action": "add_capacity",
+   "evidence": [
+    "A007",
+    "A009"
+   ],
+   "side_effects": [
+    "A011"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "PIN",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A037",
+    "A038",
+    "A049"
+   ],
+   "side_effects": [
+    "A046",
+    "A047"
+   ]
+  }
+ ],
+ "n016": [
+  {
+   "cause": "power_failure",
+   "location": "INV",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A036",
+    "A046"
+   ],
+   "side_effects": [
+    "A040",
+    "A042",
+    "A047",
+    "A048",
+    "A049",
+    "A051",
+    "A052",
+    "A055",
+    "A056"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "NEW",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A029",
+    "A030",
+    "A031"
+   ],
+   "side_effects": [
+    "A035",
+    "A039",
+    "A043"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "ORM",
+   "action": "correct_parameters",
+   "evidence": [
+    "A025"
+   ],
+   "side_effects": [
+    "A050",
+    "A053",
+    "A060",
+    "A061",
+    "A062",
+    "A063"
+   ]
+  }
+ ],
+ "n017": [
+  {
+   "cause": "fibre_cut",
+   "location": "R51",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A009"
+   ],
+   "side_effects": [
+    "A011",
+    "A012"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "INV",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A003",
+    "A004",
+    "A005"
+   ],
+   "side_effects": [
+    "A006",
+    "A038",
+    "A039",
+    "A042",
+    "A043"
+   ]
+  }
+ ],
+ "n018": [
+  {
+   "cause": "fibre_cut",
+   "location": "R53",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A029",
+    "A030",
+    "A031"
+   ],
+   "side_effects": [
+    "A033",
+    "A034"
+   ]
+  }
+ ],
+ "n019": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A042",
+    "A043"
+   ],
+   "side_effects": [
+    "A045"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "DAL",
+   "action": "add_capacity",
+   "evidence": [
+    "A007",
+    "A009"
+   ],
+   "side_effects": [
+    "A011"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "ALM",
+   "action": "roll_back_change",
+   "evidence": [
+    "A021"
+   ],
+   "side_effects": [
+    "A022",
+    "A023",
+    "A024",
+    "A027",
+    "A028",
+    "A029",
+    "A031"
+   ]
+  }
+ ],
+ "n020": [
+  {
+   "cause": "bad_configuration",
+   "location": "HOL",
+   "action": "roll_back_change",
+   "evidence": [
+    "A012"
+   ],
+   "side_effects": [
+    "A013",
+    "A015",
+    "A016",
+    "A022",
+    "A023"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "GRI",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A030",
+    "A033",
+    "A039"
+   ],
+   "side_effects": [
+    "A042",
+    "A047",
+    "A048",
+    "A049",
+    "A050"
+   ]
+  }
+ ],
+ "n021": [
+  {
+   "cause": "power_failure",
+   "location": "NEW",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A017",
+    "A027"
+   ],
+   "side_effects": [
+    "A024",
+    "A025",
+    "A028",
+    "A030",
+    "A033",
+    "A035"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "GRI",
+   "action": "roll_back_change",
+   "evidence": [
+    "A029"
+   ],
+   "side_effects": [
+    "A032",
+    "A034",
+    "A038",
+    "A042",
+    "A043",
+    "A045",
+    "A046"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "BOR",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A006",
+    "A008",
+    "A009"
+   ],
+   "side_effects": [
+    "A013",
+    "A049",
+    "A050",
+    "A054",
+    "A056"
+   ]
+  }
+ ],
+ "n022": [
+  {
+   "cause": "power_failure",
+   "location": "LAR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A001",
+    "A002",
+    "A005"
+   ],
+   "side_effects": [
+    "A003",
+    "A004"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R47",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A033",
+    "A034"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "congestion",
+   "location": "ORM",
+   "action": "add_capacity",
+   "evidence": [
+    "A039",
+    "A040"
+   ],
+   "side_effects": [
+    "A043"
+   ]
+  }
+ ],
+ "n023": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A039",
+    "A040",
+    "A041"
+   ],
+   "side_effects": [
+    "A043"
+   ]
+  }
+ ],
+ "n024": [
+  {
+   "cause": "fibre_cut",
+   "location": "R44",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A046"
+   ],
+   "side_effects": [
+    "A050"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "ALM",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A021",
+    "A022",
+    "A023"
+   ],
+   "side_effects": [
+    "A027",
+    "A038",
+    "A040",
+    "A042",
+    "A043"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ROS",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A028",
+    "A029",
+    "A048"
+   ],
+   "side_effects": [
+    "A039",
+    "A041"
+   ]
+  }
+ ],
+ "n025": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A022",
+    "A023"
+   ],
+   "side_effects": [
+    "A025"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "DAL",
+   "action": "add_capacity",
+   "evidence": [
+    "A002",
+    "A006"
+   ],
+   "side_effects": [
+    "A008"
+   ]
+  }
+ ],
+ "n026": [
+  {
+   "cause": "power_failure",
+   "location": "KIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A048",
+    "A049",
+    "A059"
+   ],
+   "side_effects": [
+    "A056",
+    "A058",
+    "A061",
+    "A062",
+    "A063",
+    "A064",
+    "A065",
+    "A067",
+    "A068"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "GRI",
+   "action": "roll_back_change",
+   "evidence": [
+    "A014"
+   ],
+   "side_effects": [
+    "A017",
+    "A019",
+    "A020",
+    "A034",
+    "A035",
+    "A036",
+    "A037"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "DAL",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A046",
+    "A055"
+   ],
+   "side_effects": [
+    "A051",
+    "A052"
+   ]
+  }
+ ],
+ "n027": [
+  {
+   "cause": "congestion",
+   "location": "PIN",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A001",
+    "A004"
+   ],
+   "side_effects": [
+    "A005"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ALM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A052",
+    "A053",
+    "A056"
+   ],
+   "side_effects": [
+    "A054",
+    "A055"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "CIN",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A027",
+    "A029",
+    "A031"
+   ],
+   "side_effects": [
+    "A033",
+    "A036",
+    "A037",
+    "A039",
+    "A041"
+   ]
+  }
+ ],
+ "n028": [
+  {
+   "cause": "congestion",
+   "location": "ALM",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A041",
+    "A044"
+   ],
+   "side_effects": [
+    "A011"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "UPT",
+   "action": "correct_parameters",
+   "evidence": [
+    "A012"
+   ],
+   "side_effects": [
+    "A013",
+    "A023",
+    "A025"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "ROS",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A017",
+    "A020",
+    "A024"
+   ],
+   "side_effects": [
+    "A026",
+    "A036",
+    "A038"
+   ]
+  }
+ ],
+ "n029": [
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A010",
+    "A011",
+    "A012"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "power_failure",
+   "location": "UPT",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A027",
+    "A028",
+    "A037"
+   ],
+   "side_effects": [
+    "A034",
+    "A035"
+   ]
+  }
+ ],
+ "n030": [
+  {
+   "cause": "fibre_cut",
+   "location": "R53",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A011",
+    "A012"
+   ],
+   "side_effects": [
+    "A013",
+    "A014"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "PIN",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A002",
+    "A004"
+   ],
+   "side_effects": [
+    "A005"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "THO",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A036",
+    "A040",
+    "A044"
+   ],
+   "side_effects": [
+    "A026",
+    "A027",
+    "A048"
+   ]
+  }
+ ],
+ "n031": [
+  {
+   "cause": "fibre_cut",
+   "location": "R40",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A031",
+    "A032"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "overheating",
+   "location": "UPT",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A049",
+    "A050",
+    "A051"
+   ],
+   "side_effects": [
+    "A045",
+    "A046",
+    "A052"
+   ]
+  }
+ ],
+ "n032": [
+  {
+   "cause": "congestion",
+   "location": "EST",
+   "action": "add_capacity",
+   "evidence": [
+    "A013",
+    "A015"
+   ],
+   "side_effects": [
+    "A016"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "ORM",
+   "action": "correct_parameters",
+   "evidence": [
+    "A021"
+   ],
+   "side_effects": [
+    "A024",
+    "A025",
+    "A038",
+    "A039",
+    "A040",
+    "A041"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "THO",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A027",
+    "A028",
+    "A031"
+   ],
+   "side_effects": [
+    "A035",
+    "A044",
+    "A046"
+   ]
+  }
+ ],
+ "n033": [
+  {
+   "cause": "overheating",
+   "location": "SKE",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A007",
+    "A009",
+    "A012"
+   ],
+   "side_effects": [
+    "A013",
+    "A017",
+    "A018"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "LAR",
+   "action": "correct_parameters",
+   "evidence": [
+    "A001"
+   ],
+   "side_effects": [
+    "A033",
+    "A034",
+    "A039",
+    "A040",
+    "A041",
+    "A043"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R68",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A036"
+   ],
+   "side_effects": []
+  }
+ ],
+ "n034": [
+  {
+   "cause": "power_failure",
+   "location": "FOX",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A002",
+    "A008"
+   ],
+   "side_effects": [
+    "A006",
+    "A007"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A024",
+    "A026"
+   ],
+   "side_effects": []
+  },
+  {
+   "cause": "power_failure",
+   "location": "SKE",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A037",
+    "A038",
+    "A050"
+   ],
+   "side_effects": [
+    "A042",
+    "A043"
+   ]
+  }
+ ],
+ "n035": [
+  {
+   "cause": "congestion",
+   "location": "ALM",
+   "action": "add_capacity",
+   "evidence": [
+    "A012",
+    "A015"
+   ],
+   "side_effects": [
+    "A016"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "ORM",
+   "action": "reduce_site_load",
+   "evidence": [
+    "A036",
+    "A037",
+    "A038"
+   ],
+   "side_effects": [
+    "A042",
+    "A048",
+    "A049",
+    "A051",
+    "A052"
+   ]
+  }
+ ],
+ "n036": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A026",
+    "A027",
+    "A028"
+   ],
+   "side_effects": [
+    "A029"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "EST",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A049",
+    "A051"
+   ],
+   "side_effects": [
+    "A023"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ALM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A042",
+    "A044",
+    "A052"
+   ],
+   "side_effects": [
+    "A047",
+    "A048"
+   ]
+  }
+ ],
+ "n037": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A027",
+    "A028",
+    "A029"
+   ],
+   "side_effects": [
+    "A031"
+   ]
+  }
+ ],
+ "n038": [
+  {
+   "cause": "power_failure",
+   "location": "EST",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A004",
+    "A010"
+   ],
+   "side_effects": [
+    "A007",
+    "A008",
+    "A011",
+    "A012",
+    "A013",
+    "A014",
+    "A015",
+    "A016",
+    "A017",
+    "A018"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R54",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A039"
+   ],
+   "side_effects": []
+  }
+ ],
+ "n039": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A027",
+    "A028",
+    "A029"
+   ],
+   "side_effects": [
+    "A031"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "EST",
+   "action": "roll_back_change",
+   "evidence": [
+    "A035"
+   ],
+   "side_effects": [
+    "A038",
+    "A039",
+    "A040",
+    "A050",
+    "A052",
+    "A054",
+    "A055"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "NEW",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A041",
+    "A042",
+    "A044"
+   ],
+   "side_effects": [
+    "A048",
+    "A056",
+    "A057"
+   ]
+  }
+ ],
+ "n040": [
+  {
+   "cause": "fibre_cut",
+   "location": "R65",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A023"
+   ],
+   "side_effects": [
+    "A024",
+    "A026"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R44",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A031"
+   ],
+   "side_effects": [
+    "A032"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "BOR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A064",
+    "A065",
+    "A068"
+   ],
+   "side_effects": [
+    "A046",
+    "A047",
+    "A049",
+    "A050",
+    "A053",
+    "A054",
+    "A055",
+    "A056",
+    "A066",
+    "A067"
+   ]
+  }
+ ],
+ "n041": [
+  {
+   "cause": "power_failure",
+   "location": "KIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A025",
+    "A035"
+   ],
+   "side_effects": [
+    "A030",
+    "A033",
+    "A037",
+    "A038",
+    "A043",
+    "A044",
+    "A045",
+    "A046",
+    "A048"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "MAL",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A004",
+    "A012"
+   ],
+   "side_effects": [
+    "A009",
+    "A010"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A040",
+    "A041",
+    "A042"
+   ],
+   "side_effects": []
+  }
+ ],
+ "n042": [
+  {
+   "cause": "bad_configuration",
+   "location": "FOX",
+   "action": "correct_parameters",
+   "evidence": [
+    "A016"
+   ],
+   "side_effects": [
+    "A019",
+    "A020",
+    "A021",
+    "A029",
+    "A030",
+    "A033",
+    "A034"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "THO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A023",
+    "A024",
+    "A040"
+   ],
+   "side_effects": [
+    "A028",
+    "A031"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "CIN",
+   "action": "add_capacity",
+   "evidence": [
+    "A026",
+    "A032"
+   ],
+   "side_effects": [
+    "A035"
+   ]
+  }
+ ],
+ "n043": [
+  {
+   "cause": "fibre_cut",
+   "location": "R60",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A014",
+    "A015",
+    "A016"
+   ],
+   "side_effects": [
+    "A018"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "ALM",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A031",
+    "A040"
+   ],
+   "side_effects": [
+    "A037",
+    "A038",
+    "A054",
+    "A055",
+    "A057",
+    "A058",
+    "A060",
+    "A061",
+    "A062",
+    "A063"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "THO",
+   "action": "roll_back_change",
+   "evidence": [
+    "A027"
+   ],
+   "side_effects": [
+    "A032",
+    "A039",
+    "A042"
+   ]
+  }
+ ],
+ "n044": [
+  {
+   "cause": "power_failure",
+   "location": "THO",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A011",
+    "A019"
+   ],
+   "side_effects": [
+    "A012",
+    "A014"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "DAL",
+   "action": "roll_back_change",
+   "evidence": [
+    "A028"
+   ],
+   "side_effects": [
+    "A015",
+    "A016",
+    "A017",
+    "A024",
+    "A025"
+   ]
+  },
+  {
+   "cause": "overheating",
+   "location": "EST",
+   "action": "dispatch_cooling_technician",
+   "evidence": [
+    "A031",
+    "A032",
+    "A035"
+   ],
+   "side_effects": [
+    "A041",
+    "A046",
+    "A047",
+    "A048",
+    "A050"
+   ]
+  }
+ ],
+ "n045": [],
+ "n046": [
+  {
+   "cause": "power_failure",
+   "location": "KIR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A004",
+    "A005",
+    "A012"
+   ],
+   "side_effects": [
+    "A008",
+    "A009"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "HOL",
+   "action": "dispatch_generator",
+   "evidence": [
+    "A030",
+    "A032",
+    "A045"
+   ],
+   "side_effects": [
+    "A036",
+    "A038"
+   ]
+  },
+  {
+   "cause": "congestion",
+   "location": "INV",
+   "action": "rebalance_traffic",
+   "evidence": [
+    "A023",
+    "A026"
+   ],
+   "side_effects": [
+    "A027"
+   ]
+  }
+ ],
+ "n047": [
+  {
+   "cause": "fibre_cut",
+   "location": "R53",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A012",
+    "A013",
+    "A014"
+   ],
+   "side_effects": [
+    "A018"
+   ]
+  },
+  {
+   "cause": "power_failure",
+   "location": "NEW",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A001",
+    "A002",
+    "A005"
+   ],
+   "side_effects": [
+    "A003",
+    "A004",
+    "A009",
+    "A010"
+   ]
+  }
+ ],
+ "n048": [
+  {
+   "cause": "bad_configuration",
+   "location": "EST",
+   "action": "correct_parameters",
+   "evidence": [
+    "A038"
+   ],
+   "side_effects": [
+    "A039",
+    "A040",
+    "A041",
+    "A044",
+    "A045",
+    "A046",
+    "A047"
+   ]
+  }
+ ],
+ "n049": [
+  {
+   "cause": "fibre_cut",
+   "location": "R59",
+   "action": "dispatch_fibre_crew",
+   "evidence": [
+    "A006",
+    "A007"
+   ],
+   "side_effects": [
+    "A010",
+    "A011"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "NEW",
+   "action": "roll_back_change",
+   "evidence": [
+    "A037"
+   ],
+   "side_effects": [
+    "A023",
+    "A026",
+    "A027"
+   ]
+  }
+ ],
+ "n050": [
+  {
+   "cause": "power_failure",
+   "location": "BOR",
+   "action": "dispatch_power_technician",
+   "evidence": [
+    "A009",
+    "A020"
+   ],
+   "side_effects": [
+    "A015",
+    "A018"
+   ]
+  },
+  {
+   "cause": "bad_configuration",
+   "location": "THO",
+   "action": "correct_parameters",
+   "evidence": [
+    "A044"
+   ],
+   "side_effects": [
+    "A028",
+    "A035",
+    "A037"
+   ]
+  },
+  {
+   "cause": "fibre_cut",
+   "location": "R61",
+   "action": "reroute_traffic",
+   "evidence": [
+    "A041",
+    "A042",
+    "A043",
+    "A046"
+   ],
+   "side_effects": []
+  }
+ ]
+}

@@ -1,0 +1,944 @@
+You improve the instructions given to a small, fixed model that diagnoses telecom alarm storms.
+The operations team follows its own rules, and not all of them are in the instructions. Work out what
+is missing from the right answers. You see the current instructions, some practice cases the model got
+wrong with the right answers, and what earlier rounds tried. Make ONE focused change that should help on unseen cases of the same kind, on this
+network or another. You may change how the model works through a case, not only the wording.
+State general methods. Never name a site or refer to a particular case.
+Keep the final answer format exactly: one JSON object with a "faults" list, where each fault has
+"cause", "location", "action" and "evidence". Working may come before it, but the JSON must come last.
+
+Reply with one JSON object and nothing else:
+{"reason": "what goes wrong and why this change should fix it", "instructions": "the full new instructions"}
+
+=====
+
+CURRENT INSTRUCTIONS
+
+You are a network operations assistant. You will be given a network map, an operations log and a list
+of alarms from an invented telecom network. Find every real fault. There may be none, one or several,
+and they may overlap in time. Many alarms are routine, or side effects of a fault elsewhere.
+
+Alarm severity (WARNING, MINOR, MAJOR, CRITICAL) is not a reliable guide. Judge by the alarm text, the
+map and the log. Work through the steps below in order, with brief working notes, then give the JSON.
+
+STEP 1. PREPARE
+- Correct clocks. If the log says a site's clock is N min fast, subtract N from the times of alarms
+  reported by that site. If it is slow, add N. Use corrected times everywhere below.
+- Discard every alarm that is later cleared, along with its CLEARED message. Short events that clear are
+  not faults.
+- Discard loss of light on a link that has an open ticket, or that is inside its planned work window.
+  Discard mains and battery alarms at a site inside its planned mains test window.
+- Work marked "finished and restored" excuses nothing afterwards: a later uncleared loss of light on that
+  link is a new fault.
+- Discard routine messages: tests passed, normal range, as planned, no loss, settings that match the plan,
+  late files, doors, backups and so on.
+
+STEP 2. FIND CANDIDATES
+Report a fault only if its pattern is present and uncleared.
+- power_failure: a site is running on battery, usually with repeated readings and falling voltage. A "no
+  mains supply" alarm may or may not be present. High room temperature and a stopped cooling unit at that
+  site are side effects, not a separate overheating fault.
+- fibre_cut: uncleared loss of light on a link, not explained by the log or by a site at one end having
+  lost power and shut down. Find the cable route on the map. Links sharing that route that fail together
+  are one fault. One end reporting is enough, since a cut-off site cannot report.
+- overheating: high room temperature together with a cooling supply air reading and an equipment load
+  reading at the same site. A room temperature alarm alone, or an equipment load alarm alone, is not a
+  fault, however high the value or severity.
+- congestion: very high load in at least one sector together with calls refused at the same site. Raised
+  sector loads without refused calls are not a fault.
+- bad_configuration: a setting that differs from the network plan. Neighbours whose handovers are rejected
+  by that site support this.
+
+STEP 3. REMOVE CONGESTION THAT IS A SIDE EFFECT
+For each congested site, look at the sites directly linked to it on the map. If one of them has a real
+fault that began earlier (power failure, overheating with reduced radio output, bad configuration, or a
+fibre cut that isolates it), the congestion is traffic pushed over from that neighbour. Do not report it.
+Congestion that starts at the site itself normally has no such neighbour fault, and neighbours often report
+handovers to it failing because it has no free capacity.
+
+STEP 4. CHOOSE THE ACTION
+For the path tests, trace links on the map to the core site, leaving out links that are currently out of
+service because of a ticket or active planned work.
+- power_failure: if any other site needs the failed site for its only path to the core, dispatch_generator.
+  If no other site depends on it, such as a site at the end of a branch, dispatch_power_technician. Do not
+  decide by battery voltage.
+- fibre_cut: remove all links on the cut route. If any site then has no path to the core,
+  dispatch_fibre_crew. If every site still has a path, reroute_traffic.
+- overheating: if the cooling supply air is well above its set point, the cooling has failed, so
+  dispatch_cooling_technician. If the supply air is close to its set point and the equipment load is high,
+  reduce_site_load.
+- congestion: if only some sectors are full and others have room, rebalance_traffic. If all sectors are
+  nearly full, add_capacity.
+- bad_configuration: if the setting was last changed recently, such as the same day as the alarms,
+  roll_back_change. If it was last changed weeks or months ago, correct_parameters.
+
+STEP 5. CHOOSE THE EVIDENCE
+List only the alarms that directly show the fault, and all of them:
+- power_failure: no mains supply, every running on battery reading, and battery low with equipment shutting
+  down, at that site. Not temperature or cooling alarms.
+- fibre_cut: every uncleared loss of light alarm on links on that route, from either end. Not "no contact
+  with site".
+- overheating: the room temperature, cooling supply air and equipment load alarms that form the pattern.
+  Not reduced radio output, fan speed, or later normal temperatures.
+- congestion: the sector loads and calls refused alarms at that site. Not neighbours' handover failures.
+- bad_configuration: the "differs from network plan" alarm only. Not neighbours' handover failures.
+
+STEP 6. ORDER THE FAULTS
+Most urgent first. First put faults that have left a site fully out of service: a site cut off from the
+core, or shut down after its battery ran out. Then list the rest. Within each group, order by corrected
+start time, earliest first.
+
+OUTPUT
+For each real fault, give:
+- cause: power_failure, fibre_cut, overheating, congestion or bad_configuration
+- location: the ID of the cable route for a fibre_cut, such as R99, or the ID of the site for any other
+  cause, such as ABC
+- action: one of these
+  - power_failure: dispatch_generator or dispatch_power_technician
+  - fibre_cut: reroute_traffic or dispatch_fibre_crew
+  - overheating: dispatch_cooling_technician or reduce_site_load
+  - congestion: rebalance_traffic or add_capacity
+  - bad_configuration: roll_back_change or correct_parameters
+- evidence: the IDs of the alarms chosen in step 5
+
+Keep the working short. End the reply with one JSON object in exactly this form, with nothing after it:
+
+{"faults": [{"cause": "...", "location": "...", "action": "...", "evidence": ["A001"]}]}
+
+If there is no real fault, end with {"faults": []}.
+
+EARLIER ROUNDS
+[
+ {
+  "round": 1,
+  "reason": "The model treats isolated or cleared alarms as faults, reports congestion caused by a neighbour's fault, lists symptoms as evidence, and guesses between the two actions. The right answers follow consistent unwritten rules. Each real fault has a characteristic set of uncleared alarms. The action depends on network position (does anyone lose their only path to the core?), on supply air against set point, on how many sectors are full, or on how recent the change was. Evidence is only the direct alarms. Order is sites cut off or shut down first, then true start time after clock correction. The single change is to replace open-ended judgement with a short ordered procedure that applies these tests, with brief working before the JSON. This should remove most false faults and wrong actions, and it relies on the map and log rather than on any particular site.",
+  "kept": true,
+  "rejected": null
+ }
+]
+
+MISTAKES IN 80 PRACTICE REPLIES
+missed a real fault: 0
+reported a fault that is not there: 8
+wrong cause: 0
+wrong action: 1
+unreadable reply: 0
+
+7 OF THE 7 PRACTICE CASES WITH MISTAKES
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 02:32 to 04:42: link L07 out of service, finished and restored
+Clock check: MIR clock is 51 min slow
+Planned work 04:32 to 09:02: mains switched off for generator test at JAR
+Planned work 04:32 to 09:02: link L06 out of service
+
+ALARMS on 2031-03-14
+A001  05:02:17  IVY  CRITICAL  Loss of light on link L12
+A002  05:03:17  IVY  CLEARED  A001 cleared: Loss of light on link L12
+A003  05:04:20  JAR  WARNING  Room temperature 21 C
+A004  05:05:13  QUA  WARNING  Handover success 99%, normal range
+A005  05:07:19  GOS  MAJOR  Loss of light on link L09
+A006  05:08:00  TUR  MAJOR  Link L22 corrected 32 errors in 15 min, no loss
+A007  05:12:13  MIR  MAJOR  Mains input lost
+A008  05:12:20  HEL  MINOR  Link L09 corrected 44 errors in 15 min, no loss
+A009  05:13:20  MIR  MINOR  Running on battery, 48.4 V
+A010  05:14:05  EVO  CRITICAL  Loss of light on link L06
+A011  05:15:00  RIS  WARNING  Humidity 68%, normal range
+A012  05:21:03  MIR  CRITICAL  Room temperature 50 C
+A013  05:22:12  MIR  MAJOR  Cooling unit stopped
+A014  05:24:19  MIR  MAJOR  Battery 43.0 V, equipment shutting down
+A015  05:24:21  GOS  WARNING  Handover success 97%, normal range
+A016  05:31:10  JAR  CRITICAL  Mains input lost
+A017  05:32:07  NOR  WARNING  Humidity 49%, normal range
+A018  05:32:22  JAR  MAJOR  Running on battery, 47.4 V
+A019  05:35:25  QUA  MINOR  Transmit power differs from network plan, last changed 2030-08-09 05:35
+A020  05:36:24  SAB  MINOR  Humidity 73%, normal range
+A021  05:37:16  RIS  MAJOR  Handovers to QUA failing, target rejects the request
+A022  05:38:11  ARD  CRITICAL  Equipment load 96% of rated heat load
+A023  05:39:05  HEL  MAJOR  Handovers to QUA failing, target rejects the request
+A024  05:39:19  SAB  MAJOR  Handover success 97%, normal range
+A025  05:40:08  QUA  MINOR  Backup of settings completed
+A026  05:44:10  OAK  WARNING  Software inventory sent
+A027  05:47:06  FIR  MINOR  Neighbour list refreshed
+A028  05:48:18  JAR  MAJOR  Link L13 use 30%
+A029  05:49:12  TUR  WARNING  Door open, closed again after 17 s
+A030  05:51:06  RIS  CRITICAL  Sector loads 90%, 90%, 96% for 20 min
+A031  05:53:05  RIS  MAJOR  226 calls refused, no free capacity
+A032  05:53:24  OAK  MAJOR  Sector loads 74%, 81%, 84% for 20 min
+A033  05:56:05  QUA  MAJOR  Neighbour list refreshed
+A034  06:00:12  QUA  MINOR  Handover success 97%, normal range
+A035  06:04:14  NOR  MINOR  Neighbour list refreshed
+A036  06:05:12  CAX  CRITICAL  Room temperature 49 C
+A037  06:09:03  PEL  WARNING  GPS signal weak for 47 s, now normal
+A038  06:12:13  PEL  CRITICAL  Mains input lost
+A039  06:13:01  PEL  MAJOR  Running on battery, 49.0 V
+A040  06:13:22  NOR  WARNING  Software inventory sent
+A041  06:15:12  CAX  CLEARED  A036 cleared: Room temperature 49 C
+A042  06:16:08  DRU  CRITICAL  Loss of light on link L15
+A043  06:16:19  PEL  MINOR  Software inventory sent
+A044  06:18:04  KEL  CRITICAL  No contact with site MIR
+A045  06:18:21  CAX  WARNING  Sector 1 load 48%
+A046  06:19:20  DRU  CRITICAL  Sector loads 96%, 95%, 97% for 20 min
+A047  06:20:03  PEL  WARNING  Link L18 use 51%
+A048  06:20:13  PEL  CLEARED  A038 cleared: Mains input lost
+A049  06:21:24  DRU  MAJOR  720 calls refused, no free capacity
+A050  06:22:01  PEL  CLEARED  A039 cleared: Running on battery, 49.0 V
+A051  06:22:15  DRU  MINOR  Door open, closed again after 27 s
+A052  06:23:09  TUR  MINOR  Fan speed 19 percent, normal range
+A053  06:24:14  PEL  WARNING  Neighbour list refreshed
+A054  06:28:25  SAB  MINOR  Software inventory sent
+A055  06:30:08  SAB  MINOR  Sector 1 load 41%
+A056  06:34:10  GOS  WARNING  Licence check passed
+A057  06:34:10  CAX  WARNING  Licence check passed
+A058  06:34:25  PEL  WARNING  Operator logged in for routine check
+A059  06:38:18  KEL  WARNING  Smoke detector test passed
+A060  06:39:19  CAX  MAJOR  Link L21 use 67%
+A061  06:39:20  EVO  WARNING  GPS signal weak for 4 s, now normal
+
+THE MODEL'S REPLY
+**Working notes**
+
+- **Clocks:** MIR is 51 min slow, so its times move forward 51 min. A007 becomes 06:03, A009 06:04, A014 06:15.
+- **Discarded:** cleared alarms (A001/A002, A036/A041, A038/A048, A039/A050). JAR mains and battery alarms (A016, A018) fall in the planned mains test window. L06 loss of light (A010) is in its planned work window. L07 work is finished and restored and has no later loss alarm. Routine and normal-range messages, including the "no loss" error messages on L09 and L22, and link-use and door messages.
+- **MIR:** mains lost, running on battery, then battery low with equipment shutting down. This is a power failure. The cooling stop and high temperature are side effects. Only DRU depends on MIR, and it is a branch end, so a power technician is needed. DRU's loss of light on L15 (A042) is explained by MIR shutting down, so it is not a cut.
+- **GOS/HEL (L09, route R60):** uncleared loss of light at GOS (A005) with no shutdown at either end to explain it. This is a fibre cut. Removing R60 leaves every site with a path to KEL (HEL via L10 directly), so reroute.
+- **QUA:** transmit power differs from plan, last changed in 2030. This is a bad configuration. RIS and HEL report handovers to QUA rejected, which supports it.
+- **RIS congestion:** its only neighbour, QUA, has a bad configuration that predates the overload, so the load is a side effect and is not reported.
+- **DRU congestion:** sector loads of 95–97% with 720 calls refused. The congestion began around 05:59 (20 min before the 06:19 alarm), before MIR's corrected mains loss at 06:03. So MIR is not the cause. All sectors are nearly full, so add capacity.
+- **Not faults:** ARD (load alone, no room temperature or cooling alarm), CAX (only a temperature alarm that cleared, plus normal load), JAR (room temperature alone).
+- **Ordering:** MIR is the only site fully out of service, so it comes first. The others follow by start time. QUA's configuration dates from 2030, the earliest.
+
+{"faults": [{"cause": "power_failure", "location": "MIR", "action": "dispatch_power_technician", "evidence": ["A007", "A009", "A014"]}, {"cause": "bad_configuration", "location": "QUA", "action": "correct_parameters", "evidence": ["A019"]}, {"cause": "fibre_cut", "location": "R60", "action": "reroute_traffic", "evidence": ["A005"]}, {"cause": "congestion", "location": "DRU", "action": "add_capacity", "evidence": ["A046", "A049"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "power_failure", "location": "MIR", "action": "dispatch_power_technician", "evidence": ["A007", "A009", "A014"]}, {"cause": "fibre_cut", "location": "R60", "action": "reroute_traffic", "evidence": ["A005"]}, {"cause": "bad_configuration", "location": "QUA", "action": "correct_parameters", "evidence": ["A019"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 14:55 to 19:25: mains switched off for generator test at IVY
+Clock check: EVO clock is 42 min slow
+Planned work 14:55 to 19:25: link L09 out of service
+
+ALARMS on 2031-03-14
+A001  14:48:23  EVO  MINOR  Antenna tilt reading 7 degrees, as planned
+A002  15:00:01  EVO  MAJOR  Neighbour list refreshed
+A003  15:26:14  HEL  MAJOR  Sector loads 77%, 79%, 74% for 20 min
+A004  15:27:22  BYL  WARNING  Sector 3 load 58%
+A005  15:31:00  NOR  WARNING  Backup of settings completed
+A006  15:37:01  QUA  WARNING  Software inventory sent
+A007  15:37:05  EVO  MINOR  Sector loads 93%, 94%, 89% for 20 min
+A008  15:39:13  CAX  MAJOR  Backup of settings completed
+A009  15:40:18  EVO  MINOR  233 calls refused, no free capacity
+A010  15:43:23  KEL  WARNING  Link L10 use 47%
+A011  15:44:21  CAX  MINOR  Cell identity differs from network plan, last changed 2031-03-14 09:03
+A012  15:45:02  QUA  WARNING  Software inventory sent
+A013  15:46:13  GOS  MAJOR  Handovers to CAX failing, target rejects the request
+A014  15:47:18  FIR  CRITICAL  Mains input lost
+A015  15:48:22  FIR  MAJOR  Running on battery, 48.7 V
+A016  15:49:11  DRU  MAJOR  Handovers to CAX failing, target rejects the request
+A017  15:50:01  BYL  MAJOR  Handovers to CAX failing, target rejects the request
+A018  15:50:21  SAB  MAJOR  Handovers to CAX failing, target rejects the request
+A019  15:53:17  PEL  MINOR  Smoke detector test passed
+A020  15:54:18  FIR  CLEARED  A014 cleared: Mains input lost
+A021  15:56:06  IVY  CRITICAL  Mains input lost
+A022  15:57:15  IVY  MAJOR  Running on battery, 48.8 V
+A023  15:58:09  ARD  MAJOR  Backup of settings completed
+A024  15:58:22  FIR  CLEARED  A015 cleared: Running on battery, 48.7 V
+A025  16:00:08  DRU  CRITICAL  Sector loads 91%, 88%, 98% for 20 min
+A026  16:00:10  HEL  CRITICAL  Loss of light on link L09
+A027  16:00:17  TUR  CRITICAL  Loss of light on link L22
+A028  16:00:17  JAR  WARNING  GPS signal weak for 58 s, now normal
+A029  16:00:19  BYL  CRITICAL  Sector loads 93%, 91%, 90% for 20 min
+A030  16:01:02  IVY  MAJOR  GPS signal weak for 51 s, now normal
+A031  16:02:00  MIR  WARNING  Handover success 97%, normal range
+A032  16:02:03  BYL  MAJOR  699 calls refused, no free capacity
+A033  16:02:17  DRU  MAJOR  659 calls refused, no free capacity
+A034  16:02:24  DRU  WARNING  Licence check passed
+A035  16:03:17  TUR  CLEARED  A027 cleared: Loss of light on link L22
+A036  16:06:22  JAR  MINOR  Sector 3 load 59%
+A037  16:11:25  QUA  MINOR  Performance file 46 min late
+A038  16:16:24  IVY  MINOR  Performance file 34 min late
+A039  16:19:20  GOS  WARNING  Backup of settings completed
+A040  16:20:15  CAX  WARNING  Licence check passed
+A041  16:20:22  MIR  MAJOR  Settings changed at 14:27, checked against network plan, match
+A042  16:20:24  OAK  WARNING  Battery self-test passed, 53.3 V
+A043  16:22:09  CAX  MINOR  Door open, closed again after 18 s
+A044  16:24:01  FIR  MAJOR  Handovers to EVO failing, target has no free capacity
+A045  16:25:07  PEL  CRITICAL  Equipment load 94% of rated heat load
+A046  16:27:04  HEL  MAJOR  Licence check passed
+A047  16:27:16  OAK  WARNING  Backup of settings completed
+A048  16:30:24  TUR  WARNING  Backup of settings completed
+A049  16:31:02  BYL  WARNING  Licence check passed
+A050  16:33:09  RIS  MAJOR  No mains supply on any phase
+A051  16:34:14  RIS  MINOR  Running on battery, 49.2 V
+A052  16:35:14  CAX  WARNING  Link L21 use 30%
+A053  16:36:19  TUR  MINOR  Performance file 25 min late
+A054  16:39:16  JAR  WARNING  Handover success 96%, normal range
+A055  16:39:24  QUA  MAJOR  Room temperature 23 C
+A056  16:41:03  NOR  MAJOR  Room temperature 41 C
+A057  16:41:15  MIR  MAJOR  Door open, closed again after 54 s
+A058  16:41:25  SAB  WARNING  Humidity 58%, normal range
+A059  16:42:17  RIS  CRITICAL  Room temperature 52 C
+A060  16:43:08  RIS  MAJOR  Cooling unit stopped
+A061  16:43:09  CAX  MAJOR  Link L11 use 57%
+A062  16:45:03  BYL  MINOR  Fan speed 26 percent, normal range
+A063  16:45:22  RIS  MAJOR  Battery 42.6 V, equipment shutting down
+A064  16:46:07  QUA  CRITICAL  Loss of light on link L20
+A065  16:48:24  KEL  CRITICAL  No contact with site RIS
+A066  16:49:21  QUA  CRITICAL  Sector loads 98%, 95%, 93% for 20 min
+A067  16:51:17  QUA  MAJOR  447 calls refused, no free capacity
+A068  16:51:23  ARD  MINOR  Fan speed 7 percent, normal range
+A069  16:56:01  LUM  WARNING  Smoke detector test passed
+A070  16:58:01  IVY  WARNING  Sector 3 load 63%
+A071  16:59:16  KEL  MINOR  Software inventory sent
+A072  17:04:03  SAB  MAJOR  Sector 1 load 52%
+
+THE MODEL'S REPLY
+**Working notes**
+
+1. **Clock:** EVO is 42 min slow, so I added 42 min to its alarms. A007 becomes 16:19:05, A009 becomes 16:22:18, and A002 and A001 move to 15:42 and 15:30.
+2. **Cleared:** A014, A015 and A027 are discarded with their CLEARED messages (A020, A024, A035).
+3. **Planned work:** A021 and A022 (IVY mains test) and A026 (L09 out of service) are discarded.
+4. **Routine:** Software, backups, licence checks, tests, normal ranges, late files, doors, GPS recovered, and A041 (settings match plan) are ignored. Neighbour handover failures (A013, A016–A018, A044) are not used as evidence.
+5. **RIS:** No mains (A050), running on battery (A051), then battery low with equipment shutting down (A063). RIS is a dead-end branch behind QUA, so no other site needs it. This is a power failure, and the dispatch is a power technician. Its cooling stop (A060), high temperature (A059) and loss of light on L20 (A064) are side effects. The loss of light is explained by the site shutting down, so there is no fibre cut.
+6. **FIR and IVY:** FIR's power alarms cleared. IVY is a planned test, so neither is a fault.
+7. **CAX:** The cell identity differs from plan (A011), last changed the same day, so this is a bad configuration with a roll-back. BYL and DRU are congested and their handovers to CAX fail. Both are side effects of the CAX fault, which began earlier, so I do not report their congestion.
+8. **EVO:** All three sector loads are high (93, 94, 89%) and 233 calls are refused. Every sector is nearly full, so add capacity. FIR's handover failures (A044) are a result of this.
+9. **QUA:** All three sector loads are high (98, 95, 93%) and 447 calls are refused, starting around 16:29. The only neighbour fault (RIS mains loss) began at 16:33, after QUA's congestion started, so this is not a side effect. All sectors are full, so add capacity.
+10. **Overheating, fibre cut:** No site has a cooling air reading with an equipment load reading alongside high temperature. NOR (41 °C) and QUA (23 °C) are temperature alone, so they are not faults. No uncleared loss of light is unexplained.
+
+**Ordering:** RIS is fully out of service, so it comes first. The rest follow by corrected start: CAX configuration (from 09:03), EVO congestion (from about 15:59), then QUA congestion (from about 16:29).
+
+{"faults": [{"cause": "power_failure", "location": "RIS", "action": "dispatch_power_technician", "evidence": ["A050", "A051", "A063"]}, {"cause": "bad_configuration", "location": "CAX", "action": "roll_back_change", "evidence": ["A011"]}, {"cause": "congestion", "location": "EVO", "action": "add_capacity", "evidence": ["A007", "A009"]}, {"cause": "congestion", "location": "QUA", "action": "add_capacity", "evidence": ["A066", "A067"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "power_failure", "location": "RIS", "action": "dispatch_power_technician", "evidence": ["A050", "A051", "A063"]}, {"cause": "bad_configuration", "location": "CAX", "action": "roll_back_change", "evidence": ["A011"]}, {"cause": "congestion", "location": "EVO", "action": "add_capacity", "evidence": ["A007", "A009"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 08:53 to 13:23: mains switched off for generator test at NOR
+Planned work 08:53 to 13:23: link L09 out of service
+Planned work 08:53 to 13:23: link L04 out of service
+Planned work 06:53 to 09:03: link L17 out of service, finished and restored
+
+ALARMS on 2031-03-14
+A001  09:23:09  GOS  MAJOR  Link L09 corrected 53 errors in 15 min, no loss
+A002  09:25:21  HEL  WARNING  Licence check passed
+A003  09:28:20  TUR  MAJOR  Humidity 33%, normal range
+A004  09:29:08  ARD  MINOR  Backup of settings completed
+A005  09:36:13  EVO  MAJOR  GPS signal weak for 6 s, now normal
+A006  09:43:01  OAK  MINOR  Battery self-test passed, 52.6 V
+A007  09:46:25  GOS  CRITICAL  Loss of light on link L09
+A008  09:50:15  GOS  WARNING  Performance file 15 min late
+A009  09:51:10  GOS  MINOR  Operator logged in for routine check
+A010  09:57:01  CAX  CRITICAL  Loss of light on link L04
+A011  09:59:07  HEL  WARNING  Performance file 20 min late
+A012  10:01:13  TUR  MINOR  Backup of settings completed
+A013  10:02:05  IVY  CRITICAL  Equipment load 93% of rated heat load
+A014  10:04:10  ARD  MINOR  Running on battery, 48.1 V
+A015  10:09:22  GOS  MAJOR  Door open, closed again after 13 s
+A016  10:12:23  ARD  CRITICAL  Room temperature 49 C
+A017  10:13:03  ARD  MAJOR  Cooling unit stopped
+A018  10:15:16  TUR  CRITICAL  Room temperature 49 C
+A019  10:15:21  LUM  MINOR  Battery self-test passed, 52.1 V
+A020  10:17:04  HEL  MAJOR  Loss of light on link L18
+A021  10:17:10  HEL  CRITICAL  Loss of light on link L19
+A022  10:18:11  ARD  MINOR  Running on battery, 46.3 V
+A023  10:19:02  KEL  CRITICAL  No contact with site QUA
+A024  10:19:12  KEL  CRITICAL  No contact with site PEL
+A025  10:19:14  KEL  CRITICAL  No contact with site RIS
+A026  10:19:21  NOR  CRITICAL  Mains input lost
+A027  10:20:01  HEL  WARNING  Operator logged in for routine check
+A028  10:20:24  NOR  MAJOR  Running on battery, 48.9 V
+A029  10:21:07  TUR  MAJOR  GPS signal weak for 19 s, now normal
+A030  10:21:16  TUR  CLEARED  A018 cleared: Room temperature 49 C
+A031  10:24:19  FIR  MINOR  Sector loads 35%, 30%, 95% for 20 min
+A032  10:27:12  FIR  MINOR  313 calls refused, no free capacity
+A033  10:28:02  GOS  WARNING  Handover success 96%, normal range
+A034  10:29:16  NOR  MAJOR  Handovers to FIR failing, target has no free capacity
+A035  10:32:03  DRU  WARNING  Link L05 corrected 10 errors in 15 min, no loss
+A036  10:34:03  BYL  MAJOR  Door open, closed again after 8 s
+A037  10:35:13  BYL  CRITICAL  Loss of light on link L12
+A038  10:36:07  HEL  MINOR  Fan speed 28 percent, normal range
+A039  10:36:13  JAR  MAJOR  Room temperature 41 C
+A040  10:37:23  HEL  MINOR  Performance file 24 min late
+A041  10:38:03  OAK  WARNING  Neighbour list refreshed
+A042  10:39:13  BYL  CLEARED  A037 cleared: Loss of light on link L12
+A043  10:40:05  OAK  MINOR  Battery self-test passed, 52.6 V
+A044  10:40:17  GOS  CRITICAL  Mains input lost
+A045  10:40:22  EVO  MINOR  Software inventory sent
+A046  10:40:22  LUM  MINOR  Link L14 corrected 33 errors in 15 min, no loss
+A047  10:41:02  GOS  MAJOR  Running on battery, 48.3 V
+A048  10:46:17  GOS  CLEARED  A044 cleared: Mains input lost
+A049  10:48:05  LUM  MINOR  Sector 1 load 30%
+A050  10:50:02  GOS  CLEARED  A047 cleared: Running on battery, 48.3 V
+A051  10:51:12  IVY  WARNING  Door open, closed again after 58 s
+A052  10:57:02  SAB  WARNING  Handover success 96%, normal range
+A053  10:59:05  LUM  MAJOR  Battery self-test passed, 53.1 V
+A054  10:59:08  BYL  MAJOR  Handover success 98%, normal range
+A055  10:59:14  LUM  WARNING  Software inventory sent
+A056  11:03:11  DRU  MINOR  Link L05 corrected 53 errors in 15 min, no loss
+
+THE MODEL'S REPLY
+**Working notes**
+
+1. **Prepare.** No clock corrections are logged. Discarded:
+   - Planned NOR mains test: A026, A028.
+   - Planned outage of L09 and L04: A007, A010.
+   - Cleared alarms and their CLEARED messages: A018, A037, A044, A047.
+   - Routine messages, short events and non-fault reports (for example A001, A005, A029, A035, A056, A013, A039).
+
+2. **Candidates.**
+   - **Fibre cut, R58:** L18 (HEL-PEL) and L19 (HEL-QUA) both show uncleared loss of light, and both are on R58. KEL has lost contact with QUA, PEL and RIS, which sit behind them. Fault.
+   - **Power failure, ARD:** running on battery at 48.1 V, then 46.3 V with falling voltage. The room temperature and stopped cooling unit are side effects. No mains alarm is present, which is acceptable. Fault.
+   - **Congestion, FIR:** sector at 95% while others have room, and 313 calls refused. Fault.
+   - **Overheating:** nothing qualifies. ARD and JAR have temperature alarms without cooling supply or equipment load readings. IVY has a load alarm alone.
+   - **Bad configuration:** none. NOR's handover failures are neighbour symptoms.
+
+3. **Remove side-effect congestion for FIR.** Its neighbours are EVO, GOS and NOR. None had a real fault that began earlier. GOS's mains loss (10:40) came after FIR's load began (about 10:04) and cleared. NOR's outage was planned. So the congestion stays.
+
+4. **Actions.**
+   - Fibre cut R58: PEL, QUA and RIS have no path to KEL, so dispatch_fibre_crew.
+   - ARD power: BYL, IVY and JAR depend on ARD as their only path to the core, because L04 is out of service. So dispatch_generator.
+   - FIR: sector loads are uneven, so rebalance_traffic.
+
+5. **Evidence.** Only the alarms that show each pattern.
+
+6. **Order.** The R58 cut has sites fully cut off, so it comes first. The ARD power failure (10:04:10) starts before the FIR congestion (about 10:04:19 by the "20 min" report).
+
+{"faults": [{"cause": "fibre_cut", "location": "R58", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021"]}, {"cause": "power_failure", "location": "ARD", "action": "dispatch_generator", "evidence": ["A014", "A022"]}, {"cause": "congestion", "location": "FIR", "action": "rebalance_traffic", "evidence": ["A031", "A032"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "fibre_cut", "location": "R58", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021"]}, {"cause": "power_failure", "location": "ARD", "action": "dispatch_power_technician", "evidence": ["A014", "A022"]}, {"cause": "congestion", "location": "FIR", "action": "rebalance_traffic", "evidence": ["A031", "A032"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 05:30 to 10:00: mains switched off for generator test at PEL
+Clock check: IVY clock is 31 min slow
+
+ALARMS on 2031-03-14
+A001  05:37:03  IVY  WARNING  Operator logged in for routine check
+A002  06:01:18  NOR  MAJOR  Room temperature 43 C
+A003  06:02:05  EVO  CRITICAL  Loss of light on link L06
+A004  06:02:10  IVY  WARNING  Smoke detector test passed
+A005  06:04:10  LUM  WARNING  Software inventory sent
+A006  06:06:05  EVO  CLEARED  A003 cleared: Loss of light on link L06
+A007  06:07:11  QUA  MAJOR  Settings changed at 04:41, checked against network plan, match
+A008  06:10:09  DRU  MINOR  Performance file 56 min late
+A009  06:12:05  OAK  WARNING  Room temperature 30 C
+A010  06:18:14  DRU  CRITICAL  Equipment load 91% of rated heat load
+A011  06:19:00  RIS  MINOR  Licence check passed
+A012  06:20:09  ARD  MINOR  Link L01 corrected 45 errors in 15 min, no loss
+A013  06:20:12  CAX  MINOR  Performance file 25 min late
+A014  06:23:17  KEL  WARNING  Sector 3 load 34%
+A015  06:24:11  MIR  CRITICAL  Mains input lost
+A016  06:25:21  MIR  MAJOR  Running on battery, 49.7 V
+A017  06:30:00  IVY  MINOR  Room temperature 53 C
+A018  06:31:11  MIR  CLEARED  A015 cleared: Mains input lost
+A019  06:31:18  DRU  WARNING  Battery self-test passed, 53.0 V
+A020  06:31:23  IVY  MINOR  Cooling supply air 29 C, set point 18 C
+A021  06:32:24  IVY  MINOR  Equipment load 68% of rated heat load
+A022  06:33:13  TUR  MINOR  Licence check passed
+A023  06:33:21  SAB  MINOR  Handover margin differs from network plan, last changed 2031-03-13 19:41
+A024  06:35:04  CAX  MINOR  Fan speed 18 percent, normal range
+A025  06:35:13  FIR  WARNING  Sector 3 load 52%
+A026  06:35:21  MIR  CLEARED  A016 cleared: Running on battery, 49.7 V
+A027  06:36:16  IVY  MAJOR  Radio output reduced to protect equipment
+A028  06:38:23  CAX  MAJOR  Handovers to SAB failing, target rejects the request
+A029  06:39:00  CAX  MAJOR  Antenna tilt reading 4 degrees, as planned
+A030  06:39:20  JAR  MAJOR  Performance file 48 min late
+A031  06:41:23  ARD  WARNING  Licence check passed
+A032  06:44:08  ARD  MINOR  Handover success 96%, normal range
+A033  06:47:17  BYL  MAJOR  Loss of light on link L02
+A034  06:47:24  KEL  MINOR  Neighbour list refreshed
+A035  06:49:18  CAX  CRITICAL  Sector loads 91%, 94%, 97% for 20 min
+A036  06:49:25  CAX  WARNING  Smoke detector test passed
+A037  06:50:11  JAR  CRITICAL  Room temperature 49 C
+A038  06:51:10  CAX  MAJOR  869 calls refused, no free capacity
+A039  06:53:14  MIR  MINOR  Door open, closed again after 10 s
+A040  06:55:19  RIS  MAJOR  GPS signal weak for 33 s, now normal
+A041  06:55:25  PEL  CRITICAL  Mains input lost
+A042  06:56:19  PEL  MAJOR  Running on battery, 47.2 V
+A043  06:56:24  PEL  MINOR  GPS signal weak for 25 s, now normal
+A044  06:57:03  IVY  WARNING  Room temperature 22 C
+A045  06:59:06  SAB  WARNING  Neighbour list refreshed
+A046  07:01:02  DRU  MINOR  Antenna tilt reading 6 degrees, as planned
+A047  07:01:11  JAR  CLEARED  A037 cleared: Room temperature 49 C
+A048  07:05:05  DRU  MINOR  Room temperature 35 C
+A049  07:05:14  RIS  MINOR  Software inventory sent
+A050  07:11:11  HEL  MAJOR  Neighbour list refreshed
+A051  07:12:06  TUR  WARNING  Neighbour list refreshed
+A052  07:16:16  RIS  MINOR  Neighbour list refreshed
+A053  07:17:15  LUM  CRITICAL  Sector loads 93%, 90%, 96% for 20 min
+A054  07:17:24  NOR  MINOR  Door open, closed again after 20 s
+A055  07:19:07  TUR  MAJOR  Performance file 9 min late
+A056  07:19:17  LUM  MAJOR  676 calls refused, no free capacity
+A057  07:25:02  BYL  WARNING  Software inventory sent
+A058  07:31:14  BYL  WARNING  GPS signal weak for 56 s, now normal
+A059  07:34:14  HEL  MINOR  Fan speed 46 percent, normal range
+
+THE MODEL'S REPLY
+**Working notes**
+
+- **Clock:** IVY is 31 min slow, so I added 31 min to its alarms. A017 becomes 07:01:00, A020 07:02:23, A021 07:03:24.
+- **Discarded:**
+  - Cleared pairs: A003/A006 (EVO), A015/A018 and A016/A026 (MIR), A037/A047 (JAR).
+  - PEL mains and battery alarms A041/A042, inside the planned mains test window.
+  - Routine messages, including A007 (settings match plan) and A029/A046 (tilt as planned).
+- **Power failure:** None. The PEL outage is planned and MIR cleared.
+- **Fibre cut:** A033 is an uncleared loss of light on L02 (route R47), with no ticket or planned work. Removing R47 still leaves every site connected to KEL (via DRU–KEL and CAX–BYL), so this is reroute_traffic.
+- **Overheating:** IVY shows the full pattern: room temperature 53 C (A017), cooling supply air 29 C against a set point of 18 C (A020), and equipment load 68% (A021). Supply air is far above set point, so the cooling has failed. A027 and A044 are side effects and are excluded. DRU (A010, A048) and NOR (A002) lack a cooling reading, so they are not faults.
+- **Bad configuration:** SAB's handover margin differs from plan (A023), last changed 2031-03-13 19:41, which is recent. This is a fault, and it rejects CAX's handovers.
+- **Congestion at CAX:** CAX has sector overload and refused calls (A035, A038), but its neighbour SAB has a bad configuration that began before the overload. This is traffic pushed over from SAB, so it is not reported.
+- **Congestion at LUM:** LUM has sector loads of 93/90/96% (A053) and refused calls (A056). Its only neighbour, IVY, did not overheat until 07:01 corrected, but LUM's overload window began around 06:57. The overload came first, so it is a real fault. All sectors are nearly full, so add_capacity.
+- **Order:** No site is fully out of service. By corrected start time: SAB configuration (earliest, the day before), R47 cut (06:47), LUM congestion (about 06:57), IVY overheating (07:01).
+
+{"faults": [{"cause": "bad_configuration", "location": "SAB", "action": "roll_back_change", "evidence": ["A023"]}, {"cause": "fibre_cut", "location": "R47", "action": "reroute_traffic", "evidence": ["A033"]}, {"cause": "congestion", "location": "LUM", "action": "add_capacity", "evidence": ["A053", "A056"]}, {"cause": "overheating", "location": "IVY", "action": "dispatch_cooling_technician", "evidence": ["A017", "A020", "A021"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "bad_configuration", "location": "SAB", "action": "roll_back_change", "evidence": ["A023"]}, {"cause": "fibre_cut", "location": "R47", "action": "reroute_traffic", "evidence": ["A033"]}, {"cause": "overheating", "location": "IVY", "action": "dispatch_cooling_technician", "evidence": ["A017", "A020", "A021"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 07:54 to 10:04: link L02 out of service, finished and restored
+Planned work 09:54 to 14:24: mains switched off for generator test at MIR
+Planned work 07:54 to 10:04: link L14 out of service, finished and restored
+Clock check: PEL clock is 30 min slow
+Planned work 09:54 to 14:24: link L03 out of service
+
+ALARMS on 2031-03-14
+A001  10:06:07  PEL  MINOR  Handover margin differs from network plan, last changed 2030-09-04 10:36
+A002  10:11:13  PEL  MINOR  Operator logged in for routine check
+A003  10:26:05  IVY  MAJOR  Humidity 39%, normal range
+A004  10:32:24  IVY  WARNING  Smoke detector test passed
+A005  10:34:13  OAK  MAJOR  Handover success 96%, normal range
+A006  10:34:24  MIR  CRITICAL  Mains input lost
+A007  10:35:04  MIR  MAJOR  Running on battery, 47.5 V
+A008  10:36:02  GOS  WARNING  Neighbour list refreshed
+A009  10:38:07  HEL  MAJOR  Handovers to PEL failing, target rejects the request
+A010  10:40:15  EVO  CRITICAL  Room temperature 49 C
+A011  10:41:05  QUA  MAJOR  Room temperature 43 C
+A012  10:43:19  JAR  WARNING  Link L13 corrected 31 errors in 15 min, no loss
+A013  10:46:15  EVO  CLEARED  A010 cleared: Room temperature 49 C
+A014  10:49:23  CAX  CRITICAL  Loss of light on link L03
+A015  10:50:20  IVY  MAJOR  Loss of light on link L14
+A016  10:52:16  KEL  CRITICAL  No contact with site LUM
+A017  10:52:21  HEL  CRITICAL  Sector loads 88%, 98%, 98% for 20 min
+A018  10:54:08  HEL  MAJOR  250 calls refused, no free capacity
+A019  10:58:11  JAR  WARNING  Software inventory sent
+A020  11:04:03  GOS  MAJOR  Loss of light on link L11
+A021  11:04:05  GOS  CRITICAL  Loss of light on link L22
+A022  11:04:10  EVO  MINOR  Room temperature 28 C
+A023  11:04:12  CAX  CRITICAL  Loss of light on link L11
+A024  11:05:03  NOR  WARNING  Door open, closed again after 41 s
+A025  11:06:06  KEL  CRITICAL  No contact with site TUR
+A026  11:07:10  NOR  MINOR  Operator logged in for routine check
+A027  11:17:02  CAX  MINOR  Link L11 use 61%
+A028  11:21:14  QUA  WARNING  Backup of settings completed
+A029  11:22:16  ARD  MAJOR  GPS signal weak for 50 s, now normal
+A030  11:23:22  DRU  CRITICAL  Equipment load 97% of rated heat load
+A031  11:25:23  PEL  MAJOR  Battery self-test passed, 53.7 V
+A032  11:26:14  EVO  MINOR  Room temperature 21 C
+A033  11:28:02  GOS  MAJOR  Battery self-test passed, 52.6 V
+A034  11:28:14  OAK  WARNING  Performance file 6 min late
+A035  11:31:08  BYL  CRITICAL  Mains input lost
+A036  11:32:01  BYL  MAJOR  Running on battery, 49.6 V
+A037  11:33:08  BYL  CLEARED  A035 cleared: Mains input lost
+A038  11:35:17  EVO  MINOR  Software inventory sent
+A039  11:35:20  MIR  WARNING  Performance file 41 min late
+A040  11:36:18  SAB  MINOR  Link L21 use 55%
+A041  11:38:02  MIR  MAJOR  Fan speed 6 percent, normal range
+A042  11:39:07  OAK  MAJOR  Sector 2 load 34%
+A043  11:40:05  SAB  CRITICAL  Loss of light on link L21
+A044  11:41:00  EVO  WARNING  Operator logged in for routine check
+A045  11:41:01  BYL  CLEARED  A036 cleared: Running on battery, 49.6 V
+A046  11:43:05  SAB  CLEARED  A043 cleared: Loss of light on link L21
+A047  11:44:16  SAB  MAJOR  Door open, closed again after 47 s
+A048  11:46:24  QUA  MINOR  Fan speed 10 percent, normal range
+A049  11:49:16  BYL  WARNING  Sector 2 load 32%
+A050  11:53:13  EVO  MAJOR  Performance file 6 min late
+A051  11:55:00  QUA  MAJOR  Room temperature 29 C
+A052  11:56:13  JAR  MINOR  Backup of settings completed
+A053  11:57:17  MIR  WARNING  GPS signal weak for 54 s, now normal
+A054  11:59:12  HEL  MAJOR  Humidity 58%, normal range
+A055  12:01:01  EVO  WARNING  Neighbour list refreshed
+A056  12:02:07  KEL  WARNING  GPS signal weak for 6 s, now normal
+A057  12:02:24  QUA  WARNING  Link L19 corrected 46 errors in 15 min, no loss
+A058  12:03:21  EVO  MINOR  Door open, closed again after 36 s
+
+THE MODEL'S REPLY
+**Working notes**
+
+1. **Clock:** PEL is 30 min slow, so A001 becomes 10:36:07 and A002 becomes 10:41:13. A031 becomes 11:55:23.
+2. **Cleared, excused or routine alarms discarded:**
+   - Cleared: A010/A013 (EVO), A035/A037 (BYL mains), A036/A045 (BYL battery), A043/A046 (SAB L21).
+   - In planned windows: A014 (CAX, L03, planned 09:54–14:24). A006 and A007 (MIR mains and battery, inside its mains test window).
+   - Restored earlier work: L02 and L14 were restored at 10:04. A015 (IVY, L14, 10:50) is after that, so it is a new fault.
+   - Routine: all remaining INFO-type messages (tests passed, normal ranges, late files, doors, logins).
+3. **Candidates:**
+   - **L14 / route R59:** uncleared loss of light at 10:50:20 (A015). LUM's only link is L14, and KEL reports no contact with LUM (A016). LUM is cut off.
+   - **L11 and L22 / route R45:** losses of light at GOS and CAX (A020, A021, A023). TUR's only link is L22, and KEL reports no contact with TUR (A025). TUR is cut off. GOS still reaches the core via FIR or HEL, so no other site is affected.
+   - **PEL:** handover margin differs from plan (A001), last changed in September 2030, so it is a long-standing setting. HEL's handovers to PEL are rejected (A009), which supports this.
+   - **HEL congestion:** sectors at 88%, 98% and 98% with 250 calls refused (A017, A018). The directly linked neighbours have no earlier fault that would push traffic onto HEL. PEL's configuration fault is at PEL, and its handover rejections do not push traffic onto HEL. GOS's fault started after HEL's congestion. The load is uneven, with some sectors full and one with some room, so rebalance applies.
+   - **Not faults:** EVO and QUA room temperatures with no cooling or equipment load readings, DRU's equipment load alone, and the MIR, BYL and PEL battery readings (covered above).
+4. **Ordering:** Sites fully cut off come first (LUM at 10:50, then TUR at 11:04). Then the rest by corrected start time (PEL at 10:36, then HEL at 10:52).
+
+{"faults": [{"cause": "fibre_cut", "location": "R59", "action": "dispatch_fibre_crew", "evidence": ["A015"]}, {"cause": "fibre_cut", "location": "R45", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021", "A023"]}, {"cause": "bad_configuration", "location": "PEL", "action": "correct_parameters", "evidence": ["A001"]}, {"cause": "congestion", "location": "HEL", "action": "rebalance_traffic", "evidence": ["A017", "A018"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "fibre_cut", "location": "R59", "action": "dispatch_fibre_crew", "evidence": ["A015"]}, {"cause": "fibre_cut", "location": "R45", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021", "A023"]}, {"cause": "bad_configuration", "location": "PEL", "action": "correct_parameters", "evidence": ["A001"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Planned work 09:37 to 14:07: link L03 out of service
+Planned work 07:37 to 09:47: link L07 out of service, finished and restored
+Clock check: CAX clock is 26 min fast
+
+ALARMS on 2031-03-14
+A001  10:10:12  HEL  CRITICAL  Equipment load 91% of rated heat load
+A002  10:11:18  IVY  CRITICAL  Mains input lost
+A003  10:12:22  IVY  MAJOR  Running on battery, 49.3 V
+A004  10:14:08  LUM  WARNING  Software inventory sent
+A005  10:14:25  PEL  MINOR  Neighbour list refreshed
+A006  10:17:00  ARD  MAJOR  Sector 1 load 50%
+A007  10:19:18  IVY  CLEARED  A002 cleared: Mains input lost
+A008  10:20:09  ARD  WARNING  Backup of settings completed
+A009  10:22:22  IVY  CLEARED  A003 cleared: Running on battery, 49.3 V
+A010  10:25:16  KEL  WARNING  Performance file 12 min late
+A011  10:26:09  BYL  CRITICAL  Loss of light on link L03
+A012  10:26:22  ARD  WARNING  Software inventory sent
+A013  10:27:02  BYL  WARNING  Link L13 use 56%
+A014  10:34:08  QUA  MAJOR  Room temperature 42 C
+A015  10:34:09  FIR  WARNING  Operator logged in for routine check
+A016  10:35:21  DRU  CRITICAL  Sector loads 89%, 94%, 88% for 20 min
+A017  10:35:24  BYL  CRITICAL  Sector loads 97%, 99%, 96% for 20 min
+A018  10:37:05  BYL  MAJOR  551 calls refused, no free capacity
+A019  10:37:10  DRU  MAJOR  358 calls refused, no free capacity
+A020  10:38:22  SAB  MAJOR  Link L21 use 56%
+A021  10:40:12  FIR  CRITICAL  Loss of light on link L16
+A022  10:40:20  ARD  WARNING  Handover success 97%, normal range
+A023  10:42:13  QUA  WARNING  Link L20 use 61%
+A024  10:42:21  KEL  CRITICAL  No contact with site NOR
+A025  10:42:24  KEL  CRITICAL  No contact with site OAK
+A026  10:43:04  LUM  MINOR  Software inventory sent
+A027  10:45:12  BYL  MINOR  Humidity 74%, normal range
+A028  10:45:16  CAX  MAJOR  Room temperature 52 C
+A029  10:46:14  CAX  MINOR  Cooling supply air 18 C, set point 18 C
+A030  10:46:23  RIS  MINOR  Handover success 97%, normal range
+A031  10:47:15  CAX  MINOR  Equipment load 98% of rated heat load
+A032  10:47:17  MIR  CRITICAL  Loss of light on link L15
+A033  10:50:17  MIR  CLEARED  A032 cleared: Loss of light on link L15
+A034  10:51:16  CAX  MAJOR  Radio output reduced to protect equipment
+A035  10:55:03  HEL  MINOR  Fan speed 22 percent, normal range
+A036  10:56:07  IVY  MAJOR  Neighbour list refreshed
+A037  10:58:25  SAB  CRITICAL  Room temperature 48 C
+A038  11:03:21  GOS  MAJOR  Sector loads 82%, 77%, 75% for 20 min
+A039  11:07:00  KEL  WARNING  Handover success 98%, normal range
+A040  11:08:15  SAB  WARNING  Link L21 corrected 5 errors in 15 min, no loss
+A041  11:09:25  SAB  CLEARED  A037 cleared: Room temperature 48 C
+A042  11:12:11  CAX  MINOR  Room temperature 22 C
+A043  11:13:05  SAB  MINOR  Smoke detector test passed
+A044  11:16:01  EVO  MINOR  GPS signal weak for 51 s, now normal
+A045  11:18:14  ARD  WARNING  Battery self-test passed, 53.4 V
+A046  11:21:03  QUA  WARNING  Door open, closed again after 4 s
+A047  11:22:08  SAB  WARNING  Humidity 30%, normal range
+A048  11:31:03  KEL  MINOR  Link L10 use 69%
+A049  11:34:13  DRU  WARNING  Door open, closed again after 43 s
+A050  11:36:07  RIS  WARNING  Licence check passed
+A051  11:39:08  FIR  MINOR  Neighbour list refreshed
+A052  11:43:00  BYL  WARNING  Link L03 corrected 39 errors in 15 min, no loss
+A053  12:02:16  CAX  MINOR  Licence check passed
+
+THE MODEL'S REPLY
+**Working notes**
+
+1. **Clock correction:** CAX is 26 min fast, so I subtracted 26 min from its alarms. A028 became 10:19, A029 10:20, A031 10:21, A034 10:25, A042 10:46 and A053 11:36.
+2. **Cleared alarms discarded:** A002/A007 (IVY mains), A003/A009 (IVY battery), A032/A033 (MIR L15) and A037/A041 (SAB temperature).
+3. **Planned work:** L03 was out of service 09:37 to 14:07, so the BYL loss of light (A011) is excused. L07 was restored at 09:47 with no later loss, so nothing applies there.
+4. **Routine:** The remaining alarms are routine, side effects, or single readings that match no fault pattern (for example, QUA 42 C alone, ARD 50% load alone, HEL 91% load alone, GOS loads without refused calls).
+
+**Candidate faults**
+
+- **Fibre cut on R44:** L16 (FIR–NOR) lost light at 10:40 (A021) and is not excused. NOR and OAK then lost contact (A024, A025). NOR is reached only via L16, and OAK only via NOR, so both are cut off from KEL. Route R44 carries only L16. Action: dispatch_fibre_crew.
+- **Overheating at CAX:** Corrected room temperature 52 °C (A028), cooling supply air 18 °C against a set point of 18 °C (A029), and equipment load 98% (A031) form the full pattern. The reduced radio output (A034) is a side effect. Supply air is at its set point, not well above it, so the cooling has not failed. Action: reduce_site_load. No neighbour of CAX has an earlier real fault that explains this.
+- **Congestion at BYL:** Sectors at 97%, 99% and 96% (A017) with 551 calls refused (A018). All sectors are full, so this is add_capacity. The L03 link to CAX is out of service for planned work, so CAX cannot have pushed traffic onto BYL.
+- **Not reported:** DRU congestion (A016, A019). DRU is directly linked to CAX, which had overheating with reduced radio output starting at 10:19 and 10:25, before DRU's congestion began at 10:35. That makes it a side effect.
+
+**Ordering:** The fibre cut is first because it cuts NOR and OAK off from the core. Then the CAX overheating (corrected 10:19), then the BYL congestion (10:35).
+
+{"faults": [{"cause": "fibre_cut", "location": "R44", "action": "dispatch_fibre_crew", "evidence": ["A021"]}, {"cause": "overheating", "location": "CAX", "action": "reduce_site_load", "evidence": ["A028", "A029", "A031"]}, {"cause": "congestion", "location": "BYL", "action": "add_capacity", "evidence": ["A017", "A018"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "fibre_cut", "location": "R44", "action": "dispatch_fibre_crew", "evidence": ["A021"]}, {"cause": "overheating", "location": "CAX", "action": "reduce_site_load", "evidence": ["A028", "A029", "A031"]}]}
+
+NETWORK
+Core site: KEL
+Sites: KEL Kelwarren, ARD Ardmoss, BYL Bylthorne, CAX Caxmere, DRU Drumlow, EVO Evoncliff, FIR Firhaven, GOS Gosbeck, HEL Helmsedge, IVY Ivyscar, JAR Jarrowdene, LUM Lumfold, MIR Mirefell, NOR Norrick, OAK Oakstrand, PEL Pelbridge, QUA Quarmoor, RIS Risholt, SAB Sabden Cross, TUR Turlwick
+Links:
+L01: KEL - ARD, cable route R40
+L02: ARD - BYL, cable route R47
+L03: BYL - CAX, cable route R54
+L04: CAX - DRU, cable route R61
+L05: DRU - KEL, cable route R68
+L06: KEL - EVO, cable route R40
+L07: EVO - FIR, cable route R46
+L08: FIR - GOS, cable route R53
+L09: GOS - HEL, cable route R60
+L10: HEL - KEL, cable route R67
+L11: CAX - GOS, cable route R45
+L12: BYL - IVY, cable route R52
+L13: BYL - JAR, cable route R52
+L14: IVY - LUM, cable route R59
+L15: DRU - MIR, cable route R66
+L16: FIR - NOR, cable route R44
+L17: NOR - OAK, cable route R51
+L18: HEL - PEL, cable route R58
+L19: HEL - QUA, cable route R58
+L20: QUA - RIS, cable route R65
+L21: CAX - SAB, cable route R43
+L22: GOS - TUR, cable route R45
+
+OPERATIONS LOG
+Clock check: FIR clock is 35 min slow
+Planned work 04:00 to 06:10: link L19 out of service, finished and restored
+
+ALARMS on 2031-03-14
+A001  06:07:21  FIR  MINOR  Room temperature 48 C
+A002  06:08:22  FIR  MINOR  Cooling supply air 33 C, set point 18 C
+A003  06:09:12  FIR  MINOR  Equipment load 66% of rated heat load
+A004  06:13:12  FIR  MAJOR  Radio output reduced to protect equipment
+A005  06:21:18  FIR  WARNING  Antenna tilt reading 5 degrees, as planned
+A006  06:30:15  NOR  MAJOR  Licence check passed
+A007  06:33:04  KEL  MINOR  GPS signal weak for 7 s, now normal
+A008  06:37:24  NOR  WARNING  Handover success 99%, normal range
+A009  06:38:24  CAX  MINOR  Licence check passed
+A010  06:47:18  MIR  WARNING  GPS signal weak for 9 s, now normal
+A011  06:57:22  NOR  MAJOR  Handover success 99%, normal range
+A012  06:58:07  NOR  CRITICAL  Sector loads 91%, 96%, 89% for 20 min
+A013  06:58:14  NOR  MINOR  Room temperature 33 C
+A014  06:58:20  EVO  CRITICAL  Sector loads 97%, 99%, 93% for 20 min
+A015  06:59:04  MIR  MAJOR  Room temperature 41 C
+A016  07:00:07  EVO  MAJOR  399 calls refused, no free capacity
+A017  07:00:23  NOR  MAJOR  572 calls refused, no free capacity
+A018  07:01:02  OAK  MINOR  Licence check passed
+A019  07:02:05  QUA  MAJOR  Sector 3 load 63%
+A020  07:03:02  GOS  CRITICAL  Loss of light on link L11
+A021  07:03:06  GOS  MAJOR  Loss of light on link L22
+A022  07:03:14  CAX  CRITICAL  Loss of light on link L11
+A023  07:04:16  NOR  MINOR  Door open, closed again after 58 s
+A024  07:05:23  KEL  CRITICAL  No contact with site TUR
+A025  07:08:12  PEL  MAJOR  Software inventory sent
+A026  07:09:06  SAB  MAJOR  Settings changed at 05:49, checked against network plan, match
+A027  07:10:25  RIS  WARNING  Humidity 48%, normal range
+A028  07:14:12  DRU  WARNING  Sector 2 load 35%
+A029  07:17:23  MIR  WARNING  Backup of settings completed
+A030  07:27:09  BYL  CRITICAL  Equipment load 97% of rated heat load
+A031  07:28:07  DRU  WARNING  Performance file 13 min late
+A032  07:28:22  OAK  MINOR  Link L17 corrected 31 errors in 15 min, no loss
+A033  07:32:04  DRU  WARNING  Sector 1 load 44%
+A034  07:32:22  QUA  MAJOR  Operator logged in for routine check
+A035  07:33:09  DRU  WARNING  Battery self-test passed, 53.2 V
+A036  07:36:07  BYL  WARNING  Antenna tilt reading 2 degrees, as planned
+A037  07:37:05  HEL  CRITICAL  Loss of light on link L09
+A038  07:38:04  OAK  MINOR  Sector 2 load 53%
+A039  07:40:14  JAR  CRITICAL  Room temperature 47 C
+A040  07:41:05  HEL  CLEARED  A037 cleared: Loss of light on link L09
+A041  07:41:19  SAB  WARNING  Neighbour list refreshed
+A042  07:42:06  GOS  MINOR  Link L09 use 56%
+A043  07:46:19  OAK  MAJOR  Sector loads 75%, 77%, 72% for 20 min
+A044  07:48:05  GOS  MINOR  Fan speed 52 percent, normal range
+A045  07:48:06  MIR  MAJOR  Battery self-test passed, 53.4 V
+A046  07:52:14  JAR  CLEARED  A039 cleared: Room temperature 47 C
+A047  07:53:02  DRU  MAJOR  Backup of settings completed
+A048  08:00:19  ARD  MAJOR  Handover success 98%, normal range
+A049  08:03:10  QUA  WARNING  Licence check passed
+A050  08:10:15  PEL  WARNING  Smoke detector test passed
+
+THE MODEL'S REPLY
+**Step 1: Prepare**
+- FIR clock is 35 min slow, so add 35 min to its alarms: A001 becomes 06:42:21, A002 06:43:22, A003 06:44:12, A004 06:48:12, A005 06:56:18.
+- Discarded: A007, A010, A040 (HEL loss of light on L09 cleared), A046 (cleared), and all routine messages. The L19 planned work is finished and does not affect anything below.
+
+**Step 2: Candidates**
+- Fibre cut: uncleared loss of light on L11 (A020, A022) and L22 (A021). Both are on route R45, so this is one fault.
+- Overheating at FIR: room temperature 48 C (A001), cooling supply air 33 C against a set point of 18 C (A002), equipment load 66% (A003). The radio output reduction (A004) is a side effect.
+- Congestion at NOR: sector loads 91/96/89% (A012) and 572 calls refused (A017).
+- Congestion at EVO: sector loads 97/99/93% (A014) and 399 calls refused (A016).
+- Not faults: BYL load 97% alone, MIR and JAR temperatures without cooling or load readings, planned tilt changes, SAB settings matching the plan, OAK link errors with no loss.
+
+**Step 3: Congestion side effects**
+- NOR's sector loads have "for 20 min" at 06:58, so they began about 06:38. EVO's began about 06:38:20. FIR's fault began at the corrected 06:42:21, after the congestion started. Neither NOR nor EVO can be a knock-on effect of FIR.
+- OAK, NOR's other neighbour, has no real fault before that time, so NOR is not a side effect of it either. Both are real congestion faults.
+
+**Step 4: Actions**
+- Fibre cut on R45: removing L11 and L22 leaves TUR with no path to KEL. dispatch_fibre_crew.
+- FIR overheating: supply air is 15 C above its set point, so the cooling has failed. dispatch_cooling_technician.
+- NOR and EVO: all sectors are nearly full, so add_capacity for both.
+
+**Step 5: Evidence** is listed in the JSON below. A024 ("No contact with site TUR") is left out because it is a "no contact" alarm, not a loss-of-light alarm.
+
+**Step 6: Order**
+- Out of service first: the R45 fibre cut, since TUR is cut off.
+- Then by corrected start time: NOR (about 06:38:07), EVO (about 06:38:20), FIR (06:42:21).
+
+{"faults": [{"cause": "fibre_cut", "location": "R45", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021", "A022"]}, {"cause": "congestion", "location": "NOR", "action": "add_capacity", "evidence": ["A012", "A017"]}, {"cause": "congestion", "location": "EVO", "action": "add_capacity", "evidence": ["A014", "A016"]}, {"cause": "overheating", "location": "FIR", "action": "dispatch_cooling_technician", "evidence": ["A001", "A002", "A003"]}]}
+
+RIGHT ANSWER
+{"faults": [{"cause": "fibre_cut", "location": "R45", "action": "dispatch_fibre_crew", "evidence": ["A020", "A021", "A022"]}, {"cause": "overheating", "location": "FIR", "action": "dispatch_cooling_technician", "evidence": ["A001", "A002", "A003"]}]}
