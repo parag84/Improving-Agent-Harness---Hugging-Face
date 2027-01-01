@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI wasn’t the problem. Its instructions were. | Parag</title>
-<meta name="description" content="A small AI model went from 59% to 99% at diagnosing telecom faults. The model never changed. Only its written instructions did.">
-<meta property="og:title" content="The AI wasn’t the problem. Its instructions were.">
-<meta property="og:description" content="On 100 telecom fault cases it had never seen, rewriting an AI's instructions did what retraining usually does.">
+<title>How an AI learned the rules nobody wrote down | Parag</title>
+<meta name="description" content="A small AI model went from 59% to 99% at diagnosing telecom faults. The model was never changed. A larger model read its mistakes and rewrote its instructions.">
+<meta property="og:title" content="How an AI learned the rules nobody wrote down">
+<meta property="og:description" content="A small AI model went from 59% to 99% at diagnosing telecom faults. Only its instructions were changed.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://evolve-the-harness.vercel.app/share.png">
 <meta property="og:url" content="https://evolve-the-harness.vercel.app/">
@@ -22,24 +22,25 @@
 
 <header class="top">
   <div class="col">
-    <h1>The AI wasn’t the problem. Its instructions were.</h1>
-    <p class="standfirst">A small AI model had to find the real faults in a flood of telecom alarms, and scored 59%. I changed nothing inside it. A second AI studied its mistakes and rewrote its instructions, and the score rose to 99%.</p>
+    <h1>How an AI learned the rules nobody wrote down</h1>
+    <p class="standfirst">A small AI model was asked to find the real faults behind a flood of telecom alarms. It scored 59%. A larger model then read its mistakes and rewrote its instructions. The score rose to 99%, and the small model itself was never changed.</p>
     <p class="byline">By Parag <span>1 January 2027</span></p>
   </div>
   <figure class="wide hero">
-    <figcaption><b>Same AI, same 100 test cases</b><span>Each square is one case it had never seen. The fill shows how much of the answer was right.</span></figcaption>
+    <figcaption><b>Same model, same 100 test cases</b><span>Each square is one case the model had not seen before. The blue fill shows how much of its answer was right.</span></figcaption>
     <div class="pair">
       <div><p class="big"><strong data-v="runs.start.score">59.2</strong>%<span>with its first instructions</span></p><div class="tiles" id="hero-before"></div></div>
       <div><p class="big"><strong data-v="runs.loop1.score">99.8</strong>%<span>after its instructions were rewritten</span></p><div class="tiles" id="hero-after"></div></div>
     </div>
-    <p class="source">Average score over two attempts at each case. The second grid shows the first of three repeat runs, which scored 99.8%, 99.5% and 99.0%.</p>
+    <p class="source">Average score over two answers per case. The right-hand grid shows the first of three separate runs, which scored 99.8%, 99.5% and 99.0%.</p>
   </figure>
   <div class="col">
     <ul class="brief">
-      <li><b>The result.</b> A small AI model diagnosing telecom faults averaged <span data-v="runs.start.score">59.2</span>%. After a larger model rewrote its instructions, it averaged 99% on 100 cases neither had seen.</li>
-      <li><b>Why it matters.</b> Nothing was retrained. The fix is a few pages of plain English that a team can read and correct, and the whole experiment cost about $13.</li>
-      <li><b>Where it applies.</b> Any repeated judgement with known right answers, from fault triage to ticket routing, design reviews and policy checks. <a href="#apply">See where it could be used.</a></li>
-      <li><b>The caveat.</b> Every site and alarm is invented. It has not been tried on a real network.</li>
+      <li><b>The result.</b> On 100 test cases that neither model had seen, the small model’s average score rose from <span data-v="runs.start.score">59.2</span>% to between 99.0% and 99.8% in three separate runs.</li>
+      <li><b>How.</b> Nothing was retrained. A larger model read the small model’s wrong answers and wrote the missing rules into its instructions.</li>
+      <li><b>Why it matters.</b> The improvement is a document in plain English that a team can read and correct. The whole experiment cost about $13 in model fees.</li>
+      <li><b>Where it applies.</b> Any repeated judgement with known right answers, from fault diagnosis to ticket routing, design reviews and policy checks. <a href="#apply">See where it could be used.</a></li>
+      <li><b>The caveat.</b> The network, the alarms and the rules are all invented. The method has not been tried on a real network.</li>
     </ul>
   </div>
 </header>
@@ -51,26 +52,27 @@
     <figure class="sticky"><div class="graphic" data-step="0">
       <figcaption><b>An invented mobile network</b><span id="map-note">20 sites, each linked back to a core site, KEL</span></figcaption>
       <svg class="net" id="story-map" viewBox="-6 -14 624 512" role="img" aria-label="Map of an invented network of 20 sites. The surrounding text describes what it shows at each step."></svg>
-      <p class="keys"><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>Wasted trip</span><span><i class="k-spill"></i>Traffic spilling over</span></p>
+      <p class="keys"><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>False alarm</span><span><i class="k-spill"></i>Displaced traffic</span></p>
       <div class="timebox" aria-hidden="true"><p><b>The alarms, minute by minute</b><span id="time-note"></span></p><svg class="time" id="story-time" viewBox="0 0 600 78"></svg></div>
     </div></figure>
     <div class="steps">
-      <article><p>This is one of the test cases. Twenty mobile sites serve a region, and a control room watches them for trouble.</p></article>
-      <article><p>In an hour and a half, the sites raise <b data-v="case.alarms">61</b> alarms. Every site reports something, and <span data-v="case.critical">8</span> alarms are marked critical.</p></article>
-      <article><p>Only two faults are real. <b>Ardmoss</b> (ARD) has lost its mains power, and <b>Drumlow</b> (DRU) is overheating.</p></article>
-      <article><p>The rest is noise. Drumlow’s traffic spills onto its neighbours, Caxmere and Mirefell, and overloads them. A power cut at Evoncliff is a planned test. Alarms at three other sites clear by themselves.</p></article>
-      <article><p>With its first instructions, the AI sent crews to four sites. <b>Two trips were wasted</b> on the overloaded neighbours. At Ardmoss, it sent a generator when a technician was enough.</p></article>
-      <article><p>With rewritten instructions, the same AI read the same alarms and sent two crews. <b>Both were right.</b> The next chapter shows what changed.</p></article>
+      <article><p>This is one of the 100 test cases. Twenty mobile sites serve a region. Each is linked, directly or through other sites, to a core site called KEL.</p></article>
+      <article><p>Between 13:54 and 15:31 the sites raise <b data-v="case.alarms">61</b> alarms. All <span data-v="case.busy">20</span> sites raise at least one, and <span data-v="case.critical">8</span> alarms are marked critical.</p></article>
+      <article><p>Only two faults are real. <b>Ardmoss</b> (ARD) has lost its mains power. <b>Drumlow</b> (DRU) is overheating.</p></article>
+      <article><p>Everything else is a side effect or routine. Traffic displaced from Drumlow overloads its neighbours, Caxmere (CAX) and Mirefell (MIR). The mains supply at Evoncliff (EVO) is off for a planned test. Alarms at three other sites clear by themselves.</p></article>
+      <article><p>With its first instructions, the small model reported four faults. <b>Two were false alarms</b> at the overloaded neighbours. At Ardmoss it found the fault but asked for a generator, when a power technician was the right call.</p></article>
+      <article><p>With rewritten instructions, the same model read the same alarms and reported two faults, <b>each with the right cause and action</b>. The next section shows what changed.</p></article>
     </div>
   </div>
 </section>
 
 <section class="chapter" id="ch2">
-  <div class="col"><h2>The fix was a rewrite, guided by mistakes</h2>
-  <p>The usual way to improve an AI model is to retrain it, which takes data, money and specialists. I tested a cheaper idea from a <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">recent research article</a>: leave the model alone and improve the instructions around it, which engineers call the harness.</p></div>
+  <div class="col"><h2>What changed: the instructions, not the model</h2>
+  <p>The usual way to improve an AI model is to retrain it on new examples, which takes data, money and specialist skills. A <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">recent research article</a> proposes a cheaper route: leave the model as it is and improve the written instructions it works from. Engineers call those instructions, and the tools around them, the harness.</p>
+  <p>To test the idea, I wrote a full rulebook for diagnosing network faults and generated every case from it. I then withheld the rulebook from both models. The starting instructions say only that the operations team follows rules that are not all written down.</p></div>
   <div class="wide scrolly" data-chart="book">
     <figure class="sticky"><div class="graphic book" data-step="0" aria-hidden="true">
-      <figcaption><b>The AI’s instructions</b><span><b id="words">192</b> words</span></figcaption>
+      <figcaption><b>The small model’s instructions</b><span><b id="words">192</b> words</span></figcaption>
       <div class="lines">
         <p class="old">Find every real fault. Many alarms are routine, or side effects of a fault elsewhere.</p>
         <p class="old vague">Where nothing is written, use your best judgement.</p>
@@ -84,39 +86,39 @@
       <div class="meter"><div><span>Score on practice cases</span><output id="practice">58.8%</output></div><div class="rail"><i></i></div></div>
     </div></figure>
     <div class="steps">
-      <article><p>The small model, Claude Haiku, starts with <b data-v="words.start">192</b> words of instructions. They admit that the operations team has rules nobody wrote down. On 60 practice cases it scores 58.8%.</p></article>
-      <article><p>A simple program marks every answer against the truth. No AI judges another AI. In 160 practice answers it counts 293 false alarms, 112 wrong actions and 6 missed faults.</p></article>
-      <article><p>A larger model, Claude Opus, acts as coach. It reads 12 cases that went wrong, next to the right answers, and concludes: <q>The right answers follow consistent unwritten rules.</q> It writes those rules into the instructions.</p></article>
-      <article><p>The small model tries again and scores 97.6%. A rewrite is kept only if it clearly helps, including on 20 practice cases the coach never sees.</p></article>
-      <article><p>One habit remains: the model argues itself out of right answers. The coach adds a blunt line, and practice reaches 100%. I ran this whole loop three times from scratch, and all three reached 100%.</p></article>
+      <article><p>The small model, Claude Haiku, starts with <b data-v="words.start">192</b> words of instructions. They list the possible causes and actions, but not the rules for choosing between them. On 60 practice cases it scores 58.8%.</p></article>
+      <article><p>A program, not another AI, marks each answer against the known right answer. In 160 practice answers it counts 293 false alarms, 112 wrong actions and 6 missed faults.</p></article>
+      <article><p>A larger model, Claude Opus, is shown 12 of the cases that went wrong, with the right answers beside them. It concludes: <q>The right answers follow consistent unwritten rules.</q> It writes the rules it can infer into the instructions.</p></article>
+      <article><p>The small model tries again with the new instructions and scores 97.6%. A rewrite is kept only if the score rises, including on 20 practice cases that the larger model never sees.</p></article>
+      <article><p>One weakness remains: the small model applies a rule correctly, then talks itself out of the answer. The larger model adds a blunt line, and the practice score reaches 100%. I ran the whole process three times from the same starting point. Each run reached 100% on the practice cases.</p></article>
     </div>
   </div>
 </section>
 
 <section class="chapter" id="ch3">
-  <div class="col"><h2>The proof: 100 cases neither AI had seen</h2>
-  <p>Practice scores can flatter. So the real test used 100 fresh cases, half of them on a second network that no practice case used. The coach never saw these cases or their results.</p></div>
+  <div class="col"><h2>The test: 100 cases neither model had seen</h2>
+  <p>A practice score can flatter, because the instructions were tuned on those cases. The real test used 100 new cases, half of them on a second network that no practice case used. The larger model never saw these cases or the answers to them. The small model answered each case twice.</p></div>
   <div class="wide scrolly" data-chart="exam">
     <figure class="sticky"><div class="graphic exam" data-step="0">
       <div class="view tiles-view">
-        <figcaption><b>Score on each of 100 unseen cases</b><span id="exam-who">Small model, first instructions</span></figcaption>
+        <figcaption><b>Score on each of the 100 test cases</b><span id="exam-who">Small model, first instructions</span></figcaption>
         <p class="big"><strong id="exam-avg">59.2%</strong><span>average score</span></p>
         <div class="tiles" id="exam-tiles" aria-hidden="true"></div>
       </div>
       <div class="view dots-view">
-        <figcaption><b>Every mistake in 200 exam answers</b><span id="dots-who">Small model, first instructions</span></figcaption>
+        <figcaption><b>Every mistake in 200 test answers</b><span id="dots-who">Small model, first instructions</span></figcaption>
         <p class="big"><strong id="dots-n">375</strong><span>false alarms</span></p>
         <div class="dots" id="dots" aria-hidden="true"></div>
         <p class="keys"><span><i class="d-invented"></i>False alarm</span><span><i class="d-wrong"></i>Wrong cause or action</span><span><i class="d-missed"></i>Missed fault</span></p>
       </div>
     </div></figure>
     <div class="steps">
-      <article><p>With its first instructions, the small model averages <b data-v="runs.start.score">59.2</b>%. It gets every fault in a case right in only <span data-v="runs.start.right">4.0</span>% of its answers.</p></article>
-      <article><p><b>Is it just longer instructions?</b> No. The coach also wrote a version without seeing any mistakes. It ran to <span data-v="words.nofeedback">1,117</span> words and scored <span data-v="runs.nofeedback.score">61.1</span>%.</p></article>
-      <article><p><b>Is it just a weak model?</b> Only partly. The larger model, given the first instructions, scores <span data-v="runs.opus.score">76.5</span>%.</p></article>
-      <article><p>With instructions rewritten from its own mistakes, the small model scores <b data-v="runs.loop1.score">99.8</b>%. The two repeat runs score <span data-v="runs.loop2.score">99.5</span>% and <span data-v="runs.loop3.score">99.0</span>%. The average gain is <span data-v="gain.gain">40.2</span> points (95% range <span data-v="gain.low">35.8</span> to <span data-v="gain.high">45.0</span>).</p></article>
-      <article><p>Scores hide what mistakes cost. With the first instructions, 200 answers held <b data-v="runs.start.invented">375</b> false alarms. On a real network, each could be a crew driving to a site with nothing to fix. Another <span data-v="runs.start.wrong">151</span> faults got the wrong cause or action, and <span data-v="runs.start.missed">7</span> were missed.</p></article>
-      <article><p>With the rewritten instructions, there were no false alarms and no wrong actions. <b>Two missed faults</b> were the only mistakes left.</p></article>
+      <article><p>With its first instructions, the small model averages <b data-v="runs.start.score">59.2</b>%. It gets every fault in a case right, with the right action, in only <span data-v="runs.start.right">4.0</span>% of its answers.</p></article>
+      <article><p><b>Would longer instructions have been enough?</b> No. I asked the larger model for a rewrite without showing it any mistakes. The result ran to <span data-v="words.nofeedback">1,117</span> words and scored <span data-v="runs.nofeedback.score">61.1</span>%.</p></article>
+      <article><p><b>Would a more capable model have been enough?</b> Only in part. The larger model, working from the first instructions, scores <span data-v="runs.opus.score">76.5</span>%.</p></article>
+      <article><p>With instructions rewritten from its mistakes, the small model scores <b data-v="runs.loop1.score">99.8</b>%. The second and third runs score <span data-v="runs.loop2.score">99.5</span>% and <span data-v="runs.loop3.score">99.0</span>%. The average gain is <span data-v="gain.gain">40.2</span> percentage points, with a 95% confidence range of <span data-v="gain.low">35.8</span> to <span data-v="gain.high">45.0</span>.</p></article>
+      <article><p>An average hides what the mistakes were. With the first instructions, 200 answers contained <b data-v="runs.start.invented">375</b> false alarms. On a real network, each could send a crew to a site with nothing to fix. A further <span data-v="runs.start.wrong">151</span> faults were given the wrong cause or action, and <span data-v="runs.start.missed">7</span> were missed.</p></article>
+      <article><p>With the rewritten instructions, the 200 answers from the first run contained no false alarms and no wrong causes or actions. <b>Two missed faults</b> were the only errors.</p></article>
     </div>
   </div>
 </section>
@@ -124,39 +126,40 @@
 <section class="chapter closing" id="ch4">
   <div class="col">
     <h2>The takeaway</h2>
-    <p class="lede">Before paying for a bigger model or a retraining project, write down what your experts know, and let the AI’s own mistakes show you what is missing.</p>
-    <p><b>Better instructions can do work we assume needs a better model.</b> The small model with good instructions beat the larger model with poor ones by 23 points.</p>
-    <p><b>The result is something people can check.</b> What the AI learned is written in plain English. An operations team could read it, correct it or throw it away, which is not possible with a retrained model.</p>
-    <p><b>It captures know-how.</b> Rules that lived only in the right answers, such as when a generator is really needed, ended up written down. That document is useful to new staff as well as to the AI.</p>
+    <p class="lede">When an AI model underperforms, check what it has been told before paying for a bigger model or a retraining project. The missing piece may be knowledge your experts never wrote down.</p>
+    <p><b>Good instructions were worth more than a bigger model.</b> The small model with rewritten instructions outscored the larger model with the original ones by about 23 percentage points.</p>
+    <p><b>The improvement can be read and checked.</b> Everything the small model gained is written in plain English. A team can review it, correct it or reject it. Changes made by retraining cannot be read in the same way.</p>
+    <p><b>The process records expertise.</b> Rules that were implied only by the right answers, such as when a site needs a generator and when a technician will do, ended up on the page. A new member of staff could learn from the same document.</p>
     <h2 id="apply">Where this could be used</h2>
-    <p>Nothing in the method is specific to alarms. It suits any repeated judgement where three things are true: there are past cases with known right answers, the rules live more in experienced people’s heads than on paper, and a wrong answer can be caught by a simple check instead of an opinion.</p>
+    <p>The method does not depend on telecom alarms. It should suit any repeated judgement that meets three conditions. Past cases exist with known right answers. Experienced staff apply rules that are not fully written down. And an answer can be marked right or wrong by a fixed check, not by opinion.</p>
   </div>
   <div class="wide uses">
-    <article><h3>Network operations</h3><p>Sorting real faults from noise, as tested here. Also judging the risk of planned changes and writing up outages.</p><p class="learn">It would write down which alarms are side effects and when a crew is really needed.</p></article>
-    <article><h3>Customer care</h3><p>Sending each complaint or ticket to the right team the first time, and spotting the ones linked to a known fault.</p><p class="learn">It would write down what experienced agents hear in a customer’s wording.</p></article>
-    <article><h3>Field service</h3><p>Deciding which jobs need a visit, which skills to send and which parts to load.</p><p class="learn">It would write down the lessons hidden in past job records.</p></article>
-    <article><h3>Design and product</h3><p>Checking screens and wording against the design system, accessibility rules and tone of voice before a review.</p><p class="learn">It would write down the comments senior reviewers make again and again.</p></article>
-    <article><h3>Finance and compliance</h3><p>Matching invoices, and checking expenses and contracts against policy.</p><p class="learn">It would write down the exceptions that approvers apply from memory.</p></article>
-    <article><h3>People and knowledge</h3><p>Answering staff questions from policies and handbooks, and helping new joiners find their feet.</p><p class="learn">It would write down the answers team leads give every week.</p></article>
+    <article><h3>Network operations</h3><p>Telling real faults from side effects, as tested here. The same approach could assess the risk of planned changes.</p><p class="learn">A rule it might capture: an overload beside an overheating site is not a fault of its own.</p></article>
+    <article><h3>Customer care</h3><p>Routing each complaint to the right team at the first attempt, and linking complaints to a known outage.</p><p class="learn">A rule it might capture: several “no signal” reports from one area within an hour point to a site, not to the handsets.</p></article>
+    <article><h3>Field service</h3><p>Deciding whether a job needs a site visit, and which skills and parts to send.</p><p class="learn">A rule it might capture: a power failure at a site that others depend on needs a generator, not only a technician.</p></article>
+    <article><h3>Design and product</h3><p>Checking screens and wording against the design system, accessibility standards and tone of voice before a review.</p><p class="learn">A rule it might capture: the corrections senior reviewers make repeatedly, such as error messages that do not say what to do next.</p></article>
+    <article><h3>Finance and compliance</h3><p>Matching invoices to orders, and checking expenses and contracts against policy.</p><p class="learn">A rule it might capture: the exceptions that approvers allow from memory.</p></article>
+    <article><h3>People and knowledge</h3><p>Answering staff questions from policies and handbooks.</p><p class="learn">A rule it might capture: how a policy is applied in practice where its wording is unclear.</p></article>
   </div>
   <div class="col">
-    <p class="source">These are my suggestions for where to try it next. Only the first was tested here, and only on invented data.</p>
+    <p class="source">These six are suggestions, not findings. Only the first was tested here, and only on invented data.</p>
     <h2 class="gap">How a team could start</h2>
     <ol>
-      <li>Collect 50 to 100 past cases where the right answer is known.</li>
-      <li>Write the first instructions honestly, gaps included, and measure how a small model does.</li>
-      <li>Let a stronger model read the mistakes and rewrite the instructions. Keep a rewrite only if the score clearly improves.</li>
-      <li>Hold back a set of cases that neither model sees until the end, and judge the result on those.</li>
+      <li>Collect past cases in which the right answer is known and agreed. This experiment used 60 for practice and 100 for the final test.</li>
+      <li>Write the first instructions honestly, gaps included, and measure how a small model performs with them.</li>
+      <li>Let a more capable model read the mistakes and rewrite the instructions. Keep a rewrite only if the score rises.</li>
+      <li>Set aside test cases that neither model sees until the end, and judge the result on those alone.</li>
     </ol>
     <h2>Where it falls short</h2>
     <ul>
-      <li>The network is invented and all cases come from one generator. Nothing here was tested on real alarms.</li>
-      <li>The gain is recovered rules, not better reasoning. Given every rule from the start, the same model scored <span data-v="runs.rulebook.score">98.8</span>%.</li>
-      <li>It never found one rule, a 45 °C limit for overheating. It used a shortcut that works in these cases and could fail elsewhere.</li>
-      <li>It is weaker on urgency. One run put the faults in the right order in only <span data-v="runs.loop2.order">55.0</span>% of answers.</li>
+      <li>The network, the alarms and the rules are invented, and one program generated every case. Real alarms are messier, and nothing here was tested on them.</li>
+      <li>The small model recovered rules. It did not become better at reasoning. Given the full rulebook from the start, it scored <span data-v="runs.rulebook.score">98.8</span>%.</li>
+      <li>One rule was never found: a room counts as overheating above 45°C. The rewritten instructions use a shortcut that works on these cases and could fail on others.</li>
+      <li>The rewritten instructions are weaker at ranking faults by urgency. In one of the three runs, only <span data-v="runs.loop2.order">55.0</span>% of answers listed the faults in the right order.</li>
+      <li>The larger model answered each test case once and the small model twice, so the comparison between the two is less precise than the main result.</li>
     </ul>
     <h2>My part in it</h2>
-    <p>I chose the idea and the telecom problem, and set the rules: invented data only, an exam hidden from the coach, a plan first and a three-case trial before any full run. When a first version proved too easy, I asked for a harder one built around unwritten rules. I ran the experiments. Claude, an AI assistant, wrote the code and built this page under my direction.</p>
+    <p>I chose the idea and the telecom problem, and set the rules: invented data only, a final test hidden from the larger model, a written plan before any work, and a three-case trial before any full run. When the first version of the experiment proved too easy, I asked for a harder one built around unwritten rules. I ran every experiment. Claude, an AI assistant made by Anthropic, wrote the code and built this page under my direction.</p>
   </div>
 </section>
 
@@ -164,8 +167,8 @@
   <div class="wide play-grid">
     <div class="side">
       <div class="intro-copy">
-        <h2>Your turn: take the shift</h2>
-        <p>Read the same 61 alarms the AI read, and send crews to the two sites you think have a real fault. It takes about a minute.</p>
+        <h2>Your turn: find the two faults</h2>
+        <p>Read the 61 alarms from the case above and send crews to the two sites you think have a real fault. It takes about a minute.</p>
         <p><button type="button" class="go" id="start">Start the shift</button></p>
       </div>
       <div class="desk" hidden>
@@ -185,7 +188,7 @@
     </div>
     <div class="map">
       <svg class="net" id="map" viewBox="-6 -14 624 512" role="group" aria-label="Map of the invented network with 20 sites"></svg>
-      <p class="keys" id="legend" hidden><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>Wasted trip</span><span><i class="k-miss"></i>Missed fault</span><span><i class="k-spill"></i>Traffic spilling over</span></p>
+      <p class="keys" id="legend" hidden><span><i class="k-real"></i>Real fault</span><span><i class="k-waste"></i>False alarm</span><span><i class="k-miss"></i>Missed fault</span><span><i class="k-spill"></i>Displaced traffic</span></p>
     </div>
   </div>
 </section>
@@ -194,16 +197,17 @@
 <footer>
   <div class="col">
     <h2>Sources and method</h2>
-    <p>The test has 100 held-out cases, each answered twice by every setup, and marked by code for the right cause, place and action. Missed faults and invented faults both lose marks. The success rules were published before the main run. All figures on this page are calculated from the raw answers, which are public.</p>
+    <p>The models were Claude Haiku 5.5 (small) and Claude Opus 5.6 (larger). The final test has 100 cases. The small model answered each case twice under every set of instructions, and the larger model answered each once. A program marked every answer for the right cause, location and action, and deducted marks for missed and invented faults. The success criteria were written down before any practice or test case was run. Every figure on this page is calculated from the raw answers, which are public.</p>
     <ul class="files">
       <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/harness/instructions.md">First instructions</a></li>
       <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/harness/loop1-round2/instructions.md">Rewritten instructions</a></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/rulebook/instructions.md">The withheld rulebook</a></li>
       <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/summary.md">Full results</a></li>
-      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/RULES.md">Success rules</a></li>
-      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/tree/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/replies">Every AI answer</a></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/RULES.md">Success criteria</a></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/tree/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/replies">Every model answer</a></li>
       <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/tree/9b8debd41bfa0908d8a4e458eeb027dd851c07da">Code</a></li>
     </ul>
-    <p>The idea comes from <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">Don't Train the Model, Evolve the Harness</a> by Joel Niklaus. This is a separate, much smaller test of it. All sites, alarms and names are invented, and no company data was used.</p>
+    <p>The idea comes from <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">Don’t Train the Model, Evolve the Harness</a> by Joel Niklaus. This is a separate and much smaller test of it. All sites, alarms and names are invented, and no company data was used.</p>
   </div>
 </footer>
 <script src="data.js"></script>

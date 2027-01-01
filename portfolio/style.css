@@ -178,3 +178,17 @@ footer h2{font-size:1.6rem;border-top:4px solid var(--ink);padding-top:.7rem}foo
 .node.real>.tag,.node.miss>.tag{fill:var(--blue)}.node.part>.tag{fill:var(--claret)}
 @media(max-width:860px){.time text{font-size:17px}}
 @media(min-width:861px){#story-map{max-height:56svh}}
+
+/* v5: hexagonal cells */
+.node .body{stroke-linejoin:round;stroke-width:1.6;fill:#FFFDF9}.net text{font-size:13.5px}
+.node.waste .body{rx:0}.node .mast{stroke-width:1.5}
+.node.real .mast,.node.waste .mast,.node.core .mast,.play .node.crew .mast{stroke:#fff}
+.node.part .mast{stroke:var(--claret)}.node.spilled .mast,.node.miss .mast{stroke:var(--blue)}
+.play .node.miss .mast{stroke:var(--blue)}
+.keys i{width:15px;height:17px;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.keys .k-waste{border-radius:0}.keys .k-miss{clip-path:none;width:15px;height:15px;border-radius:3px}.keys .k-spill{clip-path:none;width:22px;height:13px}
+.keys [class^=d-]{clip-path:none;width:13px;height:13px}.keys .d-invented,.keys .d-missed{border-radius:50%}.keys .d-wrong{border-radius:2px}
+.link{stroke-width:3}
+@media(max-width:480px){.net text{font-size:15px}}
+@media(min-width:861px){#story-map{max-height:60svh}}
+@media(max-width:480px){.net text{font-size:16px}.node .tag{font-size:15px}}

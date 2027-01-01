@@ -49,14 +49,15 @@ function drawMap(map) {
   ["DRU CAX", "DRU MIR"].forEach(l => svg(map, "path", { d: linkPath(l), class: "spill" }));
   for (const s in SITES) {
     const g = svg(map, "g", { class: "node" + (s === "KEL" ? " core" : ""), transform: `translate(${SITES[s]})`, "data-site": s });
-    svg(g, "path", { class: "mast", d: "M-16 -15V-33M-21 -15L-16 -29L-11 -15M-19 -21H-13M-21 -30a5.5 5.5 0 0 1 0 -8M-11 -30a5.5 5.5 0 0 0 0 -8" });
-    svg(g, "rect", { class: "ring", x: -29, y: -17, width: 58, height: 34, rx: 17 });
-    svg(g, "rect", { class: "body", x: -27, y: -15, width: 54, height: 30, rx: 15 });
-    svg(g, "text", { y: 1 }, s);
-    if (TAGS[s]) svg(g, "text", { class: "tag", x: 34, y: 1 }, TAGS[s]);
-    const b = svg(g, "g", { class: "badge", transform: "translate(25 -15)" });
+    const r = s === "KEL" ? 31 : 27, hex = [[0, -1], [.866, -.5], [.866, .5], [0, 1], [-.866, .5], [-.866, -.5]].map(p => p.map(v => +(v * r).toFixed(1))).join(" ");
+    svg(g, "circle", { class: "ring", r: 31 });
+    svg(g, "polygon", { class: "body", points: hex });
+    svg(g, "path", { class: "mast", d: "M0 -3V-18M-5 -3L0 -15L5 -3M-3 -8H3M-5 -16.5a4.5 4.5 0 0 1 0 -6M5 -16.5a4.5 4.5 0 0 0 0 -6" });
+    svg(g, "text", { y: 11 }, s);
+    if (TAGS[s]) svg(g, "text", { class: "tag", x: 31, y: 1 }, TAGS[s]);
+    const b = svg(g, "g", { class: "badge", transform: "translate(22 -19)" });
     svg(b, "circle", { r: 9.5 }); svg(b, "text", { y: .5 }, "0");
-    svg(g, "rect", { class: "hit", x: -36, y: -26, width: 72, height: 52, rx: 20 });
+    svg(g, "rect", { class: "hit", x: -36, y: -34, width: 72, height: 68, rx: 20 });
     nodes[s] = g;
   }
   return nodes;
@@ -81,7 +82,7 @@ tiles($("#hero-after"))("loop1");
 const storyMap = $("#story-map"), story = drawMap(storyMap);
 badges(story, ALARMS.length);
 const MAP_NOTE = ["20 sites, each linked back to a core site, KEL", "Number of alarms raised by each site, 13:54 to 15:31", "The two real faults",
-  "The two real faults, and the overload they caused", "First instructions: four crews sent, two wasted", "Rewritten instructions: two crews sent, both right"];
+  "The two real faults, and the overload they caused", "First instructions: four faults reported, two of them false", "Rewritten instructions: two faults reported, both right"];
 /* The same 61 alarms as a strip: one square per alarm, stacked by minute */
 const timeSvg = $("#story-time"), mins = t => +t.slice(0, 2) * 60 + +t.slice(3), T0 = mins(ALARMS[0].time), T1 = mins(ALARMS[ALARMS.length - 1].time);
 const stack = {}, X = m => 8 + (m - T0) * 584 / (T1 - T0);
@@ -94,7 +95,7 @@ svg(timeSvg, "path", { d: `M4 60H596`, class: "axis" });
 [ALARMS[0].time, "14:30", "15:00", ALARMS[ALARMS.length - 1].time].forEach(t => svg(timeSvg, "text", { x: X(mins(t)), y: 74 }, t));
 const FROM_REAL = ALARMS.filter(a => REAL.includes(a.site)).length;
 const TIME_NOTE = ["", `${ALARMS.length} alarms in ${T1 - T0} minutes`, `Only ${FROM_REAL} of ${ALARMS.length} came from the two faulty sites`,
-  "Hollow squares are the overload next door", "The AI chased the overload next door", `Only ${FROM_REAL} of ${ALARMS.length} came from the two faulty sites`];
+  "Hollow squares: overload at the two neighbours", "Red squares: overload mistaken for faults", `Only ${FROM_REAL} of ${ALARMS.length} came from the two faulty sites`];
 function mapStep(i) {
   timeSvg.parentNode.classList.toggle("on", i >= 1);
   timeSvg.setAttribute("class", "time" + (i >= 2 ? " sorted" : "") + (i === 3 || i === 5 ? " spillon" : "") + (i === 4 ? " wasteon" : ""));
@@ -120,7 +121,7 @@ function bookStep(i) {
   $(".rail i").style.width = BOOK[i][1] + "%";
 }
 
-/* ---------- Chapter 3: the exam, then the mistakes ---------- */
+/* ---------- Chapter 3: the test, then the mistakes ---------- */
 const examTiles = tiles($("#exam-tiles")), dots = $("#dots"), S = DATA.runs.start, L = DATA.runs.loop1, KINDS = ["missed", "invented", "wrong"];
 KINDS.forEach(k => { for (let i = 0; i < S[k]; i++) el(dots, "i", k); });
 const EXAM = [["start", "Small model, first instructions"], ["nofeedback", "Small model, instructions rewritten without feedback"],
@@ -250,13 +251,13 @@ function outcome(sites) {
 $("#done").addEventListener("click", () => {
   finish();
   const you = outcome([...crews]), first = outcome(DATA.case.before.map(f => f.location)), better = outcome(DATA.case.after.map(f => f.location));
-  $("#result-title").textContent = you.found.length === 2 && !you.waste.length ? "Perfect. You beat the AI’s first try."
-    : you.found.length === 2 && you.waste.length < first.waste.length ? "You beat the AI’s first try."
+  $("#result-title").textContent = you.found.length === 2 && !you.waste.length ? "Perfect. You beat the model’s first attempt."
+    : you.found.length === 2 && you.waste.length < first.waste.length ? "You beat the model’s first attempt."
     : you.found.length === 2 ? "You found both, at a cost." : you.found.length ? "You found one. This job is hard." : "The alarms won this time.";
   const wasted = you.waste.slice(0, 3).map(s => `${place(s)} ${WHY[s] || "only had routine messages"}.`).join(" ");
   const rows = [["You", you, `${TRUTH} ${wasted}`],
-    ["AI, first instructions", first, "It sent crews to Caxmere and Mirefell, which were only overloaded by Drumlow’s traffic. It also chose a generator for Ardmoss when a technician was enough."],
-    ["AI, rewritten instructions", better, "Same AI, same alarms. It named both faults, chose the right action for each, and ignored the overflow from Drumlow."]];
+    ["Model, first instructions", first, "It sent crews to Caxmere and Mirefell, which were only overloaded by Drumlow’s traffic. It also chose a generator for Ardmoss when a technician was enough."],
+    ["Model, rewritten instructions", better, "Same model, same alarms. It named both faults, chose the right action for each, and ignored the traffic displaced from Drumlow."]];
   const box = $("#scores"); box.replaceChildren();
   rows.forEach(([name, o, note]) => {
     const b = el(box, "button"); b.type = "button";
