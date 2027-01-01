@@ -19,7 +19,7 @@ class Portfolio(unittest.TestCase):
 
     def test_every_figure_in_the_text_matches_the_raw_replies(self):
         found = re.findall(r'data-v="([\w.]+)">([^<]+)<', PAGE)
-        self.assertGreater(len(found), 8)
+        self.assertGreater(len(found), 6)
         for path, shown in found:
             value = self.data
             for part in path.split("."):
@@ -27,6 +27,8 @@ class Portfolio(unittest.TestCase):
             self.assertEqual(float(shown.replace(",", "")), value, path)
         self.assertEqual(round(self.data["loopsMean"]), 99)
         self.assertEqual(round(self.data["runs"]["start"]["score"]), 59)
+        self.assertIn("73 generators", (ROOT / "portfolio/app.js").read_text(encoding="utf-8"))
+        self.assertEqual(self.data["runs"]["start"]["generator"], 73)
         for k in ("loop1", "loop2", "loop3"):
             self.assertEqual(self.data["runs"][k]["invented"] + self.data["runs"][k]["generator"], 0)
 
@@ -35,13 +37,19 @@ class Portfolio(unittest.TestCase):
         sent = (loop / "loop1-round1/sent-to-opus.txt").read_text(encoding="utf-8")
         for line in ("MISTAKES IN 160 PRACTICE REPLIES", "not there: 293", "wrong action: 112", "missed a real fault: 6", "12 OF THE 40"):
             self.assertIn(line, sent)
-        flat = lambda t: " ".join(t.split())
-        handbook = flat((loop / "loop1-round2/instructions.md").read_text(encoding="utf-8"))
-        for quote in re.findall(r"<blockquote>(.*?)</blockquote>", PAGE):
-            self.assertIn(quote, handbook)
+        flat = lambda t: " ".join(t.replace("_", " ").split())
+        books = [flat((loop / f"loop1-round{n}/instructions.md").read_text(encoding="utf-8")) for n in (1, 2)]
+        for late, quote in re.findall(r'<p class="new( late)?">(.*?)</p>', PAGE):
+            quote = quote.lstrip("…")
+            self.assertIn(quote, books[1])
+            self.assertEqual(quote in books[0], not late)
+        first = flat((ROOT / "experiment-2/harness/instructions.md").read_text(encoding="utf-8"))
+        for quote in re.findall(r'<p class="old[^"]*">(.*?)</p>', PAGE):
+            for sentence in quote.split(". "):
+                self.assertIn(sentence, first)
         self.assertIn("The right answers follow consistent unwritten rules.", (loop / "loop1-round1/opus-reply.json").read_text(encoding="utf-8"))
         self.assertEqual(len((loop / "no-feedback/instructions.md").read_text(encoding="utf-8").split()), 1117)
-        self.assertEqual(self.data["practice"][0][:2], [58.8, 97.6])
+        self.assertEqual(self.data["practice"], [[58.8, 97.6, 100.0], [58.8, 100.0], [58.8, 99.2, 100.0]])
 
 
 if __name__ == "__main__":

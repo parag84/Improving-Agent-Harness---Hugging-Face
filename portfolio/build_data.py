@@ -33,6 +33,16 @@ def mistakes(rows, answers):
     return n
 
 
+def explorer(rows, answers):
+    """For each of the 100 cases: the right answer, and each setup's average score and first answer."""
+    short = lambda faults: [[f.get("cause"), f.get("location"), f.get("action")] for f in faults or []]
+    marks = {k: score.by_case(rs, answers) for k, rs in rows.items()}
+    first = {k: {r["case"]: r["reply"] for r in rs if r["trial"] == 1} for k, rs in rows.items()}
+    return [{"id": c, "answer": short(answers[c]),
+             "runs": {k: [round(100 * marks[k][c]["score"]), short(score.parse(first[k][c]))] for k in rows}}
+            for c in sorted(answers)]
+
+
 def build():
     answers = json.loads(read("answers/heldout.json"))
     rows = {k: [json.loads(x) for x in read(f"results/replies/final-{f}.jsonl").splitlines()] for k, f in RUNS.items()}
@@ -49,9 +59,14 @@ def build():
     words = lambda f: len(read(f).split())
     loops = [runs[f"loop{i}"]["score"] for i in (1, 2, 3)]
     v = exp["verdict"]["average"]
+    sites = {}
+    for line in read("cases/heldout.txt").splitlines():
+        if line.startswith("Sites: "):
+            sites.update(x.split(" ", 1) for x in line[7:].split(", "))
     return {
+        "sites": sites, "cases": explorer(rows, answers),
         "runs": runs, "practice": practice,
-        "words": {"start": words("harness/instructions.md"), "loop1": words("results/harness/loop1-round2/instructions.md")},
+        "words": {"start": words("harness/instructions.md"), "round1": words("results/harness/loop1-round1/instructions.md"), "loop1": words("results/harness/loop1-round2/instructions.md")},
         "gain": {k: round(100 * v[k], 1) for k in ("gain", "low", "high")},
         "loopsMean": round(sum(loops) / 3, 1),
         "case": {"id": SHOWN_CASE, "marks": marks, "log": case[case.index("OPERATIONS LOG"):].strip(),
@@ -62,6 +77,6 @@ def build():
 
 
 if __name__ == "__main__":
-    text = "const DATA = " + json.dumps(build(), indent=1, ensure_ascii=False) + ";\n"
+    text = "const DATA = " + json.dumps(build(), ensure_ascii=False, separators=(",", ":")) + ";\n"
     (HERE / "data.js").write_text(text, encoding="utf-8", newline="\n")
-    print(text[:3000])
+    print(len(text))
