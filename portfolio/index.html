@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same AI, better handbook | An experiment by Parag</title>
+<meta name="description" content="A small AI model went from 59% to 99% at diagnosing telecom alarms. The model never changed. Only its written instructions did.">
+<meta property="og:title" content="Same AI, better handbook: from 59% to 99%">
+<meta property="og:description" content="A small AI model learned to diagnose telecom alarms without any training. Only its written instructions changed.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://evolve-the-harness.vercel.app/share.png">
+<meta property="og:url" content="https://evolve-the-harness.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD400'/%3E%3Crect x='7' y='9' width='18' height='14' rx='7' fill='none' stroke='%23101B3B' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#loop">Skip to how it works</a>
+
+<header class="hero">
+  <h1 class="wrap"><span>Same AI. Better handbook.</span> <span>From 59% to 99%.</span></h1>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="lede">I gave a small AI model a hard job: find the real faults hidden in a flood of telecom alarms. It did badly. Then I let a second AI read its mistakes and rewrite its instructions. The model itself never changed.</p>
+      <p class="lede">Try it on one of the 100 test cases. Switch the handbook and watch the answer change.</p>
+      <div class="switch" role="group" aria-label="Choose the handbook">
+        <button type="button" data-state="before" aria-pressed="true">First handbook</button>
+        <button type="button" data-state="after" aria-pressed="false">Improved handbook</button>
+      </div>
+      <div class="verdicts" aria-live="polite">
+        <div class="verdict" data-for="before"></div>
+        <div class="verdict" data-for="after"></div>
+      </div>
+    </div>
+    <figure class="map">
+      <svg id="map" viewBox="0 0 612 500" role="img" aria-labelledby="map-title"><title id="map-title">Map of the invented network with 20 sites, showing what the AI reported</title></svg>
+      <figcaption>
+        <span class="key"><i class="k-right"></i>Right answer</span>
+        <span class="key"><i class="k-wrong"></i>Mistake</span>
+        <span class="key"><i class="k-spill"></i>Traffic spilling over from a fault</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <details class="log">
+      <summary>See the 61 alarms the AI had to read</summary>
+      <p>These are the exact alarms for this case. Two faults are real. The rest are routine messages, side effects, or problems that cleared by themselves. I picked this case because it shows both common mistakes.</p>
+      <div class="log-scroll" tabindex="0" role="region" aria-label="Alarm list"><table id="log"><thead><tr><th scope="col">Time</th><th scope="col">Site</th><th scope="col">Level</th><th scope="col">Alarm</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="why">
+  <div class="split">
+    <h2>One broken site can set off dozens of alarms</h2>
+    <div>
+      <p>Network teams call it an alarm storm. A site overheats, its neighbours pick up the traffic and overload, and every one of them raises alarms. Chase the wrong one and a crew drives to a site that has nothing wrong with it.</p>
+      <p>Experienced engineers know which alarms to ignore. That knowledge is often not written down. This experiment asks whether an AI can work those unwritten rules out from its own mistakes.</p>
+      <p>The usual way to improve an AI is to train the model, which needs a lot of data and computing. Here I left the model alone and improved only the instructions around it, known as the <b>harness</b>. This page calls it the handbook.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="loop">
+  <h2>How the loop works</h2>
+  <p class="intro">Think of a trainee, a coach and a handbook. The trainee is Claude Haiku, a small model. The coach is Claude Opus, a larger one. Choose each step to see what really happened in the first round.</p>
+  <div class="ring">
+    <div class="stations" role="group" aria-label="Steps in the loop">
+      <button type="button" data-step="0" aria-pressed="true"><span>1</span>Try</button>
+      <button type="button" data-step="1" aria-pressed="false"><span>2</span>Mark</button>
+      <button type="button" data-step="2" aria-pressed="false"><span>3</span>Learn</button>
+      <button type="button" data-step="3" aria-pressed="false"><span>4</span>Test again</button>
+    </div>
+    <div class="panels" aria-live="polite">
+      <div class="panel"><strong class="big">58.8%</strong><p>The trainee works through 60 practice cases using a short handbook of <b data-v="words.start">192</b> words. The handbook says some rules are missing. This is its first score.</p></div>
+      <div class="panel" hidden><strong class="big">293 false alarms</strong><p>A short program compares each answer with the known truth. No AI marks another AI. In 160 practice answers it found 293 reported faults that did not exist, 112 wrong actions and 6 missed faults.</p></div>
+      <div class="panel" hidden><strong class="big">“The right answers follow consistent unwritten rules.”</strong><p>The coach reads 12 cases that went wrong, together with the right answers. It writes down what it thinks the missing rules are and rewrites the handbook. The quote is from its first reply.</p></div>
+      <div class="panel" hidden><strong class="big">97.6%</strong><p>The trainee tries again with the new handbook. The change is kept only if the score clearly rises, including on 20 practice cases the coach never sees. Then the next round starts.</p></div>
+    </div>
+  </div>
+  <h3>I ran the whole loop three times, each from the same first handbook</h3>
+  <p class="intro">Practice score after each round. All three runs reached 100%, and the first rewrite did nearly all of the work.</p>
+  <div class="curves" id="curves"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The final exam: 100 cases neither AI had seen</h2>
+    <p class="intro">Every setup answered the same cases. The three improved handbooks gained <b><span data-v="gain.gain">40.2</span> points</b> on average (95% range <span data-v="gain.low">35.8</span> to <span data-v="gain.high">45.0</span>).</p>
+    <div class="switch small" role="group" aria-label="Choose the measure">
+      <button type="button" data-measure="score" aria-pressed="true">Score</button>
+      <button type="button" data-measure="right" aria-pressed="false">Every fault right</button>
+    </div>
+    <p class="measure-note" id="measure-note" aria-live="polite"></p>
+    <div class="bars" id="bars"></div>
+    <p class="aside"><b>The telling comparison:</b> the coach also rewrote the handbook once without seeing any mistakes. That handbook had 1,117 words, about as many as the improved ones, yet it scored only <span data-v="runs.nofeedback.score">61.1</span>%. Learning from mistakes made the difference, not more words.</p>
+  </div>
+</section>
+
+<section class="wrap" id="mistakes">
+  <div class="split">
+    <div>
+      <h2><span data-v="runs.start.invented">375</span> false alarms became none</h2>
+      <p>Each dot is one mistake across 200 answers in the final exam. In a real network, each red dot could be a crew sent to a site with nothing to fix.</p>
+      <div class="switch small" role="group" aria-label="Choose the handbook for the mistakes picture">
+        <button type="button" data-run="start" aria-pressed="true">First</button>
+        <button type="button" data-run="loop1" aria-pressed="false">Loop 1</button>
+        <button type="button" data-run="loop2" aria-pressed="false">Loop 2</button>
+        <button type="button" data-run="loop3" aria-pressed="false">Loop 3</button>
+      </div>
+      <dl class="tally" id="tally" aria-live="polite"></dl>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="wrap" id="learned">
+  <h2>What the coach worked out</h2>
+  <p class="intro">Nobody told it these rules. It found them by comparing wrong answers with right ones, and all three loops reached the same four. The quotes come from the handbook that loop 1 wrote.</p>
+  <div class="rules">
+    <article><h3>An overloaded neighbour is a symptom</h3><p>If a site next door failed first, the overload is only its traffic moving over. Report the cause, not the symptom.</p><blockquote>If the neighbour's is earlier, even by a few minutes, the congestion is traffic pushed over from that neighbour.</blockquote></article>
+    <article><h3>A generator goes only where others depend on it</h3><p>The first handbook led to <b data-v="runs.start.generator">73</b> generators sent where a technician was enough. After the loops there were none.</p><blockquote>If no other site depends on it, such as a site at the end of a branch, dispatch_power_technician.</blockquote></article>
+    <article><h3>Reroute only if there is another way round</h3><p>A cut cable needs a repair crew when it leaves a site with no path to the core of the network.</p><blockquote>If every site still has a path, reroute_traffic.</blockquote></article>
+    <article><h3>Ignore what fixed itself</h3><p>Alarms that clear on their own, and routine messages marked as critical, are noise.</p><blockquote>Short events that clear are not faults.</blockquote></article>
+  </div>
+  <p class="not-found"><b>One rule it did not find.</b> Sites count as overheating above 45 °C. The loops never discovered that number. They used a shortcut that always holds in my invented cases, but could fail on a real network.</p>
+</section>
+
+<section class="wrap" id="honest">
+  <div class="two">
+    <div>
+      <h2>How I kept the test fair</h2>
+      <ul>
+        <li><b>Hidden exam.</b> The coach never saw the 100 final cases or their results.</li>
+        <li><b>Rules on record first.</b> I published what would count as success before the main run.</li>
+        <li><b>No AI judges.</b> Plain code marked every answer.</li>
+        <li><b>Repeated.</b> Three separate loops, with each final case answered twice.</li>
+        <li><b>Open to checking.</b> Every raw answer is public, and the figures here are calculated from them.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What this does not prove</h2>
+      <ul>
+        <li><b>It is not a real network.</b> All sites, alarms and names are invented, and one program made all the cases.</li>
+        <li><b>It is not better reasoning.</b> The gain comes from recovering missing rules. Given the full rulebook from the start, the same model scored <span data-v="runs.rulebook.score">98.8</span>%.</li>
+        <li><b>Urgency is still weak.</b> One loop put the faults in the right order in only <span data-v="runs.loop2.order">55.0</span>% of answers.</li>
+        <li><b>It is one kind of task.</b> The result supports the idea strongly here. It does not prove it everywhere.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files">
+  <div class="wrap">
+    <h2>See the evidence</h2>
+    <ul class="files">
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/harness/instructions.md">The first handbook</a><span><b data-v="words.start">192</b> words, with rules missing on purpose</span></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/harness/loop1-round2/instructions.md">The improved handbook</a><span><b data-v="words.loop1">1,240</b> words, written by the coach in loop 1</span></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/summary.md">Full results table</a><span>Every setup and every measure</span></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/blob/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/RULES.md">Success rules</a><span>Written before the main run, with every later change dated</span></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/tree/9b8debd41bfa0908d8a4e458eeb027dd851c07da/experiment-2/results/replies">Raw AI answers</a><span>Every reply from every run</span></li>
+      <li><a href="https://github.com/parag84/Improving-Agent-Harness---Hugging-Face/tree/9b8debd41bfa0908d8a4e458eeb027dd851c07da">Code</a><span>Build the cases, run the loop and check the scores</span></li>
+    </ul>
+    <p class="aside">This was my second test. An earlier, easier one went from 78% to 100% on ten hidden cases after a single rewrite. Its results are in the same place.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Directed and run by Parag, and built with Claude. The idea comes from <a href="https://huggingface.co/spaces/joelniklaus/harness-optimization">Don't Train the Model, Evolve the Harness</a> by Joel Niklaus. This is a separate, much smaller test of it.</p>
+  <p>Everything on this page uses invented sites and alarms. No company data was used.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

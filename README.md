@@ -87,3 +87,8 @@ case used. Full tables are in `experiment-2/results/summary.md`.
 The idea comes from
 [Don't Train the Model, Evolve the Harness](https://huggingface.co/spaces/joelniklaus/harness-optimization)
 by Joel Niklaus. This is an independent, much smaller test of it.
+
+## Portfolio page
+
+`portfolio/` is the web page that explains the second experiment. `python portfolio/build_data.py` works out its
+figures from the raw replies, and `python portfolio/test_page.py` checks the page against them.
